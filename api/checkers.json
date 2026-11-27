@@ -1,0 +1,13 @@
+{
+  "checkers": [
+    {
+      "name": "base-sepolia-public-rpc",
+      "adapter": "evm-tx-receipt",
+      "url": "https://sepolia.base.org",
+      "network": "Base Sepolia",
+      "handles": ["tx-status"],
+      "priceUsd": 0,
+      "disclosure": "Outside check, not Telegraph. Read from Base's free public Base Sepolia node. Not run by a Season II entrant and not counted as outside adoption."
+    }
+  ]
+}

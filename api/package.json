@@ -1,0 +1,19 @@
+{
+  "name": "acceptor-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Acceptor's HTTP and MCP surfaces, plus outside-check plug-ins",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "mcp": "node src/mcp.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
