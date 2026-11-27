@@ -86,14 +86,14 @@ function withTimeout(timeoutMs) {
 }
 
 // Key mode. Returns { body: <node reply>, receipt, mode }.
-export async function askWithKey(query, { intent, fetchFn = fetch, key = apiKey(), timeoutMs = TIMEOUT_MS } = {}) {
+export async function askWithKey(query, { intent, params, fetchFn = fetch, key = apiKey(), timeoutMs = TIMEOUT_MS } = {}) {
   if (!key) throw new EngineError("PAYMENT_NOT_CONFIGURED", "TELEGRAPH_API_KEY is not set.", 503);
   let res;
   try {
     res = await fetchFn(`${BACKEND_URL}/engine/ask`, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ query, ...(intent ? { intent } : {}) }),
+      body: JSON.stringify({ query, ...(intent ? { intent } : {}), ...(intent && params ? { params } : {}) }),
       signal: withTimeout(timeoutMs),
     });
   } catch (err) {
@@ -103,6 +103,30 @@ export async function askWithKey(query, { intent, fetchFn = fetch, key = apiKey(
   if (!res.ok) throw refusal(res.status, body, "/engine/ask");
   const node = body && typeof body.result === "object" && body.result !== null ? body.result : { result: body?.result };
   return { body: node, receipt: body?.receipt ?? null, mode: "key" };
+}
+
+// The Anjoman account's balance (free, no ask). Shown next to receipt totals so
+// any gap between what receipts say and what the account holds back is visible.
+// We report the numbers as given and do not guess what a gap is.
+export async function accountBalance({ fetchFn = fetch, key = apiKey() } = {}) {
+  if (!key) return null;
+  try {
+    const res = await fetchFn(`${BACKEND_URL}/engine/escrow/balance`, {
+      headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
+      signal: withTimeout(20_000),
+    });
+    if (!res.ok) return null;
+    const b = await res.json();
+    const n = (v) => (v === undefined || v === null || !Number.isFinite(Number(v)) ? null : Number(v));
+    return {
+      at: new Date().toISOString(),
+      escrowBalanceUsd: n(b.escrowBalance),
+      effectiveBalanceUsd: n(b.effectiveBalance),
+      unbilledUsd: n(b.unbilled),
+    };
+  } catch {
+    return null;
+  }
 }
 
 // Wallet escrow mode, after telegraph-mcp src/pay.ts.
@@ -150,14 +174,14 @@ function paymentReceipt(res) {
   }
 }
 
-export async function askWithWallet(query, { intent, fetchFn = fetch, account, budgetUusdc = DEFAULT_BUDGET_UUSDC, timeoutMs = TIMEOUT_MS } = {}) {
+export async function askWithWallet(query, { intent, params, fetchFn = fetch, account, budgetUusdc = DEFAULT_BUDGET_UUSDC, timeoutMs = TIMEOUT_MS } = {}) {
   if (!account) {
     const key = (process.env.TELEGRAPH_PAYER_KEY || "").trim();
     if (!key) throw new EngineError("PAYMENT_NOT_CONFIGURED", "TELEGRAPH_PAYER_KEY is not set.", 503);
     const { privateKeyToAccount } = await import("viem/accounts");
     account = privateKeyToAccount(key.startsWith("0x") ? key : `0x${key}`);
   }
-  const payload = JSON.stringify({ query, ...(intent ? { intent } : {}), ...(budgetUusdc >= 10_000 ? { max_budget_usdc: budgetUusdc } : {}) });
+  const payload = JSON.stringify({ query, ...(intent ? { intent } : {}), ...(intent && params ? { params } : {}), ...(budgetUusdc >= 10_000 ? { max_budget_usdc: budgetUusdc } : {}) });
   const send = (headers = {}) =>
     fetchFn(`${NODE_URL}/engine/v1/ask`, {
       method: "POST",
@@ -203,16 +227,28 @@ export function readFulfillment(body, receipt) {
     ? Math.round(paidUusdc) / 1e6
     : typeof body?.cost_usd === "number" ? body.cost_usd : null;
   const conflicts = f?.conflicts ?? f?.disagreements ?? null;
+  // Key-mode replies seen on 2026-11-27 had no fulfillment block: the paid
+  // miner is in the payment receipt, and multi-part answers list a miner per
+  // part in result.parts. Both are kept so the receipt still says who answered.
+  const parts = Array.isArray(body?.result?.parts)
+    ? body.result.parts.map((p) => ({ part: p?.part ?? null, intent: p?.intent ?? null, miner: p?.miner ?? null }))
+    : null;
+  const payRows = rows.length
+    ? rows.map((p) => ({
+        minerId: p?.miner_id ?? null,
+        minerName: p?.miner_name ?? null,
+        amountUsd: Number.isFinite(Number(p?.amount_uusdc)) ? Number(p.amount_uusdc) / 1e6 : null,
+        receiptHash: p?.receipt_hash ?? null,
+      }))
+    : receipt && receipt.amount_uusdc !== undefined
+      ? [{ minerId: receipt.miner ?? null, minerName: null, amountUsd: Number(receipt.amount_uusdc) / 1e6, receiptHash: receipt.receipt_hash ?? null }]
+      : [];
   return {
     status: f?.status ?? (body?.result !== undefined ? "answered" : "unknown"),
     complete: f ? f.status === "complete" : null,
     provenance: f?.provenance ?? null,
-    payments: rows.map((p) => ({
-      minerId: p?.miner_id ?? null,
-      minerName: p?.miner_name ?? null,
-      amountUsd: Number.isFinite(Number(p?.amount_uusdc)) ? Number(p.amount_uusdc) / 1e6 : null,
-      receiptHash: p?.receipt_hash ?? null,
-    })),
+    answeredBy: { minerId: body?.miner_id ?? null, minerName: body?.miner_name ?? null, parts },
+    payments: payRows,
     missing: f?.missing_ids ?? null,
     stopped: f?.stopped ?? null,
     conflicts: Array.isArray(conflicts) && conflicts.length ? conflicts : null,

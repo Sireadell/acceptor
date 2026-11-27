@@ -13,8 +13,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { routeClaim } from "./intents.js";
-import { supportsClaim } from "./compare.js";
-import { ask, extractAnswer, readFulfillment, payMode, EngineError } from "./telegraph.js";
+import { explainClaim } from "./compare.js";
+import { ask, extractAnswer, readFulfillment, payMode, accountBalance, EngineError } from "./telegraph.js";
 import { askModel, modelReady } from "./anthropic.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -31,9 +31,10 @@ function loadFixtures(path) {
   return { ...data, answers: data.answers || {} };
 }
 
-function saveFixture(path, key, entry) {
+function saveFixture(path, key, entry, ledgerRow) {
   const data = loadFixtures(path);
   data.answers[key] = entry;
+  if (ledgerRow) data.ledger = [...(data.ledger || []), ledgerRow];
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, JSON.stringify(data, null, 2) + "\n");
 }
@@ -65,8 +66,10 @@ export function telegraphChecker(opts = {}) {
   const useModel = opts.useModel ?? modelReady();
 
   async function judgeAnswer(claim, text, raw) {
-    let supports = supportsClaim(claim, text, raw);
+    const explained = explainClaim(claim, text, raw);
+    let supports = explained.supports;
     let gradedBy = "rules";
+    const matchNote = explained.note;
     if (supports === null && text && useModel && (claim.kind === "fact" || claim.kind === "web_fact")) {
       try {
         supports = await gradeWithModel(claim, text);
@@ -75,7 +78,7 @@ export function telegraphChecker(opts = {}) {
         /* stays null, which means HOLD */
       }
     }
-    return { supports, gradedBy };
+    return { supports, gradedBy, matchNote };
   }
 
   async function checkLive(claim, route) {
@@ -85,21 +88,31 @@ export function telegraphChecker(opts = {}) {
       const { body, receipt: payReceipt, payer } = await ask(route.question, {
         mode,
         fetchFn: opts.fetchFn,
-        ...(opts.sendIntent ? { intent: route.intent } : {}),
+        ...(route.params || opts.sendIntent ? { intent: route.intent } : {}),
+        ...(route.params ? { params: route.params } : {}),
       });
       const { text, raw } = extractAnswer(body.result);
-      const { supports, gradedBy } = await judgeAnswer(claim, text, raw);
+      const { supports, gradedBy, matchNote } = await judgeAnswer(claim, text, raw);
       const fulfillment = readFulfillment(body, payReceipt);
       const priceUsd = fulfillment.priceUsd ?? DEFAULT_PRICE_USD;
+      const account = mode === "key" ? await accountBalance({ fetchFn: opts.balanceFetchFn || opts.fetchFn }) : null;
       if (record) {
         saveFixture(fixturesPath, fixtureKey(route.intent, route.question), {
           origin: "live",
           recordedAt: at,
           payMode: mode,
           question: route.question,
+          params: route.params ?? null,
           expectedIntent: route.intent,
           body,
           paymentReceipt: payReceipt ?? null,
+          accountAfter: account,
+        }, {
+          at,
+          question: route.question,
+          receiptUsd: priceUsd,
+          unbilledUsd: account?.unbilledUsd ?? null,
+          effectiveBalanceUsd: account?.effectiveBalanceUsd ?? null,
         });
       }
       return {
@@ -122,8 +135,10 @@ export function telegraphChecker(opts = {}) {
           signalHash: body.signal_hash ?? null,
           paymentReceipt: payReceipt ?? null,
           payer: payer ?? null,
+          accountAfter: account,
           fulfillment,
           gradedBy,
+          matchNote,
         },
       };
     } catch (err) {
@@ -182,7 +197,7 @@ export function telegraphChecker(opts = {}) {
       const { entry } = hit;
       const body = entry.body || {};
       const { text, raw } = extractAnswer(body.result);
-      const { supports, gradedBy } = await judgeAnswer(claim, text, raw);
+      const { supports, gradedBy, matchNote } = await judgeAnswer(claim, text, raw);
       const fulfillment = readFulfillment(body, entry.paymentReceipt);
       return {
         source: "telegraph",
@@ -206,6 +221,7 @@ export function telegraphChecker(opts = {}) {
           fulfillment,
           spentUsd: 0,
           gradedBy,
+          matchNote,
         },
       };
     },

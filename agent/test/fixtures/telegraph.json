@@ -1,0 +1,62 @@
+{
+  "about": "Test-only answers for node --test. Written by hand, never bought, never used by the demo.",
+  "answers": {
+    "CORPORATE_REGISTRY_LOOKUP_GENERAL|look up stripe, inc. in the delaware corporate registry. is it registered there and active?": {
+      "origin": "test",
+      "recordedAt": null,
+      "question": "Look up Stripe, Inc. in the Delaware corporate registry. Is it registered there and active?",
+      "params": {
+        "company": "Stripe, Inc.",
+        "jurisdiction": "Delaware"
+      },
+      "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "body": {
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "miner_id": null,
+        "miner_name": null,
+        "cost_usd": 0.01,
+        "result": {
+          "legal_name": "Stripe, Inc.",
+          "active": true,
+          "jurisdiction": "US-DE"
+        }
+      }
+    },
+    "CORPORATE_REGISTRY_LOOKUP_GENERAL|look up stripe, inc. in the nevada corporate registry. is it registered there and active?": {
+      "origin": "test",
+      "recordedAt": null,
+      "question": "Look up Stripe, Inc. in the Nevada corporate registry. Is it registered there and active?",
+      "params": {
+        "company": "Stripe, Inc.",
+        "jurisdiction": "Nevada"
+      },
+      "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "body": {
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "miner_id": null,
+        "miner_name": null,
+        "cost_usd": 0.01,
+        "result": {
+          "summary": "No record found for Stripe, Inc. in the Nevada register."
+        }
+      }
+    },
+    "SANCTIONS_SCREENING_MATCH_GENERAL|screen \"stripe, inc.\" against sanctions lists (ofac sdn, un, eu, uk). is there a match?": {
+      "origin": "test",
+      "recordedAt": null,
+      "question": "Screen \"Stripe, Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+      "params": null,
+      "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "body": {
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "miner_id": null,
+        "miner_name": null,
+        "cost_usd": 0.01,
+        "result": {
+          "name": "Stripe Inc",
+          "matched": false
+        }
+      }
+    }
+  }
+}
