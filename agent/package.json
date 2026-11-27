@@ -1,0 +1,27 @@
+{
+  "name": "acceptor-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Acceptor judge core: splits delivered work into claims, checks each through Telegraph, settles the job.",
+  "type": "module",
+  "main": "src/judge.js",
+  "exports": {
+    ".": "./src/judge.js",
+    "./judge": "./src/judge.js",
+    "./settle": "./src/settle.js",
+    "./watch": "./src/watch.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "watch": "node src/watch.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@x402/evm": "^2.25.0",
+    "@x402/fetch": "^2.25.0",
+    "viem": "^2.56.3"
+  }
+}

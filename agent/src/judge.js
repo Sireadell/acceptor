@@ -1,0 +1,88 @@
+// Acceptor judge core.
+//
+//   judgeJob({ jobId, rail, order, deliverable }, { checkers })
+//     -> { verdict, reason, claims, costUsd, ...extra receipt fields }
+//
+// A checker is { name, canCheck(claim) -> bool, async check(claim) -> check }.
+// The built-in telegraphChecker() is always included, so outside checkers
+// (from the plug-in registry) add evidence, they never replace Telegraph.
+
+import { splitClaims } from "./claims.js";
+import { decide, claimStatus } from "./verdict.js";
+import { telegraphChecker } from "./telegraph-checker.js";
+
+export { telegraphChecker } from "./telegraph-checker.js";
+export { decide, claimStatus } from "./verdict.js";
+export { splitClaims } from "./claims.js";
+
+function normaliseCheck(name, c) {
+  return {
+    source: c?.source || name,
+    intent: c?.intent ?? null,
+    priceUsd: typeof c?.priceUsd === "number" ? c.priceUsd : 0,
+    answer: c?.answer ?? null,
+    supports: c?.supports === true || c?.supports === false ? c.supports : null,
+    receipt: c?.receipt ?? null,
+  };
+}
+
+export async function judgeJob({ jobId, rail, order, deliverable }, { checkers = [], telegraph, splitter } = {}) {
+  const startedAt = new Date().toISOString();
+  const builtIn = telegraph === false ? [] : [telegraph || telegraphChecker()];
+  const all = [...builtIn, ...checkers.filter((c) => c && c !== telegraph)];
+
+  const split = await splitClaims(order ?? {}, deliverable, splitter ? { splitter } : {});
+
+  const claims = [];
+  for (const claim of split.claims) {
+    const checks = [];
+    if (!claim.missing) {
+      for (const checker of all) {
+        let can = false;
+        try {
+          can = Boolean(checker.canCheck(claim));
+        } catch {
+          can = false;
+        }
+        if (!can) continue;
+        try {
+          checks.push(normaliseCheck(checker.name, await checker.check(claim)));
+        } catch (err) {
+          checks.push(
+            normaliseCheck(checker.name, { supports: null, receipt: { error: "CHECKER_FAILED", note: err.message } })
+          );
+        }
+      }
+    }
+    const out = { ...claim, checks };
+    out.status = claimStatus(out);
+    claims.push(out);
+  }
+
+  const { verdict, reason } = decide(claims);
+  const costUsd = Number(claims.flatMap((c) => c.checks).reduce((s, c) => s + c.priceUsd, 0).toFixed(6));
+  const spentUsd = Number(
+    claims
+      .flatMap((c) => c.checks)
+      .filter((c) => c.receipt?.mode !== "recorded")
+      .reduce((s, c) => s + c.priceUsd, 0)
+      .toFixed(6)
+  );
+  const recorded = claims.flatMap((c) => c.checks).some((c) => c.receipt?.mode === "recorded");
+
+  return {
+    jobId: jobId === undefined || jobId === null ? null : String(jobId),
+    rail: rail ?? null,
+    verdict,
+    reason,
+    claims,
+    costUsd,
+    spentUsd,
+    evidence: recorded ? "recorded" : "live",
+    splitter: split.splitter,
+    checkers: all.map((c) => c.name),
+    order: order ?? null,
+    deliverable: deliverable ?? null,
+    judgedAt: startedAt,
+  };
+}
