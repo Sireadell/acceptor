@@ -57,8 +57,14 @@ export function compareRegistration(claim, text, raw) {
   if (exp.jurisdiction) {
     const rawJ = rawField(raw, ["jurisdiction", "state", "country", "registered_in"]);
     const hay = rawJ ? String(rawJ) : text;
-    if (mentions(hay, exp.jurisdiction)) jurisdictionOk = true;
-    else if (jurisdictionsIn(hay).length > 0) jurisdictionOk = false;
+    const claimed = String(exp.jurisdiction).toLowerCase();
+    const known = JURISDICTIONS.some((j) => j.toLowerCase() === claimed);
+    const found = jurisdictionsIn(hay);
+    if (found.length > 0) {
+      jurisdictionOk = found.some((j) => j.toLowerCase() === claimed) || (!known && mentions(hay, exp.jurisdiction));
+    } else if (mentions(hay, exp.jurisdiction)) {
+      jurisdictionOk = true;
+    }
   }
 
   if (jurisdictionOk === false) return false;

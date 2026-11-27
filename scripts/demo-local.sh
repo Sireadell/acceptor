@@ -35,8 +35,20 @@ read SELLER SELLER_K <<<"$(wallet seller)"
 read JUDGE JUDGE_K <<<"$(wallet judge)"
 
 if [ "$RAIL" = own ]; then
-  J=${OWN_JOB_CONTRACT:-$(cat out/own-contract-fork.txt 2>/dev/null || true)}
-  [ -n "$J" ] || { echo "RAIL=own needs OWN_JOB_CONTRACT or out/own-contract-fork.txt (run scripts/fork-job-own.sh once)."; exit 1; }
+  # Our ERC-8183 contract: reuse the demo deployment if it is still on this
+  # local chain, otherwise deploy a fresh one (5% judge fee, 1% platform fee).
+  J=${OWN_JOB_CONTRACT:-$(cat out/own-contract-demo.txt 2>/dev/null || true)}
+  if [ -z "$J" ] || [ "$($C code $J --rpc-url $R)" = 0x ]; then
+    if [ -n "${FORGE:-}" ]; then F=$FORGE; elif command -v forge >/dev/null 2>&1; then F=forge; else F="$HOME/foundry-bin/forge.exe"; fi
+    [ -d contracts/lib/openzeppelin-contracts ] || (cd contracts && $F install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.6.1 --no-git >/dev/null)
+    read ADMIN ADMIN_K <<<"$(RUN=admin wallet admin)"
+    $C rpc anvil_setBalance $ADMIN 0x16345785D8A0000 --rpc-url $R >/dev/null
+    mkdir -p out
+    J=$( (cd contracts && TREASURY=$ADMIN PLATFORM_FEE_BP=100 EVALUATOR_FEE_BP=500 PAYMENT_TOKEN=$USDC \
+      $F script script/DeployERC8183.s.sol:DeployERC8183 --rpc-url $R --private-key $ADMIN_K --broadcast 2>&1) | grep "deployed at" | awk '{print $NF}')
+    [ -n "$J" ] || { echo "Could not deploy our ERC-8183 contract on the local chain."; exit 1; }
+    echo "$J" > out/own-contract-demo.txt
+  fi
   export OWN_JOB_CONTRACT=$J
 else
   J=0x0b93793923CD5De81850aF8604a233f3f24d461e

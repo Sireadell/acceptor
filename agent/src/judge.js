@@ -68,7 +68,8 @@ export async function judgeJob({ jobId, rail, order, deliverable }, { checkers =
       .reduce((s, c) => s + c.priceUsd, 0)
       .toFixed(6)
   );
-  const recorded = claims.flatMap((c) => c.checks).some((c) => c.receipt?.mode === "recorded");
+  const modes = new Set(claims.flatMap((c) => c.checks).map((c) => (c.receipt?.mode === "recorded" ? "recorded" : "live")));
+  const evidence = modes.size === 0 ? "none" : modes.size === 2 ? "mixed" : [...modes][0];
 
   return {
     jobId: jobId === undefined || jobId === null ? null : String(jobId),
@@ -78,7 +79,7 @@ export async function judgeJob({ jobId, rail, order, deliverable }, { checkers =
     claims,
     costUsd,
     spentUsd,
-    evidence: recorded ? "recorded" : "live",
+    evidence,
     splitter: split.splitter,
     checkers: all.map((c) => c.name),
     order: order ?? null,
