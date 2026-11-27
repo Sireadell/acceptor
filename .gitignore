@@ -17,3 +17,7 @@ contracts/lib/
 contracts/out/
 contracts/cache/
 contracts/broadcast/
+
+# Judge agent working output
+agent/receipts/
+agent/deliveries/

@@ -1,0 +1,43 @@
+{
+  "about": "Recorded Telegraph answers, replayed when TELEGRAPH_LIVE is not 1. origin live = bought from Telegraph; origin sample = hand-written stand-in.",
+  "answers": {
+    "CORPORATE_REGISTRY_LOOKUP_GENERAL|look up stripe, inc. in the corporate registry. in which jurisdiction is it registered, and is it active?": {
+      "origin": "sample",
+      "note": "Sample answer written by hand for the offline demo, shaped like a Telegraph reply. Not bought from Telegraph. Replace with TELEGRAPH_LIVE=1 TELEGRAPH_RECORD=1.",
+      "recordedAt": null,
+      "question": "Look up Stripe, Inc. in the corporate registry. In which jurisdiction is it registered, and is it active?",
+      "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "body": {
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "miner_id": null,
+        "miner_name": null,
+        "signal_hash": null,
+        "cost_usd": 0.01,
+        "result": {
+          "summary": "Stripe, Inc. is a Delaware corporation. Status: active, in good standing.",
+          "jurisdiction": "Delaware",
+          "status": "Active"
+        }
+      }
+    },
+    "SANCTIONS_SCREENING_MATCH_GENERAL|screen \"stripe, inc.\" against sanctions lists (ofac sdn, un, eu, uk). is there a match?": {
+      "origin": "sample",
+      "note": "Sample answer written by hand for the offline demo, shaped like a Telegraph reply. Not bought from Telegraph. Replace with TELEGRAPH_LIVE=1 TELEGRAPH_RECORD=1.",
+      "recordedAt": null,
+      "question": "Screen \"Stripe, Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+      "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "body": {
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "miner_id": null,
+        "miner_name": null,
+        "signal_hash": null,
+        "cost_usd": 0.01,
+        "result": {
+          "summary": "No match for Stripe, Inc. on OFAC SDN, UN, EU or UK lists.",
+          "match": false,
+          "match_count": 0
+        }
+      }
+    }
+  }
+}
