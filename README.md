@@ -6,14 +6,16 @@ Built for Telegraph Protocol Season II, Apps & Agents track. Telegraph use case:
 
 ## Status
 
-Work in progress. What runs today is the payment and refund flow on a local copy of Base Sepolia. The judge agent, the Telegraph checks and the public job ledger are being built and will land in this repo before the Season II deadline. Test network and test money only.
+Work in progress. The judge runs end to end on a local copy of Base Sepolia: it reads a job, checks the claims, and pays, refunds or holds. Live Telegraph buying is wired in. The demo replays saved sample answers so anyone can run it for free, and its receipts label them "sample". Next: running on the public Base Sepolia network, real bought answers in the demo, and the public job ledger. Test network and test money only.
 
 | Part | State |
 |---|---|
 | Job contract (ERC-8183) with a 5% evaluator fee | In repo, 273 tests pass |
-| Script: full job on Virtuals' ACP contract, paid or refunded | In repo, runs on a local fork |
-| Script: full job on our own ERC-8183 deployment | In repo, runs on a local fork |
-| Judge agent (reads the work, buys checks, decides) | Building |
+| Judge agent: splits claims, checks them through Telegraph, decides, settles on chain | In repo, runs on a local fork, 36 tests pass |
+| Demo: three jobs (right, wrong, incomplete) settle as COMPLETE, REJECT, HOLD | In repo, `scripts/demo-local.sh` |
+| "Judge this job" HTTP endpoint and MCP tool | In repo, 15 tests pass, see `api/README.md` |
+| Outside-check plug-ins with a disclosure on every receipt | In repo, one working example (Base Sepolia payment check) |
+| Running on the public Base Sepolia network | Next |
 | Public job ledger with a receipt per job | Building |
 | 56-job test: AI model alone vs the same model with Telegraph answers vs Acceptor | Building |
 
@@ -52,8 +54,8 @@ Acceptor works in one place only: after the work is delivered and before the mon
 | Way | How | State |
 |---|---|---|
 | Name it as evaluator | Set Acceptor's address as the evaluator when you open a Virtuals ACP or ERC-8183 job | Address published here at launch |
-| Ask it to judge from your app | A "judge this job" HTTP endpoint and MCP tool | Planned |
-| Be a check it calls | If your service answers a kind of claim that comes up in jobs (did a payment land, does a wallet hold a token), Acceptor can call it for those claims, named on every receipt that uses it | Open to talk |
+| Ask it to judge from your app | `POST /judge` over HTTP, or the `judge_job` MCP tool | Runs locally, see `api/README.md` |
+| Be a check it calls | Add your service to `api/checkers.json`. Acceptor calls it for the kinds of claim you handle (did a payment land, does a wallet hold a token), and names it on every receipt that uses it | Works, one example included |
 
 Links between Season II entrants are disclosed on both sides, and neither side counts the other as outside users.
 
@@ -63,20 +65,23 @@ Needs [Foundry](https://book.getfoundry.sh).
 
 ```bash
 cd contracts
-forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts --no-git
+forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.6.1 --no-git
 forge test
 ```
 
-To run a full job on a local copy of Base Sepolia, copy `.env.example` to `.env`, fill in four test wallets, then:
+**See the judge work** (needs Node 20 and Foundry, no keys, nothing spent):
 
 ```bash
-anvil --fork-url https://sepolia.base.org --port 8546
-bash scripts/fork-job-virtuals.sh          # job on Virtuals' ACP contract, judge approves
-REJECT=1 bash scripts/fork-job-virtuals.sh # same, judge rejects and the buyer is refunded
-bash scripts/fork-job-own.sh               # job on our own ERC-8183 deployment
+cd agent && npm install && cd ..
+anvil --fork-url https://sepolia.base.org --port 8546    # in a second terminal
+bash scripts/demo-local.sh                               # three jobs on Virtuals' ACP contract
 ```
 
-The scripts print balances, so the 5% judge fee and 1% platform fee are visible.
+It opens three jobs (right work, wrong work, part of the work left out) and prints each verdict and the balances: the seller is paid on COMPLETE, the buyer is refunded on REJECT, and the HOLD job is refunded once it expires. Each receipt is saved in `agent/receipts/`. `RAIL=own bash scripts/demo-local.sh` runs the same three jobs on our own ERC-8183 contract, deploying it on the local chain first.
+
+**Judge from your app:** see `api/README.md` for `npm start`, a curl example, and the MCP setup.
+
+**Tests:** `cd agent && npm test` and `cd api && npm test`.
 
 ## Credits
 

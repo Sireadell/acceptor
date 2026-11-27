@@ -1,7 +1,7 @@
 // Talking to Telegraph's Engine, paid per question by x402 on Base Sepolia.
 //
-// Payment and engine code copied from AskLens (C:\Users\DELL\asklens\src\telegraph.js
-// and src/answer.js, same author), trimmed to what the judge needs. Each /v1/ask
+// Payment and engine code copied from AskLens (src/telegraph.js and
+// src/answer.js, same author), trimmed to what the judge needs. Each /v1/ask
 // call is x402-gated: the first try comes back 402 with the price, the wrapped
 // fetch signs a test-USDC payment and retries. Settlement only happens on a 2xx,
 // so a question the Engine refuses (422) is free.
