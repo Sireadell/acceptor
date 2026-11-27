@@ -1,15 +1,22 @@
 // The verdict rule. Never a silent pass:
 //   REJECT   if any required claim is contradicted (its checks agree it is false)
-//   HOLD     if any required claim has no usable evidence, or its checks disagree
+//   HOLD     if any required claim has no usable evidence, its checks disagree,
+//            or the only answer was partial
 //   COMPLETE only if every required claim is supported
 // A job with no required claims at all is HOLD, not COMPLETE.
 
+// A check can also say partial (the node answered only part of the question)
+// or conflict (two miners inside one ask gave different values). Both stop a
+// claim from being settled either way, so the job is held.
 export function claimStatus(claim) {
   if (claim.missing) return "missing";
-  const votes = (claim.checks || []).map((c) => c.supports).filter((s) => s === true || s === false);
+  const checks = claim.checks || [];
+  if (checks.some((c) => c.conflict)) return "disputed";
+  const votes = checks.map((c) => c.supports).filter((s) => s === true || s === false);
   const yes = votes.filter((v) => v).length;
   const no = votes.length - yes;
   if (yes > 0 && no > 0) return "disputed";
+  if (checks.some((c) => c.partial)) return "partial";
   if (no > 0) return "contradicted";
   if (yes > 0) return "supported";
   return "unchecked";
@@ -18,6 +25,7 @@ export function claimStatus(claim) {
 const WHY = {
   contradicted: "the checks say it is false",
   disputed: "two checks disagree",
+  partial: "Telegraph answered only part of it",
   missing: "the seller did not deliver it",
   unchecked: "no check could confirm or deny it",
 };

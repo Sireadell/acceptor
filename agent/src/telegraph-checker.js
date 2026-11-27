@@ -1,4 +1,8 @@
-// The built-in checker: one Telegraph question per claim.
+// The built-in checker: one auto-routed Telegraph ask per claim, through the
+// official routes in telegraph.js (Anjoman key first, escrow wallet second).
+// Every check carries the node's fulfillment: which miner gave each field,
+// what each was paid, and whether the answer was complete. A partial answer,
+// or miners that disagree, marks the check so the verdict rule holds the job.
 //
 // Live buying happens only when TELEGRAPH_LIVE=1 (or opts.live === true). Any
 // other run replays answers saved in agent/fixtures/telegraph.json, spends
@@ -10,7 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { routeClaim } from "./intents.js";
 import { supportsClaim } from "./compare.js";
-import { ask, extractAnswer, payingFetch, EngineError } from "./telegraph.js";
+import { ask, extractAnswer, readFulfillment, payMode, EngineError } from "./telegraph.js";
 import { askModel, modelReady } from "./anthropic.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -47,6 +51,13 @@ async function gradeWithModel(claim, answer) {
   return null;
 }
 
+function flagsOf(fulfillment) {
+  return {
+    partial: fulfillment.complete === false,
+    conflict: Boolean(fulfillment.conflicts),
+  };
+}
+
 export function telegraphChecker(opts = {}) {
   const live = opts.live ?? process.env.TELEGRAPH_LIVE === "1";
   const record = opts.record ?? process.env.TELEGRAPH_RECORD === "1";
@@ -68,20 +79,27 @@ export function telegraphChecker(opts = {}) {
   }
 
   async function checkLive(claim, route) {
-    const pay = opts.fetchFn ? { fetchFn: opts.fetchFn, decode: opts.decode } : await payingFetch();
     const at = new Date().toISOString();
+    const mode = opts.mode || payMode();
     try {
-      const { body, settlement } = await ask(route.question, pay);
+      const { body, receipt: payReceipt, payer } = await ask(route.question, {
+        mode,
+        fetchFn: opts.fetchFn,
+        ...(opts.sendIntent ? { intent: route.intent } : {}),
+      });
       const { text, raw } = extractAnswer(body.result);
       const { supports, gradedBy } = await judgeAnswer(claim, text, raw);
-      const priceUsd = typeof body.cost_usd === "number" ? body.cost_usd : DEFAULT_PRICE_USD;
+      const fulfillment = readFulfillment(body, payReceipt);
+      const priceUsd = fulfillment.priceUsd ?? DEFAULT_PRICE_USD;
       if (record) {
         saveFixture(fixturesPath, fixtureKey(route.intent, route.question), {
           origin: "live",
           recordedAt: at,
+          payMode: mode,
           question: route.question,
           expectedIntent: route.intent,
           body,
+          paymentReceipt: payReceipt ?? null,
         });
       }
       return {
@@ -90,8 +108,10 @@ export function telegraphChecker(opts = {}) {
         priceUsd,
         answer: text ?? (raw === null ? null : JSON.stringify(raw)),
         supports,
+        ...flagsOf(fulfillment),
         receipt: {
           mode: "live",
+          payMode: mode,
           at,
           question: route.question,
           expectedIntent: route.intent,
@@ -100,8 +120,9 @@ export function telegraphChecker(opts = {}) {
           minerId: body.miner_id ?? null,
           minerName: body.miner_name ?? null,
           signalHash: body.signal_hash ?? null,
-          paymentTx: settlement?.transaction ?? settlement?.tx ?? null,
-          payer: pay.payer ?? null,
+          paymentReceipt: payReceipt ?? null,
+          payer: payer ?? null,
+          fulfillment,
           gradedBy,
         },
       };
@@ -114,6 +135,7 @@ export function telegraphChecker(opts = {}) {
         supports: null,
         receipt: {
           mode: "live",
+          payMode: mode,
           at,
           question: route.question,
           expectedIntent: route.intent,
@@ -161,12 +183,14 @@ export function telegraphChecker(opts = {}) {
       const body = entry.body || {};
       const { text, raw } = extractAnswer(body.result);
       const { supports, gradedBy } = await judgeAnswer(claim, text, raw);
+      const fulfillment = readFulfillment(body, entry.paymentReceipt);
       return {
         source: "telegraph",
         intent: body.intent || route.intent,
-        priceUsd: typeof body.cost_usd === "number" ? body.cost_usd : DEFAULT_PRICE_USD,
+        priceUsd: fulfillment.priceUsd ?? DEFAULT_PRICE_USD,
         answer: text ?? (raw === null ? null : JSON.stringify(raw)),
         supports,
+        ...flagsOf(fulfillment),
         receipt: {
           mode: "recorded",
           found: true,
@@ -178,6 +202,8 @@ export function telegraphChecker(opts = {}) {
           routedIntent: body.intent ?? null,
           minerName: body.miner_name ?? null,
           signalHash: body.signal_hash ?? null,
+          payMode: entry.payMode ?? null,
+          fulfillment,
           spentUsd: 0,
           gradedBy,
         },
