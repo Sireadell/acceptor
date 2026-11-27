@@ -69,7 +69,7 @@ row() { printf "  %-8s buyer %8s   seller %8s   judge %8s   job contract %8s\n" 
 
 ORDER='{"type":"due_diligence","company":"Stripe, Inc.","requires":["registration","sanctions"],"ask":"Confirm where Stripe, Inc. is registered, that it is active, and screen it against sanctions lists."}'
 WORK_RIGHT='{"company":"Stripe, Inc.","registration":{"jurisdiction":"Delaware","active":true},"sanctions":{"match":false}}'
-WORK_WRONG='{"company":"Stripe, Inc.","registration":{"jurisdiction":"Nevada","active":true},"sanctions":{"match":false}}'
+WORK_WRONG='{"company":"Stripe, Inc.","registration":{"jurisdiction":"Delaware","active":true},"sanctions":{"match":true}}'
 WORK_PART='{"company":"Stripe, Inc.","registration":{"jurisdiction":"Delaware","active":true}}'
 
 for a in $BUYER $SELLER $JUDGE; do
@@ -106,7 +106,7 @@ echo "Order for all three jobs: due diligence on Stripe, Inc. (registry + sancti
 echo
 row "start"
 A=$(open_job right "$WORK_RIGHT");  echo "  job $A: seller says Delaware, active, no sanctions match   (right)"
-B=$(open_job wrong "$WORK_WRONG");  echo "  job $B: seller says Nevada, active, no sanctions match     (wrong)"
+B=$(open_job wrong "$WORK_WRONG");  echo "  job $B: seller says Stripe matches a sanctions list       (wrong)"
 P=$(open_job part  "$WORK_PART");   echo "  job $P: seller says Delaware, active, no sanctions check   (incomplete)"
 row "funded"
 echo
@@ -126,4 +126,4 @@ fi
 row "end"
 echo
 echo "Receipts: agent/receipts/$RAIL-$A.json  $RAIL-$B.json  $RAIL-$P.json"
-[ "${TELEGRAPH_LIVE:-0}" = 1 ] || echo "Telegraph checks were replayed from agent/fixtures (marked \"recorded\" in each receipt). Nothing was spent."
+[ "${TELEGRAPH_LIVE:-0}" = 1 ] || echo "Telegraph checks were replayed from answers bought on 2026-11-27 (agent/fixtures, marked \"recorded\" in each receipt). Nothing was spent on this run."

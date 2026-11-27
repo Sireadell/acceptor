@@ -1,42 +1,1065 @@
 {
-  "about": "Recorded Telegraph answers, replayed when TELEGRAPH_LIVE is not 1. origin live = bought from Telegraph; origin sample = hand-written stand-in.",
+  "about": "Telegraph answers bought live on 2026-11-27 through the Anjoman key route (TELEGRAPH_LIVE=1 TELEGRAPH_RECORD=1) and replayed for free otherwise. Every entry has origin \"live\" and its payment receipt.",
   "answers": {
     "CORPORATE_REGISTRY_LOOKUP_GENERAL|look up stripe, inc. in the corporate registry. in which jurisdiction is it registered, and is it active?": {
-      "origin": "sample",
-      "note": "Sample answer written by hand for the offline demo, shaped like a Telegraph reply. Not bought from Telegraph. Replace with TELEGRAPH_LIVE=1 TELEGRAPH_RECORD=1.",
-      "recordedAt": null,
+      "origin": "live",
+      "recordedAt": "2026-11-27T15:02:28.048Z",
+      "payMode": "key",
       "question": "Look up Stripe, Inc. in the corporate registry. In which jurisdiction is it registered, and is it active?",
       "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
       "body": {
-        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
-        "miner_id": null,
-        "miner_name": null,
-        "signal_hash": null,
-        "cost_usd": 0.01,
+        "miner_id": "9002",
+        "miner_name": "TxLens",
+        "endpoint": "/b2b-identity",
         "result": {
-          "summary": "Stripe, Inc. is a Delaware corporation. Status: active, in good standing.",
-          "jurisdiction": "Delaware",
-          "status": "Active"
+          "company": "Stripe, Inc.",
+          "domain": "stripe.com",
+          "employee_count": null,
+          "industry": "financial technology (fintech)",
+          "headquarters": "United States"
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "company": "ok",
+          "domain": "ok",
+          "employee_count": "rejected",
+          "industry": "ok",
+          "headquarters": "ok"
+        },
+        "input": {
+          "company": "Stripe, Inc."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 884,
+        "timestamp": "2026-11-27T15:02:43.971131123Z",
+        "reasoning": "Intent: The user is asking to look up a specific company ('Stripe, Inc.') in a corporate registry and wants to know its jurisdiction of registration and active status. This directly matches the description of CORPORATE_REGISTRY_LOOKUP_GENERAL. B2B_IDENTITY_ENRICHMENT_GENERAL is a secondary option as it also deals with company information, but the primary intent is more specific to registry lookups. (runner-up: the top intent's required input is not in the request)\nMiner: The user is asking for B2B identity enrichment for 'Stripe, Inc.'. The TxLens miner has an endpoint `/b2b-identity` that serves the `B2B_IDENTITY_ENRICHMENT_GENERAL` intent. This endpoint accepts a `query` parameter, which should be populated with the company name provided in the user's request.",
+        "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x1cb2b491825483de4352c66ce631282a4c2d192ab14852de7178918eafaf6e34",
+        "warnings": [
+          "The response does not include: Is Stripe, Inc. active?",
+          "The response does not include: Look up Stripe, Inc. in the corporate registry.",
+          "The response does not include: In which jurisdiction is Stripe, Inc. registered?",
+          "The response does not include: is it active?"
+        ],
+        "payments": [
+          {
+            "miner": "txlens",
+            "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0x7503f1b28c9b1f8e62523d507b9c44c721d68ed091432144ebf249ce9ac5bf62"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "txlens",
+            "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Stripe, Inc. is the legal name of the company, which provides online payment processing and financial infrastructure services for internet businesses. It operates in the financial technology (fintech) industry, offering APIs for payments, b...",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "Stripe, Inc. is the legal name of the company, which provides online payment processing and financial infrastructure services for internet businesses. It operates in the financial technology (fintech) industry, offering APIs for payments, billing, fraud prevention, and related tools. The company is headquartered in the United States, with its primary office in San Francisco, California. Stripe was founded in 2010 by brothers Patrick and John Collison. It is a large private firm with tens of thousands of employees worldwide and a valuation in the tens of billions of dollars. Its official website domain is stripe.com."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "b2b-identity-enrichment:query: Stripe, Inc.",
+              "name": "canonical",
+              "path": "$.canonical",
+              "type": "string",
+              "value": "b2b-identity-enrichment:query: Stripe, Inc."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "0.8",
+              "name": "confidence",
+              "path": "$.confidence",
+              "type": "number",
+              "value": 0.8
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "0",
+              "name": "cost_usd",
+              "path": "$.cost_usd",
+              "type": "integer",
+              "value": 0
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ok",
+              "name": "status",
+              "path": "$.status",
+              "type": "string",
+              "value": "ok"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Stripe, Inc. is the legal name of the company, which provides online payment processing and financial infrastructure services for internet businesses. It operates in the financial technology (fintech) industry, offering APIs for payments, b...",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "Stripe, Inc. is the legal name of the company, which provides online payment processing and financial infrastructure services for internet businesses. It operates in the financial technology (fintech) industry, offering APIs for payments, billing, fraud prevention, and related tools. The company is headquartered in the United States, with its primary office in San Francisco, California. Stripe was founded in 2010 by brothers Patrick and John Collison. It is a large private firm with tens of thousands of employees worldwide and a valuation in the tens of billions of dollars. Its official website domain is stripe.com."
+            }
+          ],
+          "raw_sha256": "f632b15b07621fe12adf39aeb00cbb70f6d209ae67f80e116b3f9d9c8fe9e75d"
         }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x7503f1b28c9b1f8e62523d507b9c44c721d68ed091432144ebf249ce9ac5bf62",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "6121",
+        "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 67,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795791771
       }
     },
     "SANCTIONS_SCREENING_MATCH_GENERAL|screen \"stripe, inc.\" against sanctions lists (ofac sdn, un, eu, uk). is there a match?": {
-      "origin": "sample",
-      "note": "Sample answer written by hand for the offline demo, shaped like a Telegraph reply. Not bought from Telegraph. Replace with TELEGRAPH_LIVE=1 TELEGRAPH_RECORD=1.",
-      "recordedAt": null,
+      "origin": "live",
+      "recordedAt": "2026-11-27T15:02:51.322Z",
+      "payMode": "key",
       "question": "Screen \"Stripe, Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
       "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
       "body": {
-        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-        "miner_id": null,
-        "miner_name": null,
-        "signal_hash": null,
-        "cost_usd": 0.01,
+        "miner_id": "302",
+        "miner_name": "ChainSight — Universal Intelligence & Data Oracle",
+        "endpoint": "/sanctions",
         "result": {
-          "summary": "No match for Stripe, Inc. on OFAC SDN, UN, EU or UK lists.",
-          "match": false,
-          "match_count": 0
+          "name": "Stripe Inc",
+          "matched": false,
+          "matches": null,
+          "lists": null,
+          "match_score": null,
+          "parts": [
+            {
+              "part": "Screen \"Stripe, Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+              "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+              "miner": "praman-compliance-miner",
+              "fields": {
+                "name": "Stripe, Inc.",
+                "matched": false,
+                "lists": [
+                  "US Treasury OFAC SDN"
+                ],
+                "match_score": 0
+              }
+            }
+          ]
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "name": "ok",
+          "matched": "ok",
+          "matches": "missing",
+          "lists": "missing",
+          "match_score": "missing"
+        },
+        "input": {
+          "name": "Stripe, Inc."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 2188,
+        "timestamp": "2026-11-27T15:03:08.791630713Z",
+        "reasoning": "Intent: The user explicitly asks to screen a company ('Stripe, Inc.') against specific sanctions lists (OFAC SDN, UN, EU, UK) and determine if there is a match. This directly aligns with the SANCTIONS_SCREENING_MATCH_GENERAL intent. As a secondary option, VENDOR_VERIFY_GENERAL is relevant because sanctions screening is often a component of vendor verification, although the primary request is more specific.\nMiner: The user is asking to screen an entity against sanctions lists. The ChainSight miner has an endpoint at /sanctions that is specifically designed for sanctions screening and matches the SANCTIONS_SCREENING_MATCH_GENERAL intent. The 'name' parameter from the user's input is mapped directly to the 'query' field required by this endpoint.",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xa56f7bdbdff755ff21c676e72ebb29022784fc886a96a734dac19055ba7a445d",
+        "warnings": [
+          "Sources returned conflicting information for: answer",
+          "Sources returned conflicting information for: source"
+        ],
+        "payments": [
+          {
+            "miner": "chainsight-oracle",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0x5a908ccf00bbd59daefeeb856b2a6ea887e0e6f009c764c1b1e9a30db0ec22eb"
+          },
+          {
+            "miner": "praman-compliance-miner",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0x16b9883e5dbad0c2f47ea061e1800ffd0d049f5b91757c7a83475bf48c850e6c"
+          }
+        ],
+        "cost_usd_total": 0.02,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "chainsight-oracle",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "No match for \"Stripe Inc\" was found on the U.S. Treasury OFAC Specially Designated Nationals (SDN) list, the primary U.S. sanctions list. Based on this screening \"Stripe Inc\" does not appear to be a currently OFAC-designated party; this scr...",
+              "name": "answer",
+              "path": "$.answer",
+              "source": "chainsight-oracle/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "No match for \"Stripe Inc\" was found on the U.S. Treasury OFAC Specially Designated Nationals (SDN) list, the primary U.S. sanctions list. Based on this screening \"Stripe Inc\" does not appear to be a currently OFAC-designated party; this screening covers the OFAC SDN list and not every global watchlist."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Stripe Inc",
+              "name": "entity",
+              "path": "$.entity",
+              "source": "chainsight-oracle/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "Stripe Inc"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "false",
+              "name": "match",
+              "path": "$.match",
+              "source": "chainsight-oracle/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "No match for \"Stripe Inc\" was found on the U.S. Treasury OFAC Specially Designated Nationals (SDN) list, the primary U.S. sanctions list. Based on this screening \"Stripe Inc\" does not appear to be a currently OFAC-designated party; this scr...",
+              "name": "signal",
+              "path": "$.signal",
+              "source": "chainsight-oracle/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "No match for \"Stripe Inc\" was found on the U.S. Treasury OFAC Specially Designated Nationals (SDN) list, the primary U.S. sanctions list. Based on this screening \"Stripe Inc\" does not appear to be a currently OFAC-designated party; this screening covers the OFAC SDN list and not every global watchlist."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ofac-sdn",
+              "name": "source",
+              "path": "$.source",
+              "source": "chainsight-oracle/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "ofac-sdn"
+            },
+            {
+              "absence": "authoritative_absence",
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "{\"answer\":\"No match for \\\"Stripe Inc\\\" was found on the U. [a successful lookup against ofac reports no record]",
+              "name": "record_exists",
+              "path": "$",
+              "source": "chainsight-oracle/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "absence",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Stripe, Inc.\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for standard ...",
+              "name": "answer",
+              "path": "$.answer",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Stripe, Inc.\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for standard commercial transaction processing as of 2026-11-27T15:03:38.549Z."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "2026-11-27T15:03:38.550Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "date",
+              "value": "2026-11-27T15:03:38.550Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "1",
+              "name": "confidence",
+              "path": "$.confidence",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "integer",
+              "value": 1
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Stripe, Inc.\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for standard ...",
+              "name": "explanation",
+              "path": "$.explanation",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Stripe, Inc.\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for standard commercial transaction processing as of 2026-11-27T15:03:38.549Z."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "SANCTIONS_SCREENING_MATCH_GENERAL",
+              "name": "intent",
+              "path": "$.intent",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "SANCTIONS_SCREENING_MATCH_GENERAL"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "[\"US Treasury OFAC SDN\"]",
+              "name": "lists",
+              "path": "$.lists",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "list",
+              "value": [
+                "US Treasury OFAC SDN"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0",
+              "name": "match_count",
+              "path": "$.match_count",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "integer",
+              "value": 0
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "false",
+              "name": "match_found",
+              "path": "$.match_found",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0",
+              "name": "match_score",
+              "path": "$.match_score",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "integer",
+              "value": 0
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "false",
+              "name": "matched",
+              "path": "$.matched",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Stripe, Inc.",
+              "name": "name",
+              "path": "$.name",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "Stripe, Inc."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "false",
+              "name": "near_miss",
+              "path": "$.near_miss",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0",
+              "name": "near_miss_count",
+              "path": "$.near_miss_count",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "integer",
+              "value": 0
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Stripe, Inc.",
+              "name": "query_name",
+              "path": "$.query_name",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "Stripe, Inc."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Stripe, Inc.\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for standard ...",
+              "name": "reason",
+              "path": "$.reason",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Stripe, Inc.\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for standard commercial transaction processing as of 2026-11-27T15:03:38.549Z."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "[\"VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \\\"Stripe, Inc.\\\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for stand...",
+              "name": "results",
+              "path": "$.results",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "list",
+              "value": [
+                "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Stripe, Inc.\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for standard commercial transaction processing as of 2026-11-27T15:03:38.549Z."
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "false",
+              "name": "review_required",
+              "path": "$.review_required",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "1",
+              "name": "schema_version",
+              "path": "$.schema_version",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "integer",
+              "value": 1
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "true",
+              "name": "screened",
+              "path": "$.screened",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "2026-11-15T18:26:30.134Z",
+              "name": "sdn_last_loaded",
+              "path": "$.sdn_last_loaded",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "date",
+              "value": "2026-11-15T18:26:30.134Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "19565",
+              "name": "sdn_list_size",
+              "path": "$.sdn_list_size",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "integer",
+              "value": 19565
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "US Treasury OFAC SDN List (treasury.gov/ofac)",
+              "name": "source",
+              "path": "$.source",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "US Treasury OFAC SDN List (treasury.gov/ofac)"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://sanctionssearch.ofac.treas.gov/",
+              "name": "source_url",
+              "path": "$.source_url",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "url",
+              "value": "https://sanctionssearch.ofac.treas.gov/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Stripe, Inc.\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for standard ...",
+              "name": "summary",
+              "path": "$.summary",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Stripe, Inc.\" against the US Treasury OFAC SDN list and Consolidated Sanctions List (19565 indexed records) returned zero sanctions matches. Counterparty is clear for standard commercial transaction processing as of 2026-11-27T15:03:38.549Z."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "CLEAR",
+              "name": "verdict",
+              "path": "$.verdict",
+              "source": "praman-compliance-miner/SANCTIONS_SCREENING_MATCH_GENERAL",
+              "type": "string",
+              "value": "CLEAR"
+            }
+          ],
+          "raw_sha256": "efca4c9d031122b0291bf50f41ec5c164e2f2f6e20f0d3bc2989edbfaec7e627"
         }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x5a908ccf00bbd59daefeeb856b2a6ea887e0e6f009c764c1b1e9a30db0ec22eb",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "6204",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 67,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795791822
+      }
+    },
+    "CORPORATE_REGISTRY_LOOKUP_GENERAL|look up stripe, inc. in the delaware corporate registry. is it registered there and active?": {
+      "origin": "live",
+      "recordedAt": "2026-11-27T15:07:31.735Z",
+      "payMode": "key",
+      "question": "Look up Stripe, Inc. in the Delaware corporate registry. Is it registered there and active?",
+      "params": {
+        "company": "Stripe, Inc.",
+        "jurisdiction": "Delaware"
+      },
+      "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "body": {
+        "miner_id": "6164",
+        "miner_name": "Praman Desk Compliance & Procurement Auditor",
+        "endpoint": "/api/miner/corporate-registry",
+        "result": {
+          "legal_name": "STRIPE GLOBAL HOLDINGS INC.",
+          "registration_id": "254900VYCQ4K0SLSXF22",
+          "active": true,
+          "jurisdiction": "US-DE",
+          "registered_address": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+          "incorporated": "2025-09-30"
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "legal_name": "ok",
+          "registration_id": "ok",
+          "active": "ok",
+          "jurisdiction": "ok",
+          "registered_address": "ok",
+          "incorporated": "ok"
+        },
+        "input": {
+          "company": "Stripe, Inc.",
+          "jurisdiction": "Delaware"
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 1241,
+        "timestamp": "2026-11-27T15:07:35.535260782Z",
+        "reasoning": "Intent: intent given by the caller\nMiner: input schema v3 mapped in code to GET /api/miner/corporate-registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "intent_version": 2,
+        "signal_hash": "0x179886b12cdadd76759a21501eda8a39c48f89bbbc7a39cb6484ba72ec954eae",
+        "warnings": [
+          "Some additional information was omitted from this response."
+        ],
+        "payments": [
+          {
+            "miner": "praman-compliance-miner",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0x1215c1f513be7a893151626156228b1ba8949fe3c6c83afa07a378cdbd96b19e"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "praman-compliance-miner",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "true",
+              "name": "active",
+              "path": "$.active",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Found 10 corporate registry record(s) for \"Stripe, Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED).",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "Found 10 corporate registry record(s) for \"Stripe, Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED)."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-27T15:07:35.421Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "type": "date",
+              "value": "2026-11-27T15:07:35.421Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Stripe, Inc",
+              "name": "company",
+              "path": "$.company",
+              "type": "string",
+              "value": "Stripe, Inc"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "0.96",
+              "name": "confidence",
+              "path": "$.confidence",
+              "type": "number",
+              "value": 0.96
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ACTIVE",
+              "name": "entity_status",
+              "path": "$.entity_status",
+              "type": "string",
+              "value": "ACTIVE"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Found 10 corporate registry record(s) for \"Stripe, Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED).",
+              "name": "explanation",
+              "path": "$.explanation",
+              "type": "string",
+              "value": "Found 10 corporate registry record(s) for \"Stripe, Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED)."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "true",
+              "name": "found",
+              "path": "$.found",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2025-09-30",
+              "name": "incorporated",
+              "path": "$.incorporated",
+              "type": "date",
+              "value": "2025-09-30"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+              "name": "intent",
+              "path": "$.intent",
+              "type": "string",
+              "value": "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "US-DE",
+              "name": "jurisdiction",
+              "path": "$.jurisdiction",
+              "type": "string",
+              "value": "US-DE"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "STRIPE GLOBAL HOLDINGS INC.",
+              "name": "legal_name",
+              "path": "$.legal_name",
+              "type": "string",
+              "value": "STRIPE GLOBAL HOLDINGS INC."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "254900VYCQ4K0SLSXF22",
+              "name": "lei",
+              "path": "$.lei",
+              "type": "string",
+              "value": "254900VYCQ4K0SLSXF22"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Found 10 corporate registry record(s) for \"Stripe, Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED).",
+              "name": "reason",
+              "path": "$.reason",
+              "type": "string",
+              "value": "Found 10 corporate registry record(s) for \"Stripe, Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED)."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+              "name": "registered_address",
+              "path": "$.registered_address",
+              "type": "string",
+              "value": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "254900VYCQ4K0SLSXF22",
+              "name": "registration_id",
+              "path": "$.registration_id",
+              "type": "string",
+              "value": "254900VYCQ4K0SLSXF22"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ISSUED",
+              "name": "registration_status",
+              "path": "$.registration_status",
+              "type": "string",
+              "value": "ISSUED"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "10",
+              "name": "result_count",
+              "path": "$.result_count",
+              "type": "integer",
+              "value": 10
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "354 Oyster Point Blvd, South San Francisco, US-CA, 94080, US",
+              "name": "headquarters_address",
+              "path": "$.results[0].headquarters_address",
+              "type": "string",
+              "value": "354 Oyster Point Blvd, South San Francisco, US-CA, 94080, US"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2025-12-01T16:18:21Z",
+              "name": "initial_registration",
+              "path": "$.results[0].initial_registration",
+              "type": "date",
+              "value": "2025-12-01T16:18:21Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-01-07T19:14:11Z",
+              "name": "last_update",
+              "path": "$.results[0].last_update",
+              "type": "date",
+              "value": "2026-01-07T19:14:11Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "XTIQ",
+              "name": "legal_form",
+              "path": "$.results[0].legal_form",
+              "type": "string",
+              "value": "XTIQ"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "5493001KJTIIGC8Y1R12",
+              "name": "registration_authority",
+              "path": "$.results[0].registration_authority",
+              "type": "string",
+              "value": "5493001KJTIIGC8Y1R12"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://search.gleif.org/#/record/254900VYCQ4K0SLSXF22",
+              "name": "source_url",
+              "path": "$.results[0].source_url",
+              "type": "url",
+              "value": "https://search.gleif.org/#/record/254900VYCQ4K0SLSXF22"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ISSUED",
+              "name": "status",
+              "path": "$.results[0].status",
+              "type": "string",
+              "value": "ISSUED"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1",
+              "name": "status_active",
+              "path": "$.results[0].status_active",
+              "type": "integer",
+              "value": 1
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "3275 North Benzing Road, ORCHARD PARK, US-NY, 14127, US",
+              "name": "headquarters_address",
+              "path": "$.results[1].headquarters_address",
+              "type": "string",
+              "value": "3275 North Benzing Road, ORCHARD PARK, US-NY, 14127, US"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1976-01-28",
+              "name": "incorporated",
+              "path": "$.results[1].incorporated",
+              "type": "date",
+              "value": "1976-01-28"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2014-06-21T01:46:00Z",
+              "name": "initial_registration",
+              "path": "$.results[1].initial_registration",
+              "type": "date",
+              "value": "2014-06-21T01:46:00Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "US-NY",
+              "name": "jurisdiction",
+              "path": "$.results[1].jurisdiction",
+              "type": "string",
+              "value": "US-NY"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2024-01-05T13:30:04Z",
+              "name": "last_update",
+              "path": "$.results[1].last_update",
+              "type": "date",
+              "value": "2024-01-05T13:30:04Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "PJ10",
+              "name": "legal_form",
+              "path": "$.results[1].legal_form",
+              "type": "string",
+              "value": "PJ10"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ACCENT STRIPE, INC.",
+              "name": "legal_name",
+              "path": "$.results[1].legal_name",
+              "type": "string",
+              "value": "ACCENT STRIPE, INC."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "549300EXGSL3RJS5DW95",
+              "name": "lei",
+              "path": "$.results[1].lei",
+              "type": "string",
+              "value": "549300EXGSL3RJS5DW95"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "3275 N BENZING ROAD, ORCHARD PARK, US-NY, 14127, US",
+              "name": "registered_address",
+              "path": "$.results[1].registered_address",
+              "type": "string",
+              "value": "3275 N BENZING ROAD, ORCHARD PARK, US-NY, 14127, US"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://search.gleif.org/#/record/549300EXGSL3RJS5DW95",
+              "name": "source_url",
+              "path": "$.results[1].source_url",
+              "type": "url",
+              "value": "https://search.gleif.org/#/record/549300EXGSL3RJS5DW95"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "LAPSED",
+              "name": "status",
+              "path": "$.results[1].status",
+              "type": "string",
+              "value": "LAPSED"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2009-04-13",
+              "name": "incorporated",
+              "path": "$.results[2].incorporated",
+              "type": "date",
+              "value": "2009-04-13"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2020-09-16T21:29:00Z",
+              "name": "initial_registration",
+              "path": "$.results[2].initial_registration",
+              "type": "date",
+              "value": "2020-09-16T21:29:00Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "STRIPE, LLC",
+              "name": "legal_name",
+              "path": "$.results[2].legal_name",
+              "type": "string",
+              "value": "STRIPE, LLC"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "c/o PROSHARE ADVISORS LLC, c/o CSC-LAWYERS INCORPORATING SERVICE COMPANY, 7 ST. PAUL STREET, SUITE 820, BALTIMORE, US-MD, 21202, US",
+              "name": "headquarters_address",
+              "path": "$.results[3].headquarters_address",
+              "type": "string",
+              "value": "c/o PROSHARE ADVISORS LLC, c/o CSC-LAWYERS INCORPORATING SERVICE COMPANY, 7 ST. PAUL STREET, SUITE 820, BALTIMORE, US-MD, 21202, US"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-07-30",
+              "name": "incorporated",
+              "path": "$.results[3].incorporated",
+              "type": "date",
+              "value": "2026-07-30"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ProShares UltraShort Stripe",
+              "name": "legal_name",
+              "path": "$.results[3].legal_name",
+              "type": "string",
+              "value": "ProShares UltraShort Stripe"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "c/o CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON, US-DE, 19808, US",
+              "name": "registered_address",
+              "path": "$.results[3].registered_address",
+              "type": "string",
+              "value": "c/o CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON, US-DE, 19808, US"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "c/o Volatility Shares LLC, c/o RAD REGISTERED AGENTS !!!!!!!!! LLC, 8 THE GREEN, SUITE I, DOVER, US-DE, 19901, US",
+              "name": "headquarters_address",
+              "path": "$.results[4].headquarters_address",
+              "type": "string",
+              "value": "c/o Volatility Shares LLC, c/o RAD REGISTERED AGENTS !!!!!!!!! LLC, 8 THE GREEN, SUITE I, DOVER, US-DE, 19901, US"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-08-11",
+              "name": "incorporated",
+              "path": "$.results[4].incorporated",
+              "type": "date",
+              "value": "2026-08-11"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2x Stripe ETF",
+              "name": "legal_name",
+              "path": "$.results[4].legal_name",
+              "type": "string",
+              "value": "2x Stripe ETF"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Found 10 corporate registry record(s) for \"Stripe, Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED).",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "Found 10 corporate registry record(s) for \"Stripe, Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED)."
+            }
+          ],
+          "raw_sha256": "94ae69ccdaef911d63cc38576da6d557c79103ff3d732fd3b18ce9471a8f82be"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x1215c1f513be7a893151626156228b1ba8949fe3c6c83afa07a378cdbd96b19e",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "6201",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 67,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795792060
       }
     }
   }

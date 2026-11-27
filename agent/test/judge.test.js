@@ -2,7 +2,8 @@ import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { judgeJob, telegraphChecker } from "../src/judge.js";
 
 before(() => {
@@ -52,7 +53,8 @@ const part = { registration: { jurisdiction: "Delaware", active: true } };
 const noSpend = () => {
   throw new Error("replay mode must never call the network");
 };
-const replay = () => telegraphChecker({ live: false, useModel: false, fetchFn: noSpend });
+const TEST_FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "fixtures", "telegraph.json");
+const replay = () => telegraphChecker({ live: false, useModel: false, fetchFn: noSpend, fixturesPath: TEST_FIXTURES });
 
 test("the demo trio: right, wrong and incomplete work", async () => {
   const t = replay();
@@ -256,4 +258,31 @@ test("the backend's 400 for an empty balance is read as BALANCE_TOO_LOW", async 
   const c = await withKey(() => telegraphChecker({ live: true, useModel: false, fetchFn: fakeFetch }).check(registryClaim));
   assert.equal(c.receipt.error, "BALANCE_TOO_LOW");
   assert.equal(c.priceUsd, 0);
+});
+
+test("key-mode reply with no fulfillment block: paid miner comes from the receipt", async () => {
+  const { readFulfillment } = await import("../src/telegraph.js");
+  const f = readFulfillment(
+    { miner_id: "302", miner_name: "orchestrator", result: { matched: false, parts: [{ part: "p", intent: "SANCTIONS_SCREENING_MATCH_GENERAL", miner: "praman-compliance-miner" }] }, field_status: { matched: "ok", lists: "missing" } },
+    { receipt_hash: "0xr", miner: "6204", amount_uusdc: "10000" }
+  );
+  assert.equal(f.status, "answered");
+  assert.equal(f.complete, null);
+  assert.deepEqual(f.payments, [{ minerId: "6204", minerName: null, amountUsd: 0.01, receiptHash: "0xr" }]);
+  assert.equal(f.answeredBy.parts[0].miner, "praman-compliance-miner");
+  assert.equal(f.priceUsd, 0.01);
+  assert.equal(f.fieldStatus.lists, "missing");
+});
+
+test("registry claims send the intent and its params; the node still picks the miner", async () => {
+  let sent;
+  const fakeFetch = async (_u, init) => {
+    sent = JSON.parse(init.body);
+    return keyReply({ legal_name: "Stripe, Inc.", active: true, jurisdiction: "US-DE" }, undefined);
+  };
+  const c = await withKey(() => telegraphChecker({ live: true, useModel: false, fetchFn: fakeFetch }).check(registryClaim));
+  assert.equal(sent.intent, "CORPORATE_REGISTRY_LOOKUP_GENERAL");
+  assert.deepEqual(sent.params, { company: "Stripe, Inc.", jurisdiction: "Delaware" });
+  assert.equal(sent.miner, undefined);
+  assert.equal(c.supports, true);
 });

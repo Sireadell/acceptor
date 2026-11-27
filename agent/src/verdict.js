@@ -30,6 +30,16 @@ const WHY = {
   unchecked: "no check could confirm or deny it",
 };
 
+// An unchecked claim says why when a check left a note (e.g. "the registry
+// answered for a different company").
+function whyOpen(row) {
+  if (row.status === "unchecked") {
+    const note = (row.claim.checks || []).map((c) => c.receipt?.matchNote || c.receipt?.note).find(Boolean);
+    if (note) return `no check could confirm or deny it: ${note.replace(/\.$/, "")}`;
+  }
+  return WHY[row.status];
+}
+
 export function decide(claims) {
   const required = claims.filter((c) => c.required);
   const rows = required.map((c) => ({ claim: c, status: claimStatus(c) }));
@@ -52,7 +62,7 @@ export function decide(claims) {
     return {
       verdict: "HOLD",
       reason: `Held: ${open.length} required claim(s) not settled. ${open
-        .map((r) => `"${short(r.claim)}" (${WHY[r.status]})`)
+        .map((r) => `"${short(r.claim)}" (${whyOpen(r)})`)
         .join("; ")}`,
     };
   }

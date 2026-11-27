@@ -20,10 +20,23 @@ export const INTENTS = {
 
 // claim.kind -> intent + question
 const ROUTES = {
-  registration: (c) => ({
-    intent: INTENTS.CORPORATE_REGISTRY_LOOKUP,
-    question: `Look up ${c.subject} in the corporate registry. In which jurisdiction is it registered, and is it active?`,
-  }),
+  // The registry intent takes params { company, jurisdiction } and answers
+  // { active, jurisdiction, legal_name, ... } (from /engine/v1/intents). A plain
+  // question was routed to company-profile enrichment on 2026-11-27, so when the
+  // claim names a jurisdiction we send the intent and its params: the node still
+  // picks the miner, we only say which register to search. A company not found
+  // in the claimed register comes back inactive or not found, which contradicts.
+  registration: (c) =>
+    c.expected?.jurisdiction
+      ? {
+          intent: INTENTS.CORPORATE_REGISTRY_LOOKUP,
+          question: `Look up ${c.subject} in the ${c.expected.jurisdiction} corporate registry. Is it registered there and active?`,
+          params: { company: String(c.subject), jurisdiction: String(c.expected.jurisdiction) },
+        }
+      : {
+          intent: INTENTS.CORPORATE_REGISTRY_LOOKUP,
+          question: `Look up ${c.subject} in the corporate registry. In which jurisdiction is it registered, and is it active?`,
+        },
   sanctions: (c) => ({
     intent: INTENTS.SANCTIONS_SCREENING_MATCH,
     question: `Screen "${c.subject}" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?`,

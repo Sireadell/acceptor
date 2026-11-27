@@ -22,8 +22,44 @@ function mentions(text, name) {
   return re.test(text);
 }
 
+// Registries often give ISO 3166-2 codes ("US-DE"). Turn the US ones into names.
+const US_CODES = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut",
+  DE: "Delaware", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa",
+  KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan",
+  MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire",
+  NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio",
+  OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota",
+  TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia",
+  WI: "Wisconsin", WY: "Wyoming",
+};
+
+export function expandJurisdictionCodes(text) {
+  return String(text ?? "").replace(/\bUS-([A-Z]{2})\b/g, (m, c) => (US_CODES[c] ? `${US_CODES[c]} (${m})` : m));
+}
+
+// "Stripe, Inc." and "STRIPE INC" are one name; "Stripe Global Holdings Inc." is another company.
+const SUFFIXES = new Set(["inc", "incorporated", "llc", "ltd", "limited", "corp", "corporation", "co", "company", "plc", "gmbh", "sa", "ag", "bv", "nv", "the"]);
+export function normaliseName(name) {
+  return lower(name)
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && !SUFFIXES.has(w))
+    .join(" ");
+}
+
+// When the registry names the entity it found and it is not the claimed one,
+// the answer is about another company and cannot settle the claim.
+export function entityMismatch(claim, raw) {
+  if (claim.kind !== "registration" || !claim.subject) return null;
+  const found = rawField(raw, ["legal_name", "company_name", "entity_name", "name"]);
+  if (typeof found !== "string" || !found.trim()) return null;
+  return normaliseName(found) === normaliseName(claim.subject) ? null : found;
+}
+
 // "West Virginia" contains "Virginia": keep only the longest names found.
 function jurisdictionsIn(text) {
+  text = expandJurisdictionCodes(text);
   const found = JURISDICTIONS.filter((j) => mentions(text, j));
   return found.filter((j) => !found.some((k) => k !== j && k.toLowerCase().includes(j.toLowerCase())));
 }
@@ -33,9 +69,16 @@ function rawField(raw, names) {
   for (const n of names) {
     if (raw[n] !== undefined && raw[n] !== null) return raw[n];
   }
-  for (const k of ["data", "result", "body"]) {
+  for (const k of ["data", "result", "body", "fields"]) {
     if (raw[k] && typeof raw[k] === "object") {
       const v = rawField(raw[k], names);
+      if (v !== undefined) return v;
+    }
+  }
+  // Multi-part answers: { parts: [{ intent, miner, fields: {...} }] }
+  if (Array.isArray(raw.parts)) {
+    for (const p of raw.parts) {
+      const v = rawField(p?.fields, names);
       if (v !== undefined) return v;
     }
   }
@@ -47,10 +90,15 @@ export function compareRegistration(claim, text, raw) {
   const exp = claim.expected || {};
   if (/\b(no record|not found|no (company|entity) found|could not find)\b/.test(t)) return false;
 
+  // The registry intent's scored field is a boolean `active`; it wins over text.
   let active = null;
-  const status = lower(rawField(raw, ["status", "company_status", "entity_status"]));
+  const flag = rawField(raw, ["active", "registered", "is_active"]);
+  if (typeof flag === "boolean") active = flag;
+  const status = lower(rawField(raw, ["status", "company_status", "entity_status", "registration_status"]));
   const statusText = status || t;
-  if (/\b(dissolved|inactive|revoked|struck off|forfeited|cancelled|void)\b/.test(statusText)) active = false;
+  if (active !== null) {
+    /* keep the registry's own flag */
+  } else if (/\b(dissolved|inactive|revoked|struck off|forfeited|cancelled|void|closed)\b/.test(statusText)) active = false;
   else if (/\b(active|good standing|registered|existing|live)\b/.test(statusText)) active = true;
 
   let jurisdictionOk = null;
@@ -76,7 +124,7 @@ export function compareRegistration(claim, text, raw) {
 
 export function compareSanctions(claim, text, raw) {
   const exp = claim.expected || {};
-  let match = rawField(raw, ["match", "is_match", "sanctioned", "hit"]);
+  let match = rawField(raw, ["match", "matched", "is_match", "sanctioned", "hit"]);
   if (typeof match !== "boolean") {
     const n = rawField(raw, ["match_count", "matches_count", "hits"]);
     if (typeof n === "number") match = n > 0;
@@ -125,7 +173,14 @@ const BY_KIND = {
 };
 
 export function supportsClaim(claim, text, raw) {
-  if (text === null && raw === null) return null;
+  return explainClaim(claim, text, raw).supports;
+}
+
+// Same as supportsClaim, plus a plain note when the answer is set aside.
+export function explainClaim(claim, text, raw) {
+  if (text === null && raw === null) return { supports: null, note: "empty answer" };
+  const other = entityMismatch(claim, raw);
+  if (other) return { supports: null, note: `The registry answered for "${other}", a different company from "${claim.subject}".` };
   const fn = BY_KIND[claim.kind];
-  return fn ? fn(claim, text ?? "", raw) : null;
+  return { supports: fn ? fn(claim, text ?? "", raw) : null, note: null };
 }

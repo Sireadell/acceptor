@@ -53,3 +53,31 @@ test("yes/no answers", () => {
   assert.equal(compareYesNo({}, "No, that is wrong."), false);
   assert.equal(compareYesNo({}, "It depends."), null);
 });
+
+import { explainClaim, normaliseName, expandJurisdictionCodes } from "../src/compare.js";
+
+test("registry codes like US-DE are read as the state", () => {
+  assert.equal(expandJurisdictionCodes("US-DE"), "Delaware (US-DE)");
+  assert.equal(compareRegistration(reg("Delaware"), "", { active: true, jurisdiction: "US-DE" }), true);
+  assert.equal(compareRegistration(reg("Nevada"), "", { active: true, jurisdiction: "US-DE" }), false);
+});
+
+test("the registry's active flag wins over its text", () => {
+  assert.equal(compareRegistration(reg("Delaware"), "", { active: false, jurisdiction: "US-DE" }), false);
+});
+
+test("an answer about a different company cannot settle the claim", () => {
+  const claim = { kind: "registration", subject: "Stripe, Inc.", expected: { jurisdiction: "Delaware", active: true } };
+  const other = explainClaim(claim, "", { legal_name: "STRIPE GLOBAL HOLDINGS INC.", active: true, jurisdiction: "US-DE" });
+  assert.equal(other.supports, null);
+  assert.match(other.note, /STRIPE GLOBAL HOLDINGS INC\./);
+  const same = explainClaim(claim, "", { legal_name: "STRIPE, INC", active: true, jurisdiction: "US-DE" });
+  assert.equal(same.supports, true);
+  assert.equal(normaliseName("The Stripe Inc."), "stripe");
+});
+
+test("sanctions: the real reply shape (matched, and fields inside parts)", () => {
+  const clean = { kind: "sanctions", expected: { match: false } };
+  assert.equal(compareSanctions(clean, "", { name: "Stripe Inc", matched: false, matches: null }), true);
+  assert.equal(compareSanctions(clean, "", { parts: [{ fields: { matched: true } }] }), false);
+});
