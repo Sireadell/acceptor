@@ -6,13 +6,13 @@ Built for Telegraph Protocol Season II, Apps & Agents track. Telegraph use case:
 
 ## Status
 
-Work in progress. The judge runs end to end on a local copy of Base Sepolia: it reads a job, checks the claims, and pays, refunds or holds. Live Telegraph buying is wired in. The demo replays saved sample answers so anyone can run it for free, and its receipts label them "sample". Next: running on the public Base Sepolia network, real bought answers in the demo, and the public job ledger. Test network and test money only.
+Work in progress. The judge runs end to end on a local copy of Base Sepolia: it reads a job, checks the claims, and pays, refunds or holds. Telegraph checks are bought live through an Anjoman account. The demo replays 5 real answers bought this way (labelled "recorded" on each receipt) so anyone can run it for free. Next: running on the public Base Sepolia network and the public job ledger. Test network and test money only.
 
 | Part | State |
 |---|---|
 | Job contract (ERC-8183) with a 5% evaluator fee | In repo, 273 tests pass |
-| Judge agent: splits claims, checks them through Telegraph, decides, settles on chain | In repo, runs on a local fork, 36 tests pass |
-| Demo: three jobs (right, wrong, incomplete) settle as COMPLETE, REJECT, HOLD | In repo, `scripts/demo-local.sh` |
+| Judge agent: splits claims, checks them through Telegraph, decides, settles on chain | In repo, runs on a local fork, 51 tests pass |
+| Demo: four jobs settle as COMPLETE, REJECT, HOLD, HOLD on real bought Telegraph answers | In repo, `scripts/demo-local.sh` |
 | "Judge this job" HTTP endpoint and MCP tool | In repo, 15 tests pass, see `api/README.md` |
 | Outside-check plug-ins with a disclosure on every receipt | In repo, one working example (Base Sepolia payment check) |
 | Running on the public Base Sepolia network | Next |
@@ -74,10 +74,19 @@ forge test
 ```bash
 cd agent && npm install && cd ..
 anvil --fork-url https://sepolia.base.org --port 8546    # in a second terminal
-bash scripts/demo-local.sh                               # three jobs on Virtuals' ACP contract
+bash scripts/demo-local.sh                               # four jobs on Virtuals' ACP contract
 ```
 
-It opens three jobs (right work, wrong work, part of the work left out) and prints each verdict and the balances: the seller is paid on COMPLETE, the buyer is refunded on REJECT, and the HOLD job is refunded once it expires. Each receipt is saved in `agent/receipts/`. `RAIL=own bash scripts/demo-local.sh` runs the same three jobs on our own ERC-8183 contract, deploying it on the local chain first.
+It opens four due-diligence jobs on a real company and prints each verdict and the balances:
+
+| Job | Verdict | Money |
+|---|---|---|
+| Right work: Stripe Global Holdings Inc. is active in Delaware and not on a sanctions list | COMPLETE | Seller paid, judge takes its 5% fee |
+| Wrong work: says the company matches a sanctions list | REJECT | Buyer refunded |
+| Incomplete work: sanctions screening left out | HOLD | Buyer refunded once the job expires |
+| Near match: claims "Stripe, Inc." but the registry answers for a different legal entity | HOLD | Buyer refunded once the job expires |
+
+Each receipt is saved in `agent/receipts/` with the Telegraph answer, the miner the router picked, and the price. The last line compares the receipts total with the account's own balance call. `RAIL=own bash scripts/demo-local.sh` runs the same jobs on our own ERC-8183 contract, deploying it on the local chain first.
 
 **Judge from your app:** see `api/README.md` for `npm start`, a curl example, and the MCP setup.
 
