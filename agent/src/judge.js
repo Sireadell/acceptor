@@ -70,6 +70,9 @@ export async function judgeJob({ jobId, rail, order, deliverable }, { checkers =
       .reduce((s, c) => s + c.priceUsd, 0)
       .toFixed(6)
   );
+  // The account balance after the last live ask, next to what the receipts add
+  // up to. Numbers as the balance call gave them; a gap is shown, not explained.
+  const lastAccount = claims.flatMap((c) => c.checks).map((c) => c.receipt?.accountAfter).filter(Boolean).pop() || null;
   const modes = new Set(claims.flatMap((c) => c.checks).map((c) => (c.receipt?.mode === "recorded" ? "recorded" : "live")));
   const evidence = modes.size === 0 ? "none" : modes.size === 2 ? "mixed" : [...modes][0];
 
@@ -82,6 +85,9 @@ export async function judgeJob({ jobId, rail, order, deliverable }, { checkers =
     costUsd,
     spentUsd,
     evidence,
+    ...(lastAccount
+      ? { account: { ...lastAccount, receiptsTotalUsd: spentUsd, note: "Unbilled is the account total from its balance call, shown next to this job's receipts. A gap is not explained here." } }
+      : {}),
     splitter: split.splitter,
     checkers: all.map((c) => c.name),
     order: order ?? null,

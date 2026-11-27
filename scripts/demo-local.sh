@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# See Acceptor working: on a local copy of Base Sepolia, three buyers open
-# due-diligence jobs naming Acceptor as judge. One seller delivers right work,
-# one delivers wrong work, one leaves part out. Acceptor judges all three and
+# See Acceptor working: on a local copy of Base Sepolia, a buyer opens four
+# due-diligence jobs naming Acceptor as judge: right work, wrong work, work with
+# a part left out, and work about a near-match company. Acceptor judges all four and
 # settles them: COMPLETE pays the seller, REJECT refunds the buyer, HOLD moves
 # nothing and the buyer claims a refund once the job expires.
 #
-# Uses throwaway demo wallets made from fixed labels, so no .env and no real keys.
+# Uses throwaway demo wallets made fresh each run, so no .env and no real keys.
 # Telegraph checks are replayed from agent/fixtures (free) unless TELEGRAPH_LIVE=1.
 # Needs anvil on 127.0.0.1:8546:  anvil --fork-url https://sepolia.base.org --port 8546
 # RAIL=own runs on our ERC-8183 deployment (needs OWN_JOB_CONTRACT or out/own-contract-fork.txt).
@@ -67,10 +67,13 @@ status() {
 }
 row() { printf "  %-8s buyer %8s   seller %8s   judge %8s   job contract %8s\n" "$1" "$(bal $BUYER)" "$(bal $SELLER)" "$(bal $JUDGE)" "$(bal $J)"; }
 
-ORDER='{"type":"due_diligence","company":"Stripe, Inc.","requires":["registration","sanctions"],"ask":"Confirm where Stripe, Inc. is registered, that it is active, and screen it against sanctions lists."}'
-WORK_RIGHT='{"company":"Stripe, Inc.","registration":{"jurisdiction":"Delaware","active":true},"sanctions":{"match":false}}'
-WORK_WRONG='{"company":"Stripe, Inc.","registration":{"jurisdiction":"Delaware","active":true},"sanctions":{"match":true}}'
-WORK_PART='{"company":"Stripe, Inc.","registration":{"jurisdiction":"Delaware","active":true}}'
+CO='Stripe Global Holdings Inc.'
+ORDER='{"type":"due_diligence","company":"Stripe Global Holdings Inc.","requires":["registration","sanctions"],"ask":"Confirm that Stripe Global Holdings Inc. is registered in Delaware and active, and screen it against sanctions lists."}'
+ORDER_NEAR='{"type":"due_diligence","company":"Stripe, Inc.","requires":["registration","sanctions"],"ask":"Confirm that Stripe, Inc. is registered in Delaware and active, and screen it against sanctions lists."}'
+WORK_RIGHT='{"company":"Stripe Global Holdings Inc.","registration":{"jurisdiction":"Delaware","active":true},"sanctions":{"match":false}}'
+WORK_WRONG='{"company":"Stripe Global Holdings Inc.","registration":{"jurisdiction":"Delaware","active":true},"sanctions":{"match":true}}'
+WORK_PART='{"company":"Stripe Global Holdings Inc.","registration":{"jurisdiction":"Delaware","active":true}}'
+WORK_NEAR='{"company":"Stripe, Inc.","registration":{"jurisdiction":"Delaware","active":true},"sanctions":{"match":false}}'
 
 for a in $BUYER $SELLER $JUDGE; do
   $C rpc anvil_setCode $a 0x --rpc-url $R >/dev/null
@@ -78,20 +81,20 @@ for a in $BUYER $SELLER $JUDGE; do
 done
 START=$($C block-number --rpc-url $R)
 EXP=$(( $($C block --rpc-url $R -f timestamp) + 900 ))   # jobs expire in 15 minutes
-send $BUYER_K $USDC "mint(address,uint256)" $BUYER $((BUDGET * 3))
-send $BUYER_K $USDC "approve(address,uint256)" $J $((BUDGET * 3))
+send $BUYER_K $USDC "mint(address,uint256)" $BUYER $((BUDGET * 4))
+send $BUYER_K $USDC "approve(address,uint256)" $J $((BUDGET * 4))
 
-open_job() {   # $1 = label, $2 = work; prints job id
+open_job() {   # $1 = order, $2 = work; prints job id
   local id
   if [ "$RAIL" = own ]; then
     local SIG="createJob(address,address,uint48,string,address,uint256)"
-    id=$($C call $J "$SIG(uint256)" $SELLER $JUDGE $EXP "$ORDER" $Z 0 --from $BUYER --rpc-url $R)
-    send $BUYER_K $J "$SIG" $SELLER $JUDGE $EXP "$ORDER" $Z 0
+    id=$($C call $J "$SIG(uint256)" $SELLER $JUDGE $EXP "$1" $Z 0 --from $BUYER --rpc-url $R)
+    send $BUYER_K $J "$SIG" $SELLER $JUDGE $EXP "$1" $Z 0
     send $SELLER_K $J "setBudget(uint256,address,uint256,bytes)" $id $USDC $BUDGET 0x
     send $BUYER_K $J "fund(uint256,address,uint256,bytes)" $id $USDC $BUDGET 0x
   else
-    id=$($C call $J "createJob(address,address,uint256,string,address)(uint256)" $SELLER $JUDGE $EXP "$ORDER" $Z --from $BUYER --rpc-url $R)
-    send $BUYER_K $J "createJob(address,address,uint256,string,address)" $SELLER $JUDGE $EXP "$ORDER" $Z
+    id=$($C call $J "createJob(address,address,uint256,string,address)(uint256)" $SELLER $JUDGE $EXP "$1" $Z --from $BUYER --rpc-url $R)
+    send $BUYER_K $J "createJob(address,address,uint256,string,address)" $SELLER $JUDGE $EXP "$1" $Z
     send $SELLER_K $J "setBudget(uint256,uint256,bytes)" $id $BUDGET 0x
     send $BUYER_K $J "fund(uint256,uint256,bytes)" $id $BUDGET 0x
   fi
@@ -101,29 +104,38 @@ open_job() {   # $1 = label, $2 = work; prints job id
   echo $id
 }
 
+refund() {   # $1 = job id
+  if $C send --rpc-url $R --private-key $BUYER_K $J "claimRefund(uint256)" $1 --json 2>/dev/null | grep -q '"status":"0x1"'; then
+    echo "  job $1: $(status $1)"
+  else
+    echo "  job $1: claimRefund not available on this contract; status $(status $1)"
+  fi
+}
+
 echo "Acceptor demo on a local copy of Base Sepolia ($RAIL job contract $J)"
-echo "Order for all three jobs: due diligence on Stripe, Inc. (registry + sanctions), 10 USDC each"
+echo "Four due-diligence jobs (registry + sanctions), 10 USDC each, Acceptor named as judge"
 echo
 row "start"
-A=$(open_job right "$WORK_RIGHT");  echo "  job $A: seller says Delaware, active, no sanctions match   (right)"
-B=$(open_job wrong "$WORK_WRONG");  echo "  job $B: seller says Stripe matches a sanctions list       (wrong)"
-P=$(open_job part  "$WORK_PART");   echo "  job $P: seller says Delaware, active, no sanctions check   (incomplete)"
+A=$(open_job "$ORDER" "$WORK_RIGHT");      echo "  job $A: $CO: seller says Delaware, active, no sanctions match   (right)"
+B=$(open_job "$ORDER" "$WORK_WRONG");      echo "  job $B: $CO: seller says it matches a sanctions list         (wrong)"
+P=$(open_job "$ORDER" "$WORK_PART");       echo "  job $P: $CO: seller left out the sanctions screening         (incomplete)"
+N=$(open_job "$ORDER_NEAR" "$WORK_NEAR");  echo "  job $N: Stripe, Inc.: seller says Delaware, active, no match            (near match)"
 row "funded"
 echo
 echo "Acceptor judges and settles:"
 JUDGE_KEY=$JUDGE_K RPC_URL=$R node agent/src/watch.js --rail $RAIL --once --from-block $START | sed 's/^/  /'
 echo
 row "settled"
-for id in $A $B $P; do echo "  job $id: $(status $id)"; done
+for id in $A $B $P $N; do echo "  job $id: $(status $id)"; done
 echo
-echo "The held job moves no money. Jumping the local clock past its expiry and the 1-hour judging grace period, the buyer claims a refund:"
+echo "Held jobs move no money. Jumping the local clock past expiry and the 1-hour judging grace period, the buyer claims refunds:"
 $C rpc evm_increaseTime 4800 --rpc-url $R >/dev/null; $C rpc evm_mine --rpc-url $R >/dev/null
-if $C send --rpc-url $R --private-key $BUYER_K $J "claimRefund(uint256)" $P --json 2>/dev/null | grep -q '"status":"0x1"'; then
-  echo "  job $P: $(status $P)"
-else
-  echo "  job $P: claimRefund not available on this contract; status $(status $P)"
-fi
+refund $P
+refund $N
 row "end"
 echo
-echo "Receipts: agent/receipts/$RAIL-$A.json  $RAIL-$B.json  $RAIL-$P.json"
-[ "${TELEGRAPH_LIVE:-0}" = 1 ] || echo "Telegraph checks were replayed from answers bought on 2026-11-27 (agent/fixtures, marked \"recorded\" in each receipt). Nothing was spent on this run."
+echo "Receipts: agent/receipts/$RAIL-$A.json  $RAIL-$B.json  $RAIL-$P.json  $RAIL-$N.json"
+if [ "${TELEGRAPH_LIVE:-0}" != 1 ]; then
+  echo "Telegraph checks were replayed from answers bought on 2026-11-27 (agent/fixtures, marked \"recorded\" in each receipt). Nothing was spent on this run."
+  node agent/src/ledger.js
+fi

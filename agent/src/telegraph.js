@@ -105,6 +105,30 @@ export async function askWithKey(query, { intent, params, fetchFn = fetch, key =
   return { body: node, receipt: body?.receipt ?? null, mode: "key" };
 }
 
+// The Anjoman account's balance (free, no ask). Shown next to receipt totals so
+// any gap between what receipts say and what the account holds back is visible.
+// We report the numbers as given and do not guess what a gap is.
+export async function accountBalance({ fetchFn = fetch, key = apiKey() } = {}) {
+  if (!key) return null;
+  try {
+    const res = await fetchFn(`${BACKEND_URL}/engine/escrow/balance`, {
+      headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
+      signal: withTimeout(20_000),
+    });
+    if (!res.ok) return null;
+    const b = await res.json();
+    const n = (v) => (v === undefined || v === null || !Number.isFinite(Number(v)) ? null : Number(v));
+    return {
+      at: new Date().toISOString(),
+      escrowBalanceUsd: n(b.escrowBalance),
+      effectiveBalanceUsd: n(b.effectiveBalance),
+      unbilledUsd: n(b.unbilled),
+    };
+  } catch {
+    return null;
+  }
+}
+
 // Wallet escrow mode, after telegraph-mcp src/pay.ts.
 function paymentRequired(res, body) {
   const header = res.headers.get("PAYMENT-REQUIRED") || res.headers.get("X-PAYMENT-REQUIRED");

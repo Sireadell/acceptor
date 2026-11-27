@@ -130,7 +130,16 @@ test("live mode pays through the given fetch and records the answer", async () =
     );
   };
   const claim = registryClaim;
-  const c = await withKey(() => telegraphChecker({ live: true, record: true, useModel: false, fixturesPath, fetchFn: fakeFetch }).check(claim));
+  const balanceFetchFn = async (url) => {
+    assert.match(url, /\/engine\/escrow\/balance$/);
+    return new Response(JSON.stringify({ effectiveBalance: "4.99", escrowBalance: "5", unbilled: "0.01" }), { status: 200 });
+  };
+  const c = await withKey(() => telegraphChecker({ live: true, record: true, useModel: false, fixturesPath, fetchFn: fakeFetch, balanceFetchFn }).check(claim));
+  assert.equal(c.receipt.accountAfter.unbilledUsd, 0.01);
+  const ledger = JSON.parse(readFileSync(fixturesPath, "utf8")).ledger;
+  assert.equal(ledger.length, 1);
+  assert.equal(ledger[0].receiptUsd, 0.01);
+  assert.equal(ledger[0].unbilledUsd, 0.01);
   assert.equal(calls, 1);
   assert.equal(c.supports, true);
   assert.equal(c.priceUsd, 0.01);

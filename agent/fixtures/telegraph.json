@@ -1061,6 +1061,545 @@
         "chain": "telegraph",
         "timestamp": 1795792060
       }
+    },
+    "CORPORATE_REGISTRY_LOOKUP_GENERAL|look up stripe global holdings inc. in the delaware corporate registry. is it registered there and active?": {
+      "origin": "live",
+      "recordedAt": "2026-11-27T15:14:10.587Z",
+      "payMode": "key",
+      "question": "Look up Stripe Global Holdings Inc. in the Delaware corporate registry. Is it registered there and active?",
+      "params": {
+        "company": "Stripe Global Holdings Inc.",
+        "jurisdiction": "Delaware"
+      },
+      "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "body": {
+        "miner_id": "6164",
+        "miner_name": "Praman Desk Compliance & Procurement Auditor",
+        "endpoint": "/api/miner/corporate-registry",
+        "result": {
+          "legal_name": "STRIPE GLOBAL HOLDINGS INC.",
+          "registration_id": "254900VYCQ4K0SLSXF22",
+          "active": true,
+          "jurisdiction": "US-DE",
+          "registered_address": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+          "incorporated": "2025-09-30"
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "legal_name": "ok",
+          "registration_id": "ok",
+          "active": "ok",
+          "jurisdiction": "ok",
+          "registered_address": "ok",
+          "incorporated": "ok"
+        },
+        "input": {
+          "company": "Stripe Global Holdings Inc.",
+          "jurisdiction": "Delaware"
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 3018,
+        "timestamp": "2026-11-27T15:14:17.129915468Z",
+        "reasoning": "Intent: intent given by the caller\nMiner: input schema v3 mapped in code to GET /api/miner/corporate-registry",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "intent_version": 2,
+        "signal_hash": "0x7a64b5fe1f49134a00d0c66f09c4da50b9cd0a5d7abe9fa257d2051fc42466e1",
+        "payments": [
+          {
+            "miner": "praman-compliance-miner",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0xa3676cfb6f8293bb281daf4fbc41adb563fb966c1ffb6d80d5840f17e87efb1d"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "praman-compliance-miner",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "true",
+              "name": "active",
+              "path": "$.active",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Found 1 corporate registry record(s) for \"Stripe Global Holdings Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED).",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "Found 1 corporate registry record(s) for \"Stripe Global Holdings Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED)."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-27T15:14:17.018Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "type": "date",
+              "value": "2026-11-27T15:14:17.018Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Stripe Global Holdings Inc",
+              "name": "company",
+              "path": "$.company",
+              "type": "string",
+              "value": "Stripe Global Holdings Inc"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "0.96",
+              "name": "confidence",
+              "path": "$.confidence",
+              "type": "number",
+              "value": 0.96
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ACTIVE",
+              "name": "entity_status",
+              "path": "$.entity_status",
+              "type": "string",
+              "value": "ACTIVE"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Found 1 corporate registry record(s) for \"Stripe Global Holdings Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED).",
+              "name": "explanation",
+              "path": "$.explanation",
+              "type": "string",
+              "value": "Found 1 corporate registry record(s) for \"Stripe Global Holdings Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED)."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "true",
+              "name": "found",
+              "path": "$.found",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2025-09-30",
+              "name": "incorporated",
+              "path": "$.incorporated",
+              "type": "date",
+              "value": "2025-09-30"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+              "name": "intent",
+              "path": "$.intent",
+              "type": "string",
+              "value": "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "US-DE",
+              "name": "jurisdiction",
+              "path": "$.jurisdiction",
+              "type": "string",
+              "value": "US-DE"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "STRIPE GLOBAL HOLDINGS INC.",
+              "name": "legal_name",
+              "path": "$.legal_name",
+              "type": "string",
+              "value": "STRIPE GLOBAL HOLDINGS INC."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "254900VYCQ4K0SLSXF22",
+              "name": "lei",
+              "path": "$.lei",
+              "type": "string",
+              "value": "254900VYCQ4K0SLSXF22"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Found 1 corporate registry record(s) for \"Stripe Global Holdings Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED).",
+              "name": "reason",
+              "path": "$.reason",
+              "type": "string",
+              "value": "Found 1 corporate registry record(s) for \"Stripe Global Holdings Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED)."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US",
+              "name": "registered_address",
+              "path": "$.registered_address",
+              "type": "string",
+              "value": "C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "254900VYCQ4K0SLSXF22",
+              "name": "registration_id",
+              "path": "$.registration_id",
+              "type": "string",
+              "value": "254900VYCQ4K0SLSXF22"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ISSUED",
+              "name": "registration_status",
+              "path": "$.registration_status",
+              "type": "string",
+              "value": "ISSUED"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1",
+              "name": "result_count",
+              "path": "$.result_count",
+              "type": "integer",
+              "value": 1
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "354 Oyster Point Blvd, South San Francisco, US-CA, 94080, US",
+              "name": "headquarters_address",
+              "path": "$.results[0].headquarters_address",
+              "type": "string",
+              "value": "354 Oyster Point Blvd, South San Francisco, US-CA, 94080, US"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2025-12-01T16:18:21Z",
+              "name": "initial_registration",
+              "path": "$.results[0].initial_registration",
+              "type": "date",
+              "value": "2025-12-01T16:18:21Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-01-07T19:14:11Z",
+              "name": "last_update",
+              "path": "$.results[0].last_update",
+              "type": "date",
+              "value": "2026-01-07T19:14:11Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "XTIQ",
+              "name": "legal_form",
+              "path": "$.results[0].legal_form",
+              "type": "string",
+              "value": "XTIQ"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "5493001KJTIIGC8Y1R12",
+              "name": "registration_authority",
+              "path": "$.results[0].registration_authority",
+              "type": "string",
+              "value": "5493001KJTIIGC8Y1R12"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://search.gleif.org/#/record/254900VYCQ4K0SLSXF22",
+              "name": "source_url",
+              "path": "$.results[0].source_url",
+              "type": "url",
+              "value": "https://search.gleif.org/#/record/254900VYCQ4K0SLSXF22"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ISSUED",
+              "name": "status",
+              "path": "$.results[0].status",
+              "type": "string",
+              "value": "ISSUED"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1",
+              "name": "status_active",
+              "path": "$.results[0].status_active",
+              "type": "integer",
+              "value": 1
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2",
+              "name": "schema_version",
+              "path": "$.schema_version",
+              "type": "integer",
+              "value": 2
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "GLEIF Global LEI Index (api.gleif.org)",
+              "name": "source",
+              "path": "$.source",
+              "type": "string",
+              "value": "GLEIF Global LEI Index (api.gleif.org)"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Found 1 corporate registry record(s) for \"Stripe Global Holdings Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED).",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "Found 1 corporate registry record(s) for \"Stripe Global Holdings Inc\". Top match: STRIPE GLOBAL HOLDINGS INC. (LEI: 254900VYCQ4K0SLSXF22, active: true, LEI status: ISSUED)."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "found",
+              "name": "verdict",
+              "path": "$.verdict",
+              "type": "string",
+              "value": "found"
+            }
+          ],
+          "raw_sha256": "9b50884ec9a184fb6345cc2df3cf3f44d91a4440e1717c9706694d969ff09d5b"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xa3676cfb6f8293bb281daf4fbc41adb563fb966c1ffb6d80d5840f17e87efb1d",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "6201",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 67,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795792460
+      },
+      "accountAfter": {
+        "at": "2026-11-27T15:14:21.036Z",
+        "escrowBalanceUsd": 5,
+        "effectiveBalanceUsd": 4.95,
+        "unbilledUsd": 0.05
+      }
+    },
+    "SANCTIONS_SCREENING_MATCH_GENERAL|screen \"stripe global holdings inc.\" against sanctions lists (ofac sdn, un, eu, uk). is there a match?": {
+      "origin": "live",
+      "recordedAt": "2026-11-27T15:14:30.838Z",
+      "payMode": "key",
+      "question": "Screen \"Stripe Global Holdings Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+      "params": null,
+      "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "body": {
+        "miner_id": "302",
+        "miner_name": "ChainSight — Universal Intelligence & Data Oracle",
+        "endpoint": "/sanctions",
+        "result": {
+          "name": "Stripe Global Holdings Inc",
+          "matched": false,
+          "matches": null,
+          "lists": null,
+          "match_score": null
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "name": "ok",
+          "matched": "ok",
+          "matches": "missing",
+          "lists": "missing",
+          "match_score": "missing"
+        },
+        "input": {
+          "name": "Stripe Global Holdings Inc."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 3669,
+        "timestamp": "2026-11-27T15:14:41.070699079Z",
+        "reasoning": "Intent: The user is asking to screen a specific entity ('Stripe Global Holdings Inc.') against multiple sanctions lists (OFAC SDN, UN, EU, UK) and determine if there is a match. This directly aligns with the SANCTIONS_SCREENING_MATCH_GENERAL intent. VENDOR_VERIFY_GENERAL is a secondary option as sanctions screening is a component of vendor verification, but the primary request is specifically about sanctions matching.\nMiner: The user is asking to screen an entity for sanctions. The ChainSight miner has an endpoint at /sanctions that is specifically designed for sanctions screening and matches the SANCTIONS_SCREENING_MATCH_GENERAL intent. The 'name' parameter from the provided <PARAMS> is mapped directly to the 'query' field required by this endpoint.",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x21e49e3e5e257c47d258545ba023ff54a512ebf5f7b2da09e254fe6e063de670",
+        "warnings": [
+          "The response does not include: Screen \"Stripe Global Holdings Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?"
+        ],
+        "payments": [
+          {
+            "miner": "chainsight-oracle",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0x1f96cdcfdfdf80212c124662677269caa1393bc43f75e3d3bf9d33416c3724bb"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "chainsight-oracle",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "No match for \"Stripe Global Holdings Inc\" was found on the U.S. Treasury OFAC Specially Designated Nationals (SDN) list, the primary U.S. sanctions list. Based on this screening \"Stripe Global Holdings Inc\" does not appear to be a currently...",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "No match for \"Stripe Global Holdings Inc\" was found on the U.S. Treasury OFAC Specially Designated Nationals (SDN) list, the primary U.S. sanctions list. Based on this screening \"Stripe Global Holdings Inc\" does not appear to be a currently OFAC-designated party; this screening covers the OFAC SDN list and not every global watchlist."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Stripe Global Holdings Inc",
+              "name": "entity",
+              "path": "$.entity",
+              "type": "string",
+              "value": "Stripe Global Holdings Inc"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "false",
+              "name": "match",
+              "path": "$.match",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "No match for \"Stripe Global Holdings Inc\" was found on the U.S. Treasury OFAC Specially Designated Nationals (SDN) list, the primary U.S. sanctions list. Based on this screening \"Stripe Global Holdings Inc\" does not appear to be a currently...",
+              "name": "signal",
+              "path": "$.signal",
+              "type": "string",
+              "value": "No match for \"Stripe Global Holdings Inc\" was found on the U.S. Treasury OFAC Specially Designated Nationals (SDN) list, the primary U.S. sanctions list. Based on this screening \"Stripe Global Holdings Inc\" does not appear to be a currently OFAC-designated party; this screening covers the OFAC SDN list and not every global watchlist."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "ofac-sdn",
+              "name": "source",
+              "path": "$.source",
+              "type": "string",
+              "value": "ofac-sdn"
+            },
+            {
+              "absence": "authoritative_absence",
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "{\"answer\":\"No match for \\\"Stripe Global Holdings Inc\\\" was found on the U. [a successful lookup against ofac reports no record]",
+              "name": "record_exists",
+              "path": "$",
+              "type": "absence",
+              "value": false
+            }
+          ],
+          "raw_sha256": "9278288ce00b1d417e72040df50b1c6956e0c7a3492085eb49fcd2ec07bb31df"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x1f96cdcfdfdf80212c124662677269caa1393bc43f75e3d3bf9d33416c3724bb",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "6204",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 67,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795792484
+      },
+      "accountAfter": {
+        "at": "2026-11-27T15:14:45.658Z",
+        "escrowBalanceUsd": 5,
+        "effectiveBalanceUsd": 4.94,
+        "unbilledUsd": 0.06
+      }
     }
-  }
+  },
+  "ledger": [
+    {
+      "event": "baseline",
+      "at": null,
+      "note": "balance call before the first bought ask",
+      "unbilledUsd": 0,
+      "effectiveBalanceUsd": 5
+    },
+    {
+      "at": "2026-11-27T15:02:28.048Z",
+      "question": "Look up Stripe, Inc. in the corporate registry. In which jurisdiction is it registered, and is it active?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": null,
+      "effectiveBalanceUsd": null,
+      "note": "balance not read between asks 1 and 2"
+    },
+    {
+      "at": "2026-11-27T15:02:51.322Z",
+      "question": "Screen \"Stripe, Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.03,
+      "effectiveBalanceUsd": 4.97
+    },
+    {
+      "at": "2026-11-27T15:07:31.735Z",
+      "question": "Look up Stripe, Inc. in the Delaware corporate registry. Is it registered there and active?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.04,
+      "effectiveBalanceUsd": 4.96
+    },
+    {
+      "at": "2026-11-27T15:14:10.587Z",
+      "question": "Look up Stripe Global Holdings Inc. in the Delaware corporate registry. Is it registered there and active?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.05,
+      "effectiveBalanceUsd": 4.95
+    },
+    {
+      "at": "2026-11-27T15:14:30.838Z",
+      "question": "Screen \"Stripe Global Holdings Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.06,
+      "effectiveBalanceUsd": 4.94
+    }
+  ]
 }
