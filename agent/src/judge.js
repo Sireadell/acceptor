@@ -23,6 +23,8 @@ function normaliseCheck(name, c) {
     answer: c?.answer ?? null,
     supports: c?.supports === true || c?.supports === false ? c.supports : null,
     receipt: c?.receipt ?? null,
+    ...(c?.partial ? { partial: true } : {}),
+    ...(c?.conflict ? { conflict: true } : {}),
   };
 }
 

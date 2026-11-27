@@ -43,3 +43,12 @@ test("never a silent pass: no required claims is HOLD", () => {
 test("a contradicted optional claim does not reject the job", () => {
   assert.equal(decide([claim("a", [true]), claim("opt", [false], { required: false })]).verdict, "COMPLETE");
 });
+
+test("a partial check holds, a conflicting check is disputed", () => {
+  const partial = { text: "p", required: true, checks: [{ supports: true, partial: true }] };
+  const conflict = { text: "c", required: true, checks: [{ supports: true, conflict: true }] };
+  assert.equal(claimStatus(partial), "partial");
+  assert.equal(claimStatus(conflict), "disputed");
+  assert.equal(decide([partial]).verdict, "HOLD");
+  assert.equal(decide([conflict]).verdict, "HOLD");
+});

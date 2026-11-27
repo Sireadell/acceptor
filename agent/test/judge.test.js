@@ -9,7 +9,40 @@ before(() => {
   process.env.ACCEPTOR_SPLITTER = "rules";
   delete process.env.TELEGRAPH_LIVE;
   delete process.env.TELEGRAPH_RECORD;
+  delete process.env.TELEGRAPH_API_KEY;
+  delete process.env.ANJOMAN_API_KEY;
+  delete process.env.TELEGRAPH_PAYER_KEY;
+  process.env.ACCEPTOR_ENV_FILE = join(tmpdir(), "acceptor-no-such.env");
 });
+
+// A node reply as the Anjoman backend hands it back: { result: <node body>, receipt }.
+function keyReply(result, fulfillment, extra = {}) {
+  return new Response(
+    JSON.stringify({
+      result: {
+        intent: "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        miner_id: 7,
+        miner_name: "some-miner",
+        signal_hash: "0xabc",
+        cost_usd: 0.01,
+        result,
+        fulfillment,
+        ...extra,
+      },
+      receipt: { receipt_hash: "0xr1", amount_uusdc: 10000 },
+    }),
+    { status: 200 }
+  );
+}
+const registryClaim = { kind: "registration", subject: "Stripe, Inc.", text: "t", expected: { jurisdiction: "Delaware", active: true } };
+const withKey = async (fn) => {
+  process.env.TELEGRAPH_API_KEY = "anjoman_test_only";
+  try {
+    return await fn();
+  } finally {
+    delete process.env.TELEGRAPH_API_KEY;
+  }
+};
 
 const order = { type: "due_diligence", company: "Stripe, Inc.", requires: ["registration", "sanctions"] };
 const right = { registration: { jurisdiction: "Delaware", active: true }, sanctions: { match: false } };
@@ -82,27 +115,29 @@ test("live mode pays through the given fetch and records the answer", async () =
   let calls = 0;
   const fakeFetch = async (url, init) => {
     calls++;
-    assert.match(url, /\/v1\/ask$/);
+    assert.equal(url, "https://backend.telegraphprotocol.com/engine/ask");
+    assert.equal(init.headers.Authorization, "Bearer anjoman_test_only");
     assert.ok(JSON.parse(init.body).query);
-    return new Response(
-      JSON.stringify({
-        intent: "CORPORATE_REGISTRY_LOOKUP_GENERAL",
-        miner_id: 7,
-        miner_name: "some-miner",
-        signal_hash: "0xabc",
-        cost_usd: 0.01,
-        result: { summary: "Stripe, Inc. is registered in Delaware and is active." },
-      }),
-      { status: 200, headers: { "payment-response": "x" } }
+    return keyReply(
+      { summary: "Stripe, Inc. is registered in Delaware and is active." },
+      {
+        status: "complete",
+        provenance: { jurisdiction: 7, status: 7 },
+        payments: [{ miner_id: 7, miner_name: "some-miner", amount_uusdc: 10000, receipt_hash: "0xr1" }],
+      }
     );
   };
-  const t = telegraphChecker({ live: true, record: true, useModel: false, fixturesPath, fetchFn: fakeFetch, decode: () => ({ transaction: "0xpay" }) });
-  const claim = { kind: "registration", subject: "Stripe, Inc.", text: "t", expected: { jurisdiction: "Delaware", active: true } };
-  const c = await t.check(claim);
+  const claim = registryClaim;
+  const c = await withKey(() => telegraphChecker({ live: true, record: true, useModel: false, fixturesPath, fetchFn: fakeFetch }).check(claim));
   assert.equal(calls, 1);
   assert.equal(c.supports, true);
+  assert.equal(c.priceUsd, 0.01);
+  assert.equal(c.partial, false);
   assert.equal(c.receipt.mode, "live");
-  assert.equal(c.receipt.paymentTx, "0xpay");
+  assert.equal(c.receipt.payMode, "key");
+  assert.equal(c.receipt.fulfillment.status, "complete");
+  assert.equal(c.receipt.fulfillment.payments[0].minerName, "some-miner");
+  assert.deepEqual(c.receipt.fulfillment.provenance, { jurisdiction: 7, status: 7 });
   assert.equal(c.receipt.signalHash, "0xabc");
   assert.ok(existsSync(fixturesPath));
   const saved = Object.values(JSON.parse(readFileSync(fixturesPath, "utf8")).answers)[0];
@@ -125,10 +160,100 @@ test("live mode is off unless TELEGRAPH_LIVE is exactly 1", async () => {
   }
 });
 
-test("a refused question (422) is free and leaves the claim open", async () => {
-  const fakeFetch = async () => new Response(JSON.stringify({ warnings: ["no miner"] }), { status: 422 });
-  const c = await telegraphChecker({ live: true, useModel: false, fetchFn: fakeFetch }).check({ kind: "sanctions", subject: "X", expected: { match: false } });
+test("a refusal (empty balance) is free and leaves the claim open", async () => {
+  const fakeFetch = async () => new Response(JSON.stringify({ message: "insufficient escrow balance" }), { status: 402 });
+  const c = await withKey(() =>
+    telegraphChecker({ live: true, useModel: false, fetchFn: fakeFetch }).check({ kind: "sanctions", subject: "X", expected: { match: false } })
+  );
   assert.equal(c.supports, null);
   assert.equal(c.priceUsd, 0);
-  assert.equal(c.receipt.error, "REQUEST_REFUSED");
+  assert.equal(c.receipt.error, "BALANCE_TOO_LOW");
+  assert.match(c.receipt.note, /Nothing was charged/);
+});
+
+test("live mode with no key or wallet buys nothing and holds", async () => {
+  const c = await telegraphChecker({ live: true, useModel: false, fetchFn: noSpend }).check(registryClaim);
+  assert.equal(c.receipt.error, "PAYMENT_NOT_CONFIGURED");
+  assert.equal(c.supports, null);
+});
+
+test("a partial answer holds the job even when the part it gave agrees", async () => {
+  const fakeFetch = async () =>
+    keyReply({ summary: "Stripe, Inc. is registered in Delaware, status active." }, { status: "partial", missing_ids: ["status_date"], payments: [] });
+  const t = await withKey(async () => telegraphChecker({ live: true, useModel: false, fetchFn: fakeFetch }));
+  const r = await withKey(() =>
+    judgeJob({ jobId: 8, rail: "virtuals", order, deliverable: right }, { telegraph: t, checkers: [] })
+  );
+  assert.equal(r.verdict, "HOLD");
+  assert.equal(r.claims[0].status, "partial");
+  assert.match(r.reason, /only part/);
+  assert.deepEqual(r.claims[0].checks[0].receipt.fulfillment.missing, ["status_date"]);
+});
+
+test("miners that disagree inside one ask hold the job", async () => {
+  const fakeFetch = async () =>
+    keyReply(
+      { summary: "Stripe, Inc. is registered in Delaware, status active." },
+      { status: "complete", conflicts: [{ field: "jurisdiction", values: { 7: "Delaware", 9: "California" } }], payments: [] }
+    );
+  const r = await withKey(async () =>
+    judgeJob({ jobId: 9, rail: "virtuals", order, deliverable: right }, { telegraph: telegraphChecker({ live: true, useModel: false, fetchFn: fakeFetch }) })
+  );
+  assert.equal(r.verdict, "HOLD");
+  assert.equal(r.claims[0].status, "disputed");
+});
+
+test("a REJECT still wins over a partial claim elsewhere", async () => {
+  const fakeFetch = async (_u, init) => {
+    const q = JSON.parse(init.body).query;
+    return q.startsWith("Look up")
+      ? keyReply({ summary: "Stripe, Inc. is a Delaware corporation, active." }, { status: "complete", payments: [] })
+      : keyReply({ summary: "No match on OFAC." }, { status: "partial", payments: [] });
+  };
+  const r = await withKey(async () =>
+    judgeJob({ jobId: 10, rail: "virtuals", order, deliverable: wrong }, { telegraph: telegraphChecker({ live: true, useModel: false, fetchFn: fakeFetch }) })
+  );
+  assert.equal(r.verdict, "REJECT");
+});
+
+test("wallet mode answers the 402 challenge with a signed escrow header", async () => {
+  const { privateKeyToAccount } = await import("viem/accounts");
+  const { askWithWallet } = await import("../src/telegraph.js");
+  const account = privateKeyToAccount("0x" + "11".repeat(32));
+  const seen = [];
+  const challenge = {
+    x402Version: 2,
+    accepts: [{ scheme: "escrow", network: "eip155:11155111", payTo: "0x000000000000000000000000000000000000dEaD", amount: "260000", extra: { message: "Telegraph ask from {from} nonce {nonce} valid {validAfter}-{validBefore}" } }],
+  };
+  const fakeFetch = async (url, init) => {
+    seen.push({ url, body: JSON.parse(init.body), pay: init.headers["X-PAYMENT"] });
+    if (!init.headers["X-PAYMENT"]) return new Response(JSON.stringify(challenge), { status: 402 });
+    return new Response(JSON.stringify({ intent: "X", result: "ok", fulfillment: { status: "complete", payments: [{ amount_uusdc: 10000 }] } }), { status: 200 });
+  };
+  const out = await askWithWallet("q?", { fetchFn: fakeFetch, account });
+  assert.equal(seen.length, 2);
+  assert.equal(seen[0].url, "https://devnode.telegraphprotocol.com/engine/v1/ask");
+  assert.equal(seen[0].body.max_budget_usdc, 260000);
+  const env = JSON.parse(Buffer.from(seen[1].pay, "base64").toString("utf8"));
+  assert.equal(env.scheme, "escrow");
+  assert.equal(env.payload.authorization.from, account.address);
+  assert.match(env.payload.signature, /^0x[0-9a-f]{130}$/);
+  assert.equal(out.mode, "wallet");
+});
+
+test("the API key is read from an env file by name only", async () => {
+  const { readEnvValue } = await import("../src/telegraph.js");
+  const dir = mkdtempSync(join(tmpdir(), "acceptor-env-"));
+  const f = join(dir, ".env");
+  writeFileSync(f, 'OTHER=1\nTELEGRAPH_API_KEY="anjoman_abc"\nJUDGE_KEY=0x1\n');
+  assert.equal(readEnvValue("TELEGRAPH_API_KEY", f), "anjoman_abc");
+  assert.equal(readEnvValue("MISSING", f), "");
+});
+
+test("the backend's 400 for an empty balance is read as BALANCE_TOO_LOW", async () => {
+  const fakeFetch = async () =>
+    new Response(JSON.stringify({ message: "Insufficient escrow balance: you have $0.000000 effective, this call costs $0.260000." }), { status: 400 });
+  const c = await withKey(() => telegraphChecker({ live: true, useModel: false, fetchFn: fakeFetch }).check(registryClaim));
+  assert.equal(c.receipt.error, "BALANCE_TOO_LOW");
+  assert.equal(c.priceUsd, 0);
 });

@@ -1,88 +1,228 @@
-// Talking to Telegraph's Engine, paid per question by x402 on Base Sepolia.
+// Talking to Telegraph through its official routes, as published in
+// github.com/telegraphprotocol/telegraph-mcp (MIT): the Anjoman key route from
+// skills/anjoman/scripts/anjoman.mjs and the escrow signature from src/pay.ts.
 //
-// Payment and engine code copied from AskLens (src/telegraph.js and
-// src/answer.js, same author), trimmed to what the judge needs. Each /v1/ask
-// call is x402-gated: the first try comes back 402 with the price, the wrapped
-// fetch signs a test-USDC payment and retries. Settlement only happens on a 2xx,
-// so a question the Engine refuses (422) is free.
+// Two modes, picked from the environment:
+//   key     TELEGRAPH_API_KEY (an Anjoman key, anjoman_...). POST {backend}/engine/ask
+//           with the key as a bearer token. The Anjoman account pays from its own
+//           escrow balance. No wallet, no signing. An empty balance is refused and
+//           nothing is charged.
+//   wallet  TELEGRAPH_PAYER_KEY (a test wallet with a Telegraph escrow deposit on
+//           Ethereum Sepolia, test USDC 0xcc194e1a843B658526D0D5C431f670028582Ae17).
+//           POST {node}/engine/v1/ask with max_budget_usdc; the 402 challenge is
+//           answered with a signed "escrow" X-PAYMENT header. The signature proves
+//           the ask, it cannot move funds.
 //
-// Only the auto-routed /v1/ask is used. Telegraph's router picks the intent and
-// the miner; Acceptor never names a provider.
+// Both are auto-routed: the node picks the top-ranked miner and asks the next
+// ones for any part the first answer missed, within a budget ($0.26 by default),
+// billed only for the miners whose answers are used. The reply's `fulfillment`
+// says who answered each field. Acceptor never names a miner.
 
-export const ENGINE_URL = (process.env.TELEGRAPH_ENGINE_URL || "https://devnode.telegraphprotocol.com/engine").replace(/\/$/, "");
-const TIMEOUT_MS = Number(process.env.TELEGRAPH_TIMEOUT_MS) || 90_000;
+import { readFileSync, existsSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const BACKEND_URL = (process.env.TELEGRAPH_API_URL || "https://backend.telegraphprotocol.com").replace(/\/$/, "");
+export const NODE_URL = (process.env.TELEGRAPH_URL || "https://devnode.telegraphprotocol.com").replace(/\/$/, "");
+export const DEFAULT_BUDGET_UUSDC = Number(process.env.TELEGRAPH_MAX_BUDGET_USDC ?? 260000);
+const TIMEOUT_MS = Number(process.env.TELEGRAPH_TIMEOUT_MS) || 120_000;
+
+const HERE = dirname(fileURLToPath(import.meta.url));
 
 export class EngineError extends Error {
-  constructor(code, message, status = 502) {
+  constructor(code, message, status = 502, details = null) {
     super(message);
     this.code = code;
     this.status = status;
+    this.details = details;
   }
 }
 
-let cached = null;
-
-// Builds the paying fetch from TELEGRAPH_PAYER_KEY (a Base Sepolia test wallet
-// holding test USDC). Loaded lazily so replay runs never import payment code.
-export async function payingFetch() {
-  if (cached) return cached;
-  const key = (process.env.TELEGRAPH_PAYER_KEY || "").trim();
-  if (!key) {
-    throw new EngineError("PAYMENT_NOT_CONFIGURED", "TELEGRAPH_PAYER_KEY is not set, so live checks cannot be paid for.", 503);
+// Reads one named value from an env file without loading or printing anything
+// else from it. Path: ACCEPTOR_ENV_FILE, else the repo's .env.
+export function readEnvValue(name, path = process.env.ACCEPTOR_ENV_FILE || join(HERE, "..", "..", ".env")) {
+  if (!existsSync(path)) return "";
+  for (const line of readFileSync(path, "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+    if (m && m[1] === name) return m[2].replace(/^(['"])(.*)\1$/, "$2").trim();
   }
-  const [{ x402Client, wrapFetchWithPayment, decodePaymentResponseHeader }, { registerExactEvmScheme }, { privateKeyToAccount }] =
-    await Promise.all([import("@x402/fetch"), import("@x402/evm/exact/client"), import("viem/accounts")]);
-  const account = privateKeyToAccount(key.startsWith("0x") ? key : `0x${key}`);
-  const client = new x402Client();
-  registerExactEvmScheme(client, { signer: account });
-  cached = { fetchFn: wrapFetchWithPayment(fetch, client), decode: decodePaymentResponseHeader, payer: account.address };
-  return cached;
+  return "";
 }
 
-export async function ask(query, { fetchFn, decode, timeoutMs = TIMEOUT_MS } = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+export function apiKey() {
+  return (process.env.TELEGRAPH_API_KEY || process.env.ANJOMAN_API_KEY || readEnvValue("TELEGRAPH_API_KEY") || "").trim();
+}
+
+export function payMode() {
+  if (apiKey()) return "key";
+  if ((process.env.TELEGRAPH_PAYER_KEY || "").trim()) return "wallet";
+  return null;
+}
+
+async function readBody(res) {
+  const text = await res.text();
+  try {
+    return text ? JSON.parse(text) : null;
+  } catch {
+    return text;
+  }
+}
+
+function refusal(status, body, where) {
+  const msg = (body && typeof body === "object" && (Array.isArray(body.message) ? body.message.join(", ") : body.message || body.error || body.reason)) || (typeof body === "string" ? body.slice(0, 300) : "");
+  // The backend answers an empty balance with 400 "Insufficient escrow balance".
+  const code =
+    status === 401 ? "KEY_REJECTED" :
+    status === 402 || /insufficient (escrow )?balance/i.test(msg) ? "BALANCE_TOO_LOW" :
+    status === 403 ? "KEY_NOT_ALLOWED" :
+    status === 422 ? "REQUEST_REFUSED" :
+    status === 429 ? "RATE_LIMITED" : "ENGINE_HTTP_ERROR";
+  return new EngineError(code, `${status} from ${where}: ${msg || "no message"}. Nothing was charged.`, status, body);
+}
+
+function withTimeout(timeoutMs) {
+  return AbortSignal.timeout(timeoutMs);
+}
+
+// Key mode. Returns { body: <node reply>, receipt, mode }.
+export async function askWithKey(query, { intent, fetchFn = fetch, key = apiKey(), timeoutMs = TIMEOUT_MS } = {}) {
+  if (!key) throw new EngineError("PAYMENT_NOT_CONFIGURED", "TELEGRAPH_API_KEY is not set.", 503);
   let res;
   try {
-    res = await fetchFn(`${ENGINE_URL}/v1/ask`, {
+    res = await fetchFn(`${BACKEND_URL}/engine/ask`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ query }),
-      signal: controller.signal,
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ query, ...(intent ? { intent } : {}) }),
+      signal: withTimeout(timeoutMs),
     });
   } catch (err) {
-    if (err.name === "AbortError") throw new EngineError("ENGINE_TIMEOUT", `Telegraph took longer than ${timeoutMs}ms.`, 504);
-    throw new EngineError("ENGINE_NETWORK_ERROR", `Could not reach Telegraph: ${err.message}`);
-  } finally {
-    clearTimeout(timer);
+    throw new EngineError(err.name === "TimeoutError" ? "ENGINE_TIMEOUT" : "ENGINE_NETWORK_ERROR", `Could not reach Telegraph: ${err.message}`);
   }
-
-  const text = await res.text();
-  let body = null;
-  try {
-    body = text ? JSON.parse(text) : null;
-  } catch {
-    /* handled below */
-  }
-  if (res.status === 402) throw new EngineError("PAYMENT_FAILED", "Payment did not go through; the payer's test USDC may be empty.", 402);
-  if (res.status === 422) throw new EngineError("REQUEST_REFUSED", body?.warnings?.[0] || "Telegraph refused the question before running it. Not charged.", 422);
-  if (!res.ok) throw new EngineError("ENGINE_HTTP_ERROR", `Telegraph returned HTTP ${res.status}.`);
-  if (!body) throw new EngineError("ENGINE_INVALID_JSON", "Telegraph returned a reply that could not be read.");
-
-  let settlement = null;
-  const header = res.headers.get("payment-response") ?? res.headers.get("x-payment-response");
-  if (header && decode) {
-    try {
-      settlement = decode(header);
-    } catch {
-      settlement = null;
-    }
-  }
-  return { body, settlement };
+  const body = await readBody(res);
+  if (!res.ok) throw refusal(res.status, body, "/engine/ask");
+  const node = body && typeof body.result === "object" && body.result !== null ? body.result : { result: body?.result };
+  return { body: node, receipt: body?.receipt ?? null, mode: "key" };
 }
 
-// From AskLens src/answer.js: miners each use their own reply shape, so look
-// for the fields they actually use and keep the raw object as well.
+// Wallet escrow mode, after telegraph-mcp src/pay.ts.
+function paymentRequired(res, body) {
+  const header = res.headers.get("PAYMENT-REQUIRED") || res.headers.get("X-PAYMENT-REQUIRED");
+  if (header) {
+    try {
+      return JSON.parse(Buffer.from(header, "base64").toString("utf8"));
+    } catch {
+      /* fall back to the body */
+    }
+  }
+  return body && typeof body === "object" ? body : null;
+}
+
+async function escrowHeader(account, req) {
+  const template = String(req?.extra?.message || "");
+  if (!template) throw new EngineError("PAYMENT_FAILED", "The escrow challenge has no message to sign.", 402);
+  const now = Math.floor(Date.now() / 1000);
+  const authorization = {
+    from: account.address,
+    to: req.payTo,
+    value: req.amount,
+    validAfter: String(now - 10),
+    validBefore: String(now + 60),
+    nonce: "0x" + randomBytes(32).toString("hex"),
+  };
+  const message = template
+    .replaceAll("{from}", authorization.from.toLowerCase())
+    .replaceAll("{nonce}", authorization.nonce)
+    .replaceAll("{validAfter}", authorization.validAfter)
+    .replaceAll("{validBefore}", authorization.validBefore);
+  const signature = await account.signMessage({ message });
+  const envelope = { x402Version: 2, scheme: "escrow", network: req.network, payload: { signature, authorization } };
+  return Buffer.from(JSON.stringify(envelope)).toString("base64");
+}
+
+function paymentReceipt(res) {
+  const header = res.headers.get("PAYMENT-RESPONSE") || res.headers.get("X-PAYMENT-RESPONSE");
+  if (!header) return null;
+  try {
+    return JSON.parse(Buffer.from(header, "base64").toString("utf8"));
+  } catch {
+    return null;
+  }
+}
+
+export async function askWithWallet(query, { intent, fetchFn = fetch, account, budgetUusdc = DEFAULT_BUDGET_UUSDC, timeoutMs = TIMEOUT_MS } = {}) {
+  if (!account) {
+    const key = (process.env.TELEGRAPH_PAYER_KEY || "").trim();
+    if (!key) throw new EngineError("PAYMENT_NOT_CONFIGURED", "TELEGRAPH_PAYER_KEY is not set.", 503);
+    const { privateKeyToAccount } = await import("viem/accounts");
+    account = privateKeyToAccount(key.startsWith("0x") ? key : `0x${key}`);
+  }
+  const payload = JSON.stringify({ query, ...(intent ? { intent } : {}), ...(budgetUusdc >= 10_000 ? { max_budget_usdc: budgetUusdc } : {}) });
+  const send = (headers = {}) =>
+    fetchFn(`${NODE_URL}/engine/v1/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", ...headers },
+      body: payload,
+      signal: withTimeout(timeoutMs),
+    });
+
+  let first;
+  try {
+    first = await send();
+  } catch (err) {
+    throw new EngineError("ENGINE_NETWORK_ERROR", `Could not reach Telegraph: ${err.message}`);
+  }
+  let res = first;
+  let body = await readBody(first);
+  if (first.status === 402) {
+    const required = paymentRequired(first, body);
+    const escrow = (required?.accepts || []).find((a) => a.scheme === "escrow");
+    if (!escrow) throw new EngineError("PAYMENT_FAILED", "The node offered no escrow payment for this ask. Nothing was charged.", 402, required);
+    res = await send({ "X-PAYMENT": await escrowHeader(account, escrow) });
+    body = await readBody(res);
+  }
+  if (!res.ok) throw refusal(res.status, body, "/engine/v1/ask");
+  return { body, receipt: paymentReceipt(res), mode: "wallet", payer: account.address };
+}
+
+export async function ask(query, opts = {}) {
+  const mode = opts.mode || payMode();
+  if (mode === "key") return askWithKey(query, opts);
+  if (mode === "wallet") return askWithWallet(query, opts);
+  throw new EngineError("PAYMENT_NOT_CONFIGURED", "Set TELEGRAPH_API_KEY (Anjoman key) or TELEGRAPH_PAYER_KEY (escrow wallet) to buy live checks.", 503);
+}
+
+// What the node's `fulfillment` says, in one stable shape for receipts.
+export function readFulfillment(body, receipt) {
+  const f = body?.fulfillment;
+  const rows = Array.isArray(f?.payments) ? f.payments : [];
+  const paidUusdc = rows.length
+    ? rows.reduce((s, p) => s + (Number(p?.amount_uusdc) || 0), 0)
+    : Number(receipt?.amount_uusdc ?? receipt?.receipt?.amount_uusdc);
+  const priceUsd = Number.isFinite(paidUusdc) && paidUusdc >= 0 && (rows.length || receipt)
+    ? Math.round(paidUusdc) / 1e6
+    : typeof body?.cost_usd === "number" ? body.cost_usd : null;
+  const conflicts = f?.conflicts ?? f?.disagreements ?? null;
+  return {
+    status: f?.status ?? (body?.result !== undefined ? "answered" : "unknown"),
+    complete: f ? f.status === "complete" : null,
+    provenance: f?.provenance ?? null,
+    payments: rows.map((p) => ({
+      minerId: p?.miner_id ?? null,
+      minerName: p?.miner_name ?? null,
+      amountUsd: Number.isFinite(Number(p?.amount_uusdc)) ? Number(p.amount_uusdc) / 1e6 : null,
+      receiptHash: p?.receipt_hash ?? null,
+    })),
+    missing: f?.missing_ids ?? null,
+    stopped: f?.stopped ?? null,
+    conflicts: Array.isArray(conflicts) && conflicts.length ? conflicts : null,
+    fieldStatus: body?.field_status ?? null,
+    priceUsd,
+  };
+}
+
+// From AskLens src/answer.js (same author): miners each use their own reply
+// shape, so look for the fields they actually use and keep the raw object.
 const TEXT_FIELDS = ["summary", "signal", "answer", "result", "response", "text", "message", "output", "verdict"];
 
 function firstString(obj, fields) {
