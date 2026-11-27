@@ -5,8 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 set -a; source .env; set +a
-C=${CAST:-/c/Users/DELL/foundry-bin/cast.exe}
-F=${FORGE:-/c/Users/DELL/foundry-bin/forge.exe}
+C=${CAST:-cast}
+F=${FORGE:-forge}
 R=${FORK_RPC:-http://127.0.0.1:8546}
 USDC=0xECc22a8F6fD62388498fBa19813E214605a2BDb3
 BUDGET=${BUDGET:-10000000}

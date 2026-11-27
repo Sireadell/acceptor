@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 set -a; source .env; set +a
-C=${CAST:-/c/Users/DELL/foundry-bin/cast.exe}
+C=${CAST:-cast}
 R=${FORK_RPC:-http://127.0.0.1:8546}
 ACP=0x0b93793923CD5De81850aF8604a233f3f24d461e
 USDC=0xECc22a8F6fD62388498fBa19813E214605a2BDb3
