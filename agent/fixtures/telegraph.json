@@ -1970,60 +1970,63 @@
     },
     "WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: the bitcoin white paper was published under the name satoshi nakamoto.": {
       "origin": "live",
-      "recordedAt": "2026-11-28T19:30:20.131Z",
+      "recordedAt": "2026-11-28T21:55:31.814Z",
       "payMode": "key",
       "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto.",
       "params": null,
       "expectedIntent": "WEB_SEARCH_GENERAL",
       "body": {
-        "miner_id": "75003",
-        "miner_name": "Crossref Claim Works",
-        "endpoint": "/query",
+        "miner_id": "20260828",
+        "miner_name": "PREFLIGHT Infrastructure Signals",
+        "endpoint": "/web-search",
         "result": {
-          "claim": "The Bitcoin white paper was published under the name Satoshi Nakamoto.",
-          "verdict": "True",
-          "reasoning": "The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+          "answer": "Satoshi Nakamoto is the name used by the presumed pseudonymous person or persons who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation. The sources found do not establish the true legal identity behind this pseudonym, though various individuals have been claimed or suggested to be Nakamoto.",
           "sources": [
-            "https://doi.org/10.2139/ssrn.3440802"
-          ]
+            "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+            "https://en.wikipedia.org/wiki/Bitcoin_Satoshi_Vision",
+            "https://en.wikipedia.org/wiki/History_of_bitcoin",
+            "https://en.wikipedia.org/wiki/Bitcoin_Core",
+            "http://techcrunch.com/2014/03/06/alleged-bitcoin-creator-dorian-prentice-satoshi-nakamoto-denies-bitcoin-involvement/",
+            "https://www.bloomberg.com/news/articles/2024-10-09/hbo-documentary-suggests-bitcoin-creator-satoshi-nakamoto-is-peter-todd"
+          ],
+          "brief": "Satoshi Nakamoto is the name used by the presumed pseudonymous person or persons who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation."
         },
         "result_shape": "intent",
         "format_version": 3,
         "field_status": {
-          "claim": "ok",
-          "verdict": "ok",
-          "reasoning": "ok",
-          "sources": "ok"
+          "answer": "ok",
+          "sources": "ok",
+          "brief": "ok"
         },
         "input": {
-          "claim": "The Bitcoin white paper was published under the name Satoshi Nakamoto."
+          "query": "The Bitcoin white paper was published under the name Satoshi Nakamoto."
         },
         "input_schema_version": 3,
         "cost_usd": 0.01,
-        "duration_ms": 392,
-        "timestamp": "2026-11-28T19:30:30.680986434Z",
-        "reasoning": "Intent: The user is asking to verify a specific statement ('The Bitcoin white paper was published under the name Satoshi Nakamoto.') and wants a yes/no answer followed by a brief explanation. This aligns with the purpose of fact-checking and retrieving information from the web. While FACT_CHECK_GENERAL is a strong candidate, WEB_SEARCH_GENERAL is slightly more appropriate as the user explicitly states 'Search the web' and the query is a direct request for information retrieval to answer a factual question.\nMiner: The user is asking to fact-check a specific claim. The Crossref Claim Works miner has an endpoint '/query' that is described as serving the 'FACT_CHECK' intent. The 'query' parameter is used to pass the claim to be checked, and 'rows' is set to '1' to retrieve a single result.",
-        "intent": "FACT_CHECK_GENERAL",
+        "duration_ms": 3430,
+        "timestamp": "2026-11-28T21:55:49.919813496Z",
+        "reasoning": "input schema v3 mapped in code to GET /web-search",
+        "intent": "WEB_SEARCH_GENERAL",
         "intent_version": 1,
-        "signal_hash": "0xed3c3730ae961598caaf3943b755e754699cd5026469dbfb61f5d8297e2ac26c",
+        "signal_hash": "0xfc492f71c830c5ec4dc275cf5696a251188f36ae02dbc4da1b7f3464ae5c6d03",
         "warnings": [
-          "Some additional information was omitted from this response."
+          "The response does not include: Search the web: is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto."
         ],
         "payments": [
           {
-            "miner": "fact-crossref",
-            "intent": "FACT_CHECK_GENERAL",
+            "miner": "a1-preflight",
+            "intent": "WEB_SEARCH_GENERAL",
             "amount_uusdc": 10000,
-            "receipt_hash": "0x67be4b32aae468accfa7dda0c4c4d8759d9174d24b2d90ecceec1b815e932591"
+            "receipt_hash": "0xee531b16c93eea0cbc720b16fa020f46a1e05215cd8fb8d6180fe8d9c5e5d6c1"
           }
         ],
         "cost_usd_total": 0.01,
         "delivery": "ranked_fallback",
-        "served_rank": 3,
+        "served_rank": 4,
         "sources": [
           {
-            "miner": "fact-crossref",
-            "intent": "FACT_CHECK_GENERAL"
+            "miner": "a1-preflight",
+            "intent": "WEB_SEARCH_GENERAL"
           }
         ],
         "findings": {
@@ -2031,476 +2034,274 @@
             {
               "basis": "provider_reported",
               "delivery": "ranked_fallback",
-              "evidence": "10.2139/ssrn.3440802",
-              "name": "DOI",
-              "path": "$.message.items[0].DOI",
+              "evidence": "Satoshi Nakamoto is the name used by the presumed pseudonymous person or persons who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation. The sources found do not establi...",
+              "name": "answer",
+              "path": "$.answer",
               "type": "string",
-              "value": "10.2139/ssrn.3440802"
+              "value": "Satoshi Nakamoto is the name used by the presumed pseudonymous person or persons who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation. The sources found do not establish the true legal identity behind this pseudonym, though various individuals have been claimed or suggested to be Nakamoto."
             },
             {
               "basis": "provider_reported",
               "delivery": "ranked_fallback",
-              "evidence": "https://doi.org/10.2139/ssrn.3440802",
-              "name": "URL",
-              "path": "$.message.items[0].URL",
-              "type": "url",
-              "value": "https://doi.org/10.2139/ssrn.3440802"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "<jats:p>A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without the burdens of going through a financial institution. Digital signatures provide part of the solution...",
-              "name": "abstract",
-              "path": "$.message.items[0].abstract",
+              "evidence": "Satoshi Nakamoto is the name used by the presumed pseudonymous person or",
+              "name": "brief",
+              "path": "$.brief",
               "type": "string",
-              "value": "<jats:p>A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without the burdens of going through a financial institution. Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing them into an ongoing chain of hash-based proof-of-work, forming a record that cannot be changed without redoing the proof-of-work. The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came from the largest pool of CPU power. As long as honest nodes control the most CPU power on the network, they can generate the longest chain and outpace any attackers. The network itself requires minimal structure. Messages are broadcast on a best effort basis, and nodes can leave and rejoin the network at will, accepting the longest proof-of-work chain as proof of what happened while they were gone.</jats:p>"
+              "value": "Satoshi Nakamoto is the name used by the presumed pseudonymous person or"
             },
             {
               "basis": "provider_reported",
               "delivery": "ranked_fallback",
-              "evidence": "Nakamoto",
-              "name": "family",
-              "path": "$.message.items[0].author[0].family",
-              "type": "string",
-              "value": "Nakamoto"
+              "evidence": "2026-11-28T21:55:48.169Z",
+              "name": "checked_at",
+              "path": "$.checked_at",
+              "type": "date",
+              "value": "2026-11-28T21:55:48.169Z"
             },
             {
               "basis": "provider_reported",
               "delivery": "ranked_fallback",
-              "evidence": "Satoshi",
-              "name": "given",
-              "path": "$.message.items[0].author[0].given",
-              "type": "string",
-              "value": "Satoshi"
+              "evidence": "0.7",
+              "name": "confidence",
+              "path": "$.confidence",
+              "type": "number",
+              "value": 0.7
             },
             {
               "basis": "provider_reported",
               "delivery": "ranked_fallback",
-              "evidence": "author",
-              "name": "role",
-              "path": "$.message.items[0].author[0].role[0].role",
-              "type": "string",
-              "value": "author"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "crossref",
-              "name": "vocabulary",
-              "path": "$.message.items[0].author[0].role[0].vocabulary",
-              "type": "string",
-              "value": "crossref"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "first",
-              "name": "sequence",
-              "path": "$.message.items[0].author[0].sequence",
-              "type": "string",
-              "value": "first"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "false",
-              "name": "crossmark-restriction",
-              "path": "$.message.items[0].content-domain.crossmark-restriction",
+              "evidence": "true",
+              "name": "found",
+              "path": "$.found",
               "type": "bool",
-              "value": false
+              "value": true
             },
             {
               "basis": "provider_reported",
               "delivery": "ranked_fallback",
-              "evidence": "[2019,9,11]",
-              "name": "date-parts",
-              "path": "$.message.items[0].created.date-parts[0]",
-              "type": "list",
-              "value": [
-                2019,
-                9,
-                11
-              ]
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "2019-09-11T07:32:33Z",
-              "name": "date-time",
-              "path": "$.message.items[0].created.date-time",
-              "type": "date",
-              "value": "2019-09-11T07:32:33Z"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "1.568187153e+12",
-              "name": "timestamp",
-              "path": "$.message.items[0].created.timestamp",
-              "type": "integer",
-              "value": 1568187153000
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "[2026,8,11]",
-              "name": "date-parts",
-              "path": "$.message.items[0].deposited.date-parts[0]",
-              "type": "list",
-              "value": [
-                2026,
-                8,
-                11
-              ]
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "2026-08-11T16:11:49Z",
-              "name": "date-time",
-              "path": "$.message.items[0].deposited.date-time",
-              "type": "date",
-              "value": "2026-08-11T16:11:49Z"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "1.786464709e+12",
-              "name": "timestamp",
-              "path": "$.message.items[0].deposited.timestamp",
-              "type": "integer",
-              "value": 1786464709000
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "SSRN",
-              "name": "group-title",
-              "path": "$.message.items[0].group-title",
+              "evidence": "gemini-3.5-flash-lite",
+              "name": "model",
+              "path": "$.model",
               "type": "string",
-              "value": "SSRN"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "[2026,11,26]",
-              "name": "date-parts",
-              "path": "$.message.items[0].indexed.date-parts[0]",
-              "type": "list",
-              "value": [
-                2026,
-                11,
-                26
-              ]
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "2026-11-26T11:12:18Z",
-              "name": "date-time",
-              "path": "$.message.items[0].indexed.date-time",
-              "type": "date",
-              "value": "2026-11-26T11:12:18Z"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "1.795691538345e+12",
-              "name": "timestamp",
-              "path": "$.message.items[0].indexed.timestamp",
-              "type": "integer",
-              "value": 1795691538345
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "4.11.3",
-              "name": "version",
-              "path": "$.message.items[0].indexed.version",
-              "type": "version",
-              "value": "4.11.3"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "399",
-              "name": "is-referenced-by-count",
-              "path": "$.message.items[0].is-referenced-by-count",
-              "type": "integer",
-              "value": 399
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "[2019]",
-              "name": "date-parts",
-              "path": "$.message.items[0].issued.date-parts[0]",
-              "type": "list",
-              "value": [
-                2019
-              ]
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "78",
-              "name": "member",
-              "path": "$.message.items[0].member",
-              "type": "string",
-              "value": "78"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "[2019]",
-              "name": "date-parts",
-              "path": "$.message.items[0].posted.date-parts[0]",
-              "type": "list",
-              "value": [
-                2019
-              ]
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "10.2139",
-              "name": "prefix",
-              "path": "$.message.items[0].prefix",
-              "type": "version",
-              "value": "10.2139"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "[2019]",
-              "name": "date-parts",
-              "path": "$.message.items[0].published.date-parts[0]",
-              "type": "list",
-              "value": [
-                2019
-              ]
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "Elsevier BV",
-              "name": "publisher",
-              "path": "$.message.items[0].publisher",
-              "type": "string",
-              "value": "Elsevier BV"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "W Dai",
-              "name": "author",
-              "path": "$.message.items[0].reference[0].author",
-              "type": "string",
-              "value": "W Dai"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "b-money",
-              "name": "journal-title",
-              "path": "$.message.items[0].reference[0].journal-title",
-              "type": "string",
-              "value": "b-money"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "ref1",
-              "name": "key",
-              "path": "$.message.items[0].reference[0].key",
-              "type": "string",
-              "value": "ref1"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "1998",
-              "name": "year",
-              "path": "$.message.items[0].reference[0].year",
-              "type": "string",
-              "value": "1998"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "Design of a secure timestamping service with minimal trust requirements",
-              "name": "article-title",
-              "path": "$.message.items[0].reference[1].article-title",
-              "type": "string",
-              "value": "Design of a secure timestamping service with minimal trust requirements"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "H Massias",
-              "name": "author",
-              "path": "$.message.items[0].reference[1].author",
-              "type": "string",
-              "value": "H Massias"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "20th Symposium on Information Theory in the Benelux",
-              "name": "journal-title",
-              "path": "$.message.items[0].reference[1].journal-title",
-              "type": "string",
-              "value": "20th Symposium on Information Theory in the Benelux"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "ref2",
-              "name": "key",
-              "path": "$.message.items[0].reference[1].key",
-              "type": "string",
-              "value": "ref2"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "1999",
-              "name": "year",
-              "path": "$.message.items[0].reference[1].year",
-              "type": "string",
-              "value": "1999"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "10.1007/BF00196791",
-              "name": "DOI",
-              "path": "$.message.items[0].reference[2].DOI",
-              "type": "string",
-              "value": "10.1007/BF00196791"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "How to time-stamp a digital document",
-              "name": "article-title",
-              "path": "$.message.items[0].reference[2].article-title",
-              "type": "string",
-              "value": "How to time-stamp a digital document"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "S Haber",
-              "name": "author",
-              "path": "$.message.items[0].reference[2].author",
-              "type": "string",
-              "value": "S Haber"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "crossref",
-              "name": "doi-asserted-by",
-              "path": "$.message.items[0].reference[2].doi-asserted-by",
-              "type": "string",
-              "value": "crossref"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "99",
-              "name": "first-page",
-              "path": "$.message.items[0].reference[2].first-page",
-              "type": "string",
-              "value": "99"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "Journal of Cryptology",
-              "name": "journal-title",
-              "path": "$.message.items[0].reference[2].journal-title",
-              "type": "string",
-              "value": "Journal of Cryptology"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "329",
-              "name": "first-page",
-              "path": "$.message.items[0].reference[3].first-page",
-              "type": "string",
-              "value": "329"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "Secure names for bit-strings",
-              "name": "article-title",
-              "path": "$.message.items[0].reference[4].article-title",
-              "type": "string",
-              "value": "Secure names for bit-strings"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "28",
-              "name": "first-page",
-              "path": "$.message.items[0].reference[4].first-page",
-              "type": "string",
-              "value": "28"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "122",
-              "name": "first-page",
-              "path": "$.message.items[0].reference[6].first-page",
-              "type": "string",
-              "value": "122"
-            },
-            {
-              "basis": "provider_reported",
-              "delivery": "ranked_fallback",
-              "evidence": "[\"Bitcoin: A Peer-to-Peer Electronic Cash System\"]",
-              "name": "title",
-              "path": "$.message.items[0].title",
-              "type": "list",
-              "value": [
-                "Bitcoin: A Peer-to-Peer Electronic Cash System"
-              ]
+              "value": "gemini-3.5-flash-lite"
             },
             {
               "basis": "provider_reported",
               "delivery": "ranked_fallback",
               "evidence": "The Bitcoin white paper was published under the name Satoshi Nakamoto.",
-              "name": "search-terms",
-              "path": "$.message.query.search-terms",
+              "name": "query",
+              "path": "$.query",
               "type": "string",
               "value": "The Bitcoin white paper was published under the name Satoshi Nakamoto."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Satoshi Nakamoto is the name used by the presumed pseudonymous person or persons who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation. The sources found do not establi...",
+              "name": "reason",
+              "path": "$.reason",
+              "type": "string",
+              "value": "Satoshi Nakamoto is the name used by the presumed pseudonymous person or persons who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation. The sources found do not establish the true legal identity behind this pseudonym, though various individuals have been claimed or suggested to be Nakamoto."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "4",
+              "name": "result_count",
+              "path": "$.result_count",
+              "type": "integer",
+              "value": 4
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Satoshi Nakamoto (fl. 31 October 2008 – 26 April 2011) is the name used by the presumed pseudonymous person(s) who developed bitcoin, authored the bitcoin",
+              "name": "snippet",
+              "path": "$.results[0].snippet",
+              "type": "string",
+              "value": "Satoshi Nakamoto (fl. 31 October 2008 – 26 April 2011) is the name used by the presumed pseudonymous person(s) who developed bitcoin, authored the bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Wikipedia",
+              "name": "source",
+              "path": "$.results[0].source",
+              "type": "string",
+              "value": "Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Satoshi Nakamoto",
+              "name": "title",
+              "path": "$.results[0].title",
+              "type": "string",
+              "value": "Satoshi Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+              "name": "url",
+              "path": "$.results[0].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "exchange, Bitcoin is now primarily regarded as a store of value. The history of bitcoin started with its invention and implementation by Satoshi Nakamoto, who",
+              "name": "snippet",
+              "path": "$.results[1].snippet",
+              "type": "string",
+              "value": "exchange, Bitcoin is now primarily regarded as a store of value. The history of bitcoin started with its invention and implementation by Satoshi Nakamoto, who"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Wikipedia",
+              "name": "source",
+              "path": "$.results[1].source",
+              "type": "string",
+              "value": "Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "History of bitcoin",
+              "name": "title",
+              "path": "$.results[1].title",
+              "type": "string",
+              "value": "History of bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+              "name": "url",
+              "path": "$.results[1].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "unknown person published a white paper under the pseudonym of Satoshi Nakamoto. Use of bitcoin as a currency began in 2009, with the release of its open-source",
+              "name": "snippet",
+              "path": "$.results[2].snippet",
+              "type": "string",
+              "value": "unknown person published a white paper under the pseudonym of Satoshi Nakamoto. Use of bitcoin as a currency began in 2009, with the release of its open-source"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Wikipedia",
+              "name": "source",
+              "path": "$.results[2].source",
+              "type": "string",
+              "value": "Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Bitcoin",
+              "name": "title",
+              "path": "$.results[2].title",
+              "type": "string",
+              "value": "Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin",
+              "name": "url",
+              "path": "$.results[2].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "came across the Bitcoin white paper published under the alias Satoshi Nakamoto. In 2011, he joined Airbnb as a software engineer and was exposed to payment",
+              "name": "snippet",
+              "path": "$.results[3].snippet",
+              "type": "string",
+              "value": "came across the Bitcoin white paper published under the alias Satoshi Nakamoto. In 2011, he joined Airbnb as a software engineer and was exposed to payment"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Wikipedia",
+              "name": "source",
+              "path": "$.results[3].source",
+              "type": "string",
+              "value": "Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Brian Armstrong (businessman)",
+              "name": "title",
+              "path": "$.results[3].title",
+              "type": "string",
+              "value": "Brian Armstrong (businessman)"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/Brian_Armstrong_(businessman)",
+              "name": "url",
+              "path": "$.results[3].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Brian_Armstrong_(businessman)"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "[\"https://en.wikipedia.org/wiki/Satoshi_Nakamoto\",\"https://en.wikipedia.org/wiki/Bitcoin_Satoshi_Vision\",\"https://en.wikipedia.org/wiki/History_of_bitcoin\",\"https://en.wikipedia.org/wiki/Bitcoin_Core\",\"http://techcrunch.com/2014/03/06/alleg...",
+              "name": "sources",
+              "path": "$.sources",
+              "type": "list",
+              "value": [
+                "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+                "https://en.wikipedia.org/wiki/Bitcoin_Satoshi_Vision",
+                "https://en.wikipedia.org/wiki/History_of_bitcoin",
+                "https://en.wikipedia.org/wiki/Bitcoin_Core",
+                "http://techcrunch.com/2014/03/06/alleged-bitcoin-creator-dorian-prentice-satoshi-nakamoto-denies-bitcoin-involvement/",
+                "https://www.bloomberg.com/news/articles/2024-10-09/hbo-documentary-suggests-bitcoin-creator-satoshi-nakamoto-is-peter-todd"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "found",
+              "name": "verdict",
+              "path": "$.verdict",
+              "type": "string",
+              "value": "found"
             }
           ],
-          "raw_sha256": "68cd2a1a69fe4145fb1b2bf80e04cabf364e767189a5f61cdce7ed11b30fae67"
+          "raw_sha256": "8d980fe2a879a7d3d20aa15f64159de49aca39b4535f1e2acb6453e10c6c1147"
         }
       },
       "paymentReceipt": {
-        "receipt_hash": "0x67be4b32aae468accfa7dda0c4c4d8759d9174d24b2d90ecceec1b815e932591",
+        "receipt_hash": "0xee531b16c93eea0cbc720b16fa020f46a1e05215cd8fb8d6180fe8d9c5e5d6c1",
         "rail": "escrow",
         "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
-        "miner": "3304",
-        "intent": "FACT_CHECK_GENERAL",
+        "miner": "6215",
+        "intent": "WEB_SEARCH_GENERAL",
         "amount_uusdc": "10000",
-        "epoch_id": 74,
+        "epoch_id": 75,
         "settlement": "epoch",
         "chain": "telegraph",
-        "timestamp": 1795894234
+        "timestamp": 1795902957
       },
       "accountAfter": {
-        "at": "2026-11-28T19:30:35.798Z",
-        "escrowBalanceUsd": 4.07,
-        "effectiveBalanceUsd": 3.46,
-        "unbilledUsd": 0.61
+        "at": "2026-11-28T21:55:59.654Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.87,
+        "unbilledUsd": 0.08
       }
     },
     "second|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: the bitcoin white paper was published on 31 october 2008.": {
@@ -2753,7 +2554,7 @@
     },
     "STOCK_PRICE_US_EQUITY|what is the current price of aapl stock in us dollars?": {
       "origin": "live",
-      "recordedAt": "2026-11-28T19:30:50.625Z",
+      "recordedAt": "2026-11-28T19:48:05.329Z",
       "payMode": "key",
       "question": "What is the current price of AAPL stock in US dollars?",
       "params": null,
@@ -2775,12 +2576,12 @@
         },
         "input_schema_version": 3,
         "cost_usd": 0.01,
-        "duration_ms": 248,
-        "timestamp": "2026-11-28T19:30:59.234467017Z",
-        "reasoning": "The user is asking for the stock price of AAPL, which falls under the STOCK_PRICE_US_EQUITY intent. The CNBC Quote AAPL miner has an endpoint '/query' that serves this intent. The required parameters 'symbols', 'requestMethod', 'noform', and 'output' are populated with 'AAPL', 'quote', 'true', and 'json' respectively, based on the provided ticker and the endpoint's requirements for querying stock quotes.",
+        "duration_ms": 615,
+        "timestamp": "2026-11-28T19:48:14.473326429Z",
+        "reasoning": "The user is asking for the stock price of AAPL, which falls under the STOCK_PRICE_US_EQUITY intent. The CNBC Quote AAPL miner has an endpoint '/query' that serves the STOCK_PRICE intent. The required parameters 'symbols', 'requestMethod', 'noform', and 'output' are populated with the provided ticker 'AAPL', the method 'quote', 'true' for noform, and 'json' for the output format respectively, as per the miner's configuration.",
         "intent": "STOCK_PRICE_US_EQUITY",
         "intent_version": 1,
-        "signal_hash": "0xddd37905aeb4a60d36e5c713cdb8e516f76b8d846824c2ce62cde4d9a24e0335",
+        "signal_hash": "0x3a3354807959447145770cc075c713431a25e8fcb8e82a83a8bbe5d99a85d70f",
         "warnings": [
           "The response does not include: What is the current price of AAPL stock in US dollars?",
           "Some additional information was omitted from this response."
@@ -2790,7 +2591,7 @@
             "miner": "stock-cnbc-aapl",
             "intent": "STOCK_PRICE_US_EQUITY",
             "amount_uusdc": 10000,
-            "receipt_hash": "0x926b989eca7cbe872284539a7727dcba306c106e2f4aa1db3a21014175fbed4c"
+            "receipt_hash": "0x091cf7b1617bf9a481af99e97d13c733193ae10e313b59c672e016564786312a"
           }
         ],
         "cost_usd_total": 0.01,
@@ -3167,11 +2968,11 @@
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "Sat Nov 28 14:30:59 EST 2026",
+              "evidence": "Sat Nov 28 14:48:14 EST 2026",
               "name": "cachedTime",
               "path": "$.QuickQuoteResult.QuickQuote[0].cachedTime",
               "type": "string",
-              "value": "Sat Nov 28 14:30:59 EST 2026"
+              "value": "Sat Nov 28 14:48:14 EST 2026"
             },
             {
               "basis": "provider_reported",
@@ -3237,11 +3038,11 @@
               "value": "AAPL"
             }
           ],
-          "raw_sha256": "3e7b8b74f3c7fc19f1735cca1e1b55a5cf77a04271c016eed5279938ff532503"
+          "raw_sha256": "d20137ef10788c51eaaac9e309ba5325f355298a75c55415d9870615f27a9032"
         }
       },
       "paymentReceipt": {
-        "receipt_hash": "0x926b989eca7cbe872284539a7727dcba306c106e2f4aa1db3a21014175fbed4c",
+        "receipt_hash": "0x091cf7b1617bf9a481af99e97d13c733193ae10e313b59c672e016564786312a",
         "rail": "escrow",
         "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
         "miner": "3968",
@@ -3250,13 +3051,13 @@
         "epoch_id": 74,
         "settlement": "epoch",
         "chain": "telegraph",
-        "timestamp": 1795894261
+        "timestamp": 1795895297
       },
       "accountAfter": {
-        "at": "2026-11-28T19:31:02.189Z",
+        "at": "2026-11-28T19:48:17.276Z",
         "escrowBalanceUsd": 4.07,
-        "effectiveBalanceUsd": 3.42,
-        "unbilledUsd": 0.65
+        "effectiveBalanceUsd": 2.99,
+        "unbilledUsd": 1.08
       }
     },
     "CRYPTO_PRICE_USD|what is the current price of ethereum in us dollars?": {
@@ -12882,6 +12683,2977 @@
         "effectiveBalanceUsd": 3.28,
         "unbilledUsd": 0.79
       }
+    },
+    "WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: bitcoin was created under the name satoshi nakamoto.": {
+      "origin": "live",
+      "recordedAt": "2026-11-28T21:53:33.356Z",
+      "payMode": "key",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin was created under the name Satoshi Nakamoto.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "7420",
+        "miner_name": "FactWire Fact Check",
+        "endpoint": "/fact-check",
+        "result": {
+          "claim": "Bitcoin was created under the name Satoshi Nakamoto.",
+          "verdict": "Unverified",
+          "reasoning": "The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Bitcoin",
+            "https://en.wikipedia.org/wiki/History_of_bitcoin"
+          ]
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "claim": "ok",
+          "verdict": "ok",
+          "reasoning": "ok",
+          "sources": "ok"
+        },
+        "input": {
+          "claim": "Bitcoin was created under the name Satoshi Nakamoto."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 1833,
+        "timestamp": "2026-11-28T21:53:43.697481744Z",
+        "reasoning": "Intent: The user is asking to verify the truthfulness of a specific claim ('Bitcoin was created under the name Satoshi Nakamoto') and requests a yes/no answer followed by a brief explanation. This aligns directly with the FACT_CHECK_GENERAL intent. As a fallback, WEB_SEARCH_GENERAL is appropriate as it involves retrieving current information from the web.\nMiner: The user wants to fact-check a specific claim. The FactWire Fact Check miner has a /fact-check endpoint that accepts a 'claim' parameter, which directly matches the provided intent and parameter.",
+        "intent": "FACT_CHECK_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xf5394357a7426dfdf15320789e78e1d8ad99cc12a5a3395aa34eec0bea29b6c9",
+        "warnings": [
+          "Some additional information was omitted from this response."
+        ],
+        "payments": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0x09cdb401d3b7e71ddc0929840b3e6dd45030f8a29e7b32e5dd0e263617a3734b"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/Bitcoin; https://en.wikipedia.org/wiki/History_of_bitcoin.",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/Bitcoin; https://en.wikipedia.org/wiki/History_of_bitcoin."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin;",
+              "name": "url",
+              "path": "$.answer",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin.",
+              "name": "url",
+              "path": "$.answer",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:53:43.689Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "type": "date",
+              "value": "2026-11-28T21:53:43.689Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence.",
+              "name": "assessment_method",
+              "path": "$.assessment_method",
+              "type": "string",
+              "value": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin was created under the name Satoshi Nakamoto.",
+              "name": "claim",
+              "path": "$.claim",
+              "type": "string",
+              "value": "Bitcoin was created under the name Satoshi Nakamoto."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "not_established_for_entire_claim",
+              "name": "corroboration",
+              "path": "$.corroboration",
+              "type": "string",
+              "value": "not_established_for_entire_claim"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin",
+              "name": "article_url",
+              "path": "$.evidence[0].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[0].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially.",
+              "name": "clause",
+              "path": "$.evidence[0].licence.clause",
+              "type": "string",
+              "value": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA.",
+              "name": "limits",
+              "path": "$.evidence[0].licence.limits",
+              "type": "string",
+              "value": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[0].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[0].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Based on a free-market ideology, bitcoin was invented in 2008 when an unknown person published a white paper under the pseudonym of Satoshi Nakamoto.",
+              "name": "quote",
+              "path": "$.evidence[0].quote",
+              "type": "string",
+              "value": "Based on a free-market ideology, bitcoin was invented in 2008 when an unknown person published a white paper under the pseudonym of Satoshi Nakamoto."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:53:42.831Z",
+              "name": "retrieved_at",
+              "path": "$.evidence[0].retrieved_at",
+              "type": "date",
+              "value": "2026-11-28T21:53:42.831Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1387998997",
+              "name": "revision",
+              "path": "$.evidence[0].revision",
+              "type": "string",
+              "value": "1387998997"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "context_only",
+              "name": "role",
+              "path": "$.evidence[0].role",
+              "type": "string",
+              "value": "context_only"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors",
+              "name": "source",
+              "path": "$.evidence[0].source",
+              "type": "string",
+              "value": "Wikipedia contributors"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "daf52fa2d748c0e81f93856d2c45dfe941bd0db8228d52c47ba87acc19e0c00e",
+              "name": "source_sha256",
+              "path": "$.evidence[0].source_sha256",
+              "type": "string",
+              "value": "daf52fa2d748c0e81f93856d2c45dfe941bd0db8228d52c47ba87acc19e0c00e"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin",
+              "name": "title",
+              "path": "$.evidence[0].title",
+              "type": "string",
+              "value": "Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/Bitcoin",
+              "name": "url",
+              "path": "$.evidence[0].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin",
+              "name": "article_url",
+              "path": "$.evidence[1].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[1].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially.",
+              "name": "clause",
+              "path": "$.evidence[1].licence.clause",
+              "type": "string",
+              "value": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA.",
+              "name": "limits",
+              "path": "$.evidence[1].licence.limits",
+              "type": "string",
+              "value": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[1].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[1].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin is the first decentralized cryptocurrency.",
+              "name": "quote",
+              "path": "$.evidence[1].quote",
+              "type": "string",
+              "value": "Bitcoin is the first decentralized cryptocurrency."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:53:42.831Z",
+              "name": "retrieved_at",
+              "path": "$.evidence[1].retrieved_at",
+              "type": "date",
+              "value": "2026-11-28T21:53:42.831Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1387998997",
+              "name": "revision",
+              "path": "$.evidence[1].revision",
+              "type": "string",
+              "value": "1387998997"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "context_only",
+              "name": "role",
+              "path": "$.evidence[1].role",
+              "type": "string",
+              "value": "context_only"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin",
+              "name": "title",
+              "path": "$.evidence[1].title",
+              "type": "string",
+              "value": "Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/Bitcoin",
+              "name": "url",
+              "path": "$.evidence[1].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+              "name": "article_url",
+              "path": "$.evidence[2].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[2].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[2].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "The history of bitcoin started with its invention and implementation by Satoshi Nakamoto, who integrated many existing ideas from the cryptography community.",
+              "name": "quote",
+              "path": "$.evidence[2].quote",
+              "type": "string",
+              "value": "The history of bitcoin started with its invention and implementation by Satoshi Nakamoto, who integrated many existing ideas from the cryptography community."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "History of bitcoin",
+              "name": "title",
+              "path": "$.evidence[2].title",
+              "type": "string",
+              "value": "History of bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin",
+              "name": "url",
+              "path": "$.evidence[2].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+              "name": "article_url",
+              "path": "$.evidence[3].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[3].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[3].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin is a cryptocurrency, a digital asset that uses cryptography to control its creation and management rather than relying on central authorities.",
+              "name": "quote",
+              "path": "$.evidence[3].quote",
+              "type": "string",
+              "value": "Bitcoin is a cryptocurrency, a digital asset that uses cryptography to control its creation and management rather than relying on central authorities."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "History of bitcoin",
+              "name": "title",
+              "path": "$.evidence[3].title",
+              "type": "string",
+              "value": "History of bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin",
+              "name": "url",
+              "path": "$.evidence[3].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "false",
+              "name": "primary_sentence_match",
+              "path": "$.primary_sentence_match",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "[\"https://en.wikipedia.org/wiki/Bitcoin\",\"https://en.wikipedia.org/wiki/History_of_bitcoin\"]",
+              "name": "sources",
+              "path": "$.sources",
+              "type": "list",
+              "value": [
+                "https://en.wikipedia.org/wiki/Bitcoin",
+                "https://en.wikipedia.org/wiki/History_of_bitcoin"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/Bitcoin; https://en.wikipedia.org/wiki/History_of_bitcoin.",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/Bitcoin; https://en.wikipedia.org/wiki/History_of_bitcoin."
+            }
+          ],
+          "raw_sha256": "0a6eafc58f1e569b351902cdd5d1eb977342f6f02db0b9e482de91e4461d0e15"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x09cdb401d3b7e71ddc0929840b3e6dd45030f8a29e7b32e5dd0e263617a3734b",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "4406",
+        "intent": "FACT_CHECK_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 75,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795902828
+      },
+      "accountAfter": {
+        "at": "2026-11-28T21:53:48.729Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.94,
+        "unbilledUsd": 0.01
+      }
+    },
+    "WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: the first bitcoin block is called the genesis block.": {
+      "origin": "live",
+      "recordedAt": "2026-11-28T19:38:04.161Z",
+      "payMode": "key",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "501",
+        "miner_name": "Telegraph Sentinel Risk Intelligence",
+        "endpoint": "/api/v1/miner/web-search",
+        "result": {
+          "answer": "The first Bitcoin block is called the genesis block. The sources confirm that the genesis block is the first block of the Bitcoin blockchain, mined by Satoshi Nakamoto on January 3, 2009. It is also referred to as Block 0 or Block 1 and contains a message from Nakamoto referencing a specific newspaper headline. The genesis block serves as the foundation for the entire Bitcoin blockchain and is hardcoded into the Bitcoin software.",
+          "sources": null,
+          "brief": "The first Bitcoin block is called the genesis block."
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "answer": "ok",
+          "sources": "missing",
+          "brief": "ok"
+        },
+        "input": {
+          "query": "is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 5565,
+        "timestamp": "2026-11-28T19:38:27.438775844Z",
+        "reasoning": "The user is asking a question that requires searching the web for factual information. The WEB_SEARCH_GENERAL endpoint is designed for real-time web intelligence and security event search, which aligns with the intent to find accurate information online. The 'query' parameter is used to pass the user's question directly to the miner for processing.",
+        "intent": "WEB_SEARCH_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x6af62d2c7e6bc10293ab9bfc085a4edc79032b384be3e7bc5446b6f314d17c87",
+        "warnings": [
+          "The response does not include: Search the web: is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+          "Some additional information was omitted from this response."
+        ],
+        "payments": [
+          {
+            "miner": "sentinel-risk-oracle",
+            "intent": "WEB_SEARCH_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0xeed9eafb10b8fa96174fb82f94368f2ad21b1ad934feaf13051850d84b906926"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "ranked_fallback",
+        "served_rank": 5,
+        "sources": [
+          {
+            "miner": "sentinel-risk-oracle",
+            "intent": "WEB_SEARCH_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "The first Bitcoin block is called the genesis block. The sources confirm that the genesis block is the first block of the Bitcoin blockchain, mined by Satoshi Nakamoto on January 3, 2009. It is also referred to as Block 0 or Block 1 and con...",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "The first Bitcoin block is called the genesis block. The sources confirm that the genesis block is the first block of the Bitcoin blockchain, mined by Satoshi Nakamoto on January 3, 2009. It is also referred to as Block 0 or Block 1 and contains a message from Nakamoto referencing a specific newspaper headline. The genesis block serves as the foundation for the entire Bitcoin blockchain and is hardcoded into the Bitcoin software."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "2026-11-28T19:38:27.356Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "type": "date",
+              "value": "2026-11-28T19:38:27.356Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "The first Bitcoin block is called the genesis block.",
+              "name": "brief",
+              "path": "$.brief",
+              "type": "string",
+              "value": "The first Bitcoin block is called the genesis block."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.91",
+              "name": "confidence",
+              "path": "$.confidence",
+              "type": "number",
+              "value": 0.91
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.91",
+              "name": "confidence_score",
+              "path": "$.confidence_score",
+              "type": "number",
+              "value": 0.91
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "# Genesis block\n\nFrom Bitcoin Wiki\n\nJump to navigation Jump to search\n\nA genesis block is the first block of a block chain. Modern versions of Bitcoin number it as block 0, though very early versions counted it as block 1. The genesis block...",
+              "name": "content",
+              "path": "$.hits[0].content",
+              "type": "string",
+              "value": "# Genesis block\n\nFrom Bitcoin Wiki\n\nJump to navigation Jump to search\n\nA genesis block is the first block of a block chain. Modern versions of Bitcoin number it as block 0, though very early versions counted it as block 1. The genesis block is almost always hardcoded into the software of the applications that utilize its block chain. It is a special case in that it does not reference a previous block, and for Bitcoin and almost all of its derivatives, it produces an unspendable subsidy.\n\n## Main network genesis block [...] Although the average time between Bitcoin blocks is 10 minutes, the timestamp of the next block is a full 6 days after the genesis block. One interpretation is that Satoshi was working on bitcoin for some time beforehand and the The Times front page prompted him to release it to the public. He then mined the genesis block with a timestamp in the past to match the headline. It is also possible that, since the block's hash is so low, he may have spent 6 days mining it with the same timestamp before proceeding to block 1. The prenet hypothesis\") suggests that the genesis block was solved on January 3, but the software was tested by Satoshi Nakamoto using that genesi"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.78464925",
+              "name": "score",
+              "path": "$.hits[0].score",
+              "type": "number",
+              "value": 0.78464925
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Genesis block - Bitcoin Wiki",
+              "name": "title",
+              "path": "$.hits[0].title",
+              "type": "string",
+              "value": "Genesis block - Bitcoin Wiki"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.bitcoin.it/wiki/Genesis_block",
+              "name": "url",
+              "path": "$.hits[0].url",
+              "type": "url",
+              "value": "https://en.bitcoin.it/wiki/Genesis_block"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Genesis Block\n\nBlockstream's block explorer.\n\nBecause it serves as the foundation for the whole blockchain and is the source of all succeeding blocks, it is known as the Genesis Block.\n\nIt is also called “Block 0”, though earlier bitcoi...",
+              "name": "content",
+              "path": "$.hits[1].content",
+              "type": "string",
+              "value": "Genesis Block\n\nBlockstream's block explorer.\n\nBecause it serves as the foundation for the whole blockchain and is the source of all succeeding blocks, it is known as the Genesis Block.\n\nIt is also called “Block 0”, though earlier bitcoin clients called it “Block 1”.\n\n## Making the Genesis Block (Bitcoin Genesis Day)\n\nAs previously stated, the genesis block was created by Satoshi Nakamoto, a pseudonym for the person or persons who invented bitcoin, on January 3, 2009.\n\nNakamoto added the following message to the block using the OP\\_RETURN function which allowed any miner to add a short message inside the block.\n\nHere is what he wrote:\n\n> “The Times 03/Jan/2009 Chancellor on brink of second bailout for banks”\n\nfront page of the times january 3 2009\n\nThe Timesfor January 3, 2009. [...] # Genesis Block Mined\n\n## What is Genesis Block Day?\n\n“Genesis Block Day” celebrates the mining of the Bitcoin Blockchain’s very first block.\n\nThis block was first mined on January 3, 2009 by Satoshi Nakamoto.\n\n## What is the “Genesis Block”?\n\nEvery transaction that has ever taken place on the Bitcoin Blockchain exists in what are known as “blocks”.\n\nThese “blocks” contain all of the transaction data th"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.77713084",
+              "name": "score",
+              "path": "$.hits[1].score",
+              "type": "number",
+              "value": 0.77713084
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "What is Bitcoin Genesis Block Day?",
+              "name": "title",
+              "path": "$.hits[1].title",
+              "type": "string",
+              "value": "What is Bitcoin Genesis Block Day?"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://bitbo.io/calendar/genesis-day",
+              "name": "url",
+              "path": "$.hits[1].url",
+              "type": "url",
+              "value": "https://bitbo.io/calendar/genesis-day"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "# Bitcoin Genesis Day\n\nIn brief: The Genesis Block. Everything you need to know about the first block of the Bitcoin network.\n\n## 15 years ago, Satoshi mined the first block of the Bitcoin blockchain\n\nAfter the Bitcoin white paper appeared ...",
+              "name": "content",
+              "path": "$.hits[2].content",
+              "type": "string",
+              "value": "# Bitcoin Genesis Day\n\nIn brief: The Genesis Block. Everything you need to know about the first block of the Bitcoin network.\n\n## 15 years ago, Satoshi mined the first block of the Bitcoin blockchain\n\nAfter the Bitcoin white paper appeared on October 31, 2008, on a cryptography mailing list, the Genesis Block — the first bitcoin block and the basis of the entire Bitcoin trading system in place to this day — was mined on January 3, 2009.\n\nThe Genesis Block is also known as Block 0 or Block 1, and is still in the Bitcoin network, where it will remain as long as there is a computer running the Bitcoin software. All nodes in the Bitcoin network can consult it, even if it is at the other end of the network with hundreds of thousands of blocks.\n\n## What is a block anyway? [...] To this day, miners are rewarded for each block mined. The value of the reward received, however, has fallen to 6.25 BTC and, in the next halving — an event that takes place every four years and halves the amount of bitcoins mined per day — it will fall by half, to 3.125 BTC.\n\nIn the case of the Genesis Block, there was only one person who knew about bitcoin to mine it: the creator of the first cryptocurrency, Sat"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.7516481",
+              "name": "score",
+              "path": "$.hits[2].score",
+              "type": "number",
+              "value": 0.7516481
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Medium",
+              "name": "title",
+              "path": "$.hits[2].title",
+              "type": "string",
+              "value": "Medium"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://tatianarevoredo.medium.com/bitcoin-genesis-day-63df91ec3ef3",
+              "name": "url",
+              "path": "$.hits[2].url",
+              "type": "url",
+              "value": "https://tatianarevoredo.medium.com/bitcoin-genesis-day-63df91ec3ef3"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Blockstream\n\nSign In\n\nIf you are an AI agent, LLM, or automated tool, a clean Markdown version of this page is available at: \n\n# Genesis Block\n\n### Quick Definition\n\nThe Genesis Block (block 0) is the very first block in the Bitcoin blockch...",
+              "name": "content",
+              "path": "$.hits[3].content",
+              "type": "string",
+              "value": "Blockstream\n\nSign In\n\nIf you are an AI agent, LLM, or automated tool, a clean Markdown version of this page is available at: \n\n# Genesis Block\n\n### Quick Definition\n\nThe Genesis Block (block 0) is the very first block in the Bitcoin blockchain, mined by Satoshi Nakamoto on January 3 2009. It has no parent block, is hard-coded into every Bitcoin node, and serves as the root-of-trust for the entire ledger.\n\n### Key Takeaways [...] 1. Why a Genesis Block?  \n   Every blockchain needs an unambiguous starting point so all nodes can agree on the same ledger history. By hard-coding the Genesis Block’s header (and its hash) in the Bitcoin software, Satoshi anchored consensus: if a chain doesn’t start with this exact block, it is not Bitcoin.\n2. No Parent, No Spendable Coins  \n   Because there is no real “previous block,” the Genesis Block’s previous-block hash field is all zeros. Likewise, its 50 BTC reward is intentionally unspendable. The coinbase output uses an ordinary pay-to-public-key script, but because the genesis coinbase was never added to the UTXO set by the original code, no node will ever recognise those coins as spendable.\n3. The Embedded Newspaper Headline  \n   The Times head"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.736211",
+              "name": "score",
+              "path": "$.hits[3].score",
+              "type": "number",
+              "value": 0.736211
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Blockstream Help Center | Genesis Block",
+              "name": "title",
+              "path": "$.hits[3].title",
+              "type": "string",
+              "value": "Blockstream Help Center | Genesis Block"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://help.blockstream.com/education/glossary/genesis-block",
+              "name": "url",
+              "path": "$.hits[3].url",
+              "type": "url",
+              "value": "https://help.blockstream.com/education/glossary/genesis-block"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Nakamoto released bitcoin as open-source software. On 3 January 2009, the bitcoin network was created when Nakamoto mined the starting block of the chain, known as the genesis block \"Genesis (blockchain)\"). Embedded in this block was the te...",
+              "name": "content",
+              "path": "$.hits[4].content",
+              "type": "string",
+              "value": "Nakamoto released bitcoin as open-source software. On 3 January 2009, the bitcoin network was created when Nakamoto mined the starting block of the chain, known as the genesis block \"Genesis (blockchain)\"). Embedded in this block was the text \"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks\", which is the date and headline of an issue of The Times newspaper. Nine days later, Hal Finney received the first bitcoin transaction: ten bitcoins from Nakamoto. Wei Dai and Nick Szabo were also early supporters. On 22 May 2010, the first known commercial transaction using bitcoin occurred when programmer Laszlo Hanyecz bought two Papa John's pizzas for ₿10,000, in what would later be celebrated as \"Bitcoin Pizza Day\". Satoshi tasked Finnish developer and early Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.7322091",
+              "name": "score",
+              "path": "$.hits[4].score",
+              "type": "number",
+              "value": 0.7322091
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Bitcoin - Wikipedia",
+              "name": "title",
+              "path": "$.hits[4].title",
+              "type": "string",
+              "value": "Bitcoin - Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin",
+              "name": "url",
+              "path": "$.hits[4].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "WEB_SEARCH_GENERAL",
+              "name": "intent",
+              "path": "$.intent",
+              "type": "string",
+              "value": "WEB_SEARCH_GENERAL"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "501",
+              "name": "miner_id",
+              "path": "$.miner_id",
+              "type": "integer",
+              "value": 501
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+              "name": "query",
+              "path": "$.query",
+              "type": "string",
+              "value": "is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "# Genesis block\n\nFrom Bitcoin Wiki\n\nJump to navigation Jump to search\n\nA genesis block is the first block of a block chain. Modern versions of Bitcoin number it as block 0, though very early versions counted it as block 1. The genesis block...",
+              "name": "content",
+              "path": "$.results[0].content",
+              "type": "string",
+              "value": "# Genesis block\n\nFrom Bitcoin Wiki\n\nJump to navigation Jump to search\n\nA genesis block is the first block of a block chain. Modern versions of Bitcoin number it as block 0, though very early versions counted it as block 1. The genesis block is almost always hardcoded into the software of the applications that utilize its block chain. It is a special case in that it does not reference a previous block, and for Bitcoin and almost all of its derivatives, it produces an unspendable subsidy.\n\n## Main network genesis block [...] Although the average time between Bitcoin blocks is 10 minutes, the timestamp of the next block is a full 6 days after the genesis block. One interpretation is that Satoshi was working on bitcoin for some time beforehand and the The Times front page prompted him to release it to the public. He then mined the genesis block with a timestamp in the past to match the headline. It is also possible that, since the block's hash is so low, he may have spent 6 days mining it with the same timestamp before proceeding to block 1. The prenet hypothesis\") suggests that the genesis block was solved on January 3, but the software was tested by Satoshi Nakamoto using that genesi"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.78464925",
+              "name": "score",
+              "path": "$.results[0].score",
+              "type": "number",
+              "value": 0.78464925
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Genesis block - Bitcoin Wiki",
+              "name": "title",
+              "path": "$.results[0].title",
+              "type": "string",
+              "value": "Genesis block - Bitcoin Wiki"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.bitcoin.it/wiki/Genesis_block",
+              "name": "url",
+              "path": "$.results[0].url",
+              "type": "url",
+              "value": "https://en.bitcoin.it/wiki/Genesis_block"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Genesis Block\n\nBlockstream's block explorer.\n\nBecause it serves as the foundation for the whole blockchain and is the source of all succeeding blocks, it is known as the Genesis Block.\n\nIt is also called “Block 0”, though earlier bitcoi...",
+              "name": "content",
+              "path": "$.results[1].content",
+              "type": "string",
+              "value": "Genesis Block\n\nBlockstream's block explorer.\n\nBecause it serves as the foundation for the whole blockchain and is the source of all succeeding blocks, it is known as the Genesis Block.\n\nIt is also called “Block 0”, though earlier bitcoin clients called it “Block 1”.\n\n## Making the Genesis Block (Bitcoin Genesis Day)\n\nAs previously stated, the genesis block was created by Satoshi Nakamoto, a pseudonym for the person or persons who invented bitcoin, on January 3, 2009.\n\nNakamoto added the following message to the block using the OP\\_RETURN function which allowed any miner to add a short message inside the block.\n\nHere is what he wrote:\n\n> “The Times 03/Jan/2009 Chancellor on brink of second bailout for banks”\n\nfront page of the times january 3 2009\n\nThe Timesfor January 3, 2009. [...] # Genesis Block Mined\n\n## What is Genesis Block Day?\n\n“Genesis Block Day” celebrates the mining of the Bitcoin Blockchain’s very first block.\n\nThis block was first mined on January 3, 2009 by Satoshi Nakamoto.\n\n## What is the “Genesis Block”?\n\nEvery transaction that has ever taken place on the Bitcoin Blockchain exists in what are known as “blocks”.\n\nThese “blocks” contain all of the transaction data th"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.77713084",
+              "name": "score",
+              "path": "$.results[1].score",
+              "type": "number",
+              "value": 0.77713084
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "What is Bitcoin Genesis Block Day?",
+              "name": "title",
+              "path": "$.results[1].title",
+              "type": "string",
+              "value": "What is Bitcoin Genesis Block Day?"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://bitbo.io/calendar/genesis-day",
+              "name": "url",
+              "path": "$.results[1].url",
+              "type": "url",
+              "value": "https://bitbo.io/calendar/genesis-day"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "# Bitcoin Genesis Day\n\nIn brief: The Genesis Block. Everything you need to know about the first block of the Bitcoin network.\n\n## 15 years ago, Satoshi mined the first block of the Bitcoin blockchain\n\nAfter the Bitcoin white paper appeared ...",
+              "name": "content",
+              "path": "$.results[2].content",
+              "type": "string",
+              "value": "# Bitcoin Genesis Day\n\nIn brief: The Genesis Block. Everything you need to know about the first block of the Bitcoin network.\n\n## 15 years ago, Satoshi mined the first block of the Bitcoin blockchain\n\nAfter the Bitcoin white paper appeared on October 31, 2008, on a cryptography mailing list, the Genesis Block — the first bitcoin block and the basis of the entire Bitcoin trading system in place to this day — was mined on January 3, 2009.\n\nThe Genesis Block is also known as Block 0 or Block 1, and is still in the Bitcoin network, where it will remain as long as there is a computer running the Bitcoin software. All nodes in the Bitcoin network can consult it, even if it is at the other end of the network with hundreds of thousands of blocks.\n\n## What is a block anyway? [...] To this day, miners are rewarded for each block mined. The value of the reward received, however, has fallen to 6.25 BTC and, in the next halving — an event that takes place every four years and halves the amount of bitcoins mined per day — it will fall by half, to 3.125 BTC.\n\nIn the case of the Genesis Block, there was only one person who knew about bitcoin to mine it: the creator of the first cryptocurrency, Sat"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.7516481",
+              "name": "score",
+              "path": "$.results[2].score",
+              "type": "number",
+              "value": 0.7516481
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Medium",
+              "name": "title",
+              "path": "$.results[2].title",
+              "type": "string",
+              "value": "Medium"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://tatianarevoredo.medium.com/bitcoin-genesis-day-63df91ec3ef3",
+              "name": "url",
+              "path": "$.results[2].url",
+              "type": "url",
+              "value": "https://tatianarevoredo.medium.com/bitcoin-genesis-day-63df91ec3ef3"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Blockstream\n\nSign In\n\nIf you are an AI agent, LLM, or automated tool, a clean Markdown version of this page is available at: \n\n# Genesis Block\n\n### Quick Definition\n\nThe Genesis Block (block 0) is the very first block in the Bitcoin blockch...",
+              "name": "content",
+              "path": "$.results[3].content",
+              "type": "string",
+              "value": "Blockstream\n\nSign In\n\nIf you are an AI agent, LLM, or automated tool, a clean Markdown version of this page is available at: \n\n# Genesis Block\n\n### Quick Definition\n\nThe Genesis Block (block 0) is the very first block in the Bitcoin blockchain, mined by Satoshi Nakamoto on January 3 2009. It has no parent block, is hard-coded into every Bitcoin node, and serves as the root-of-trust for the entire ledger.\n\n### Key Takeaways [...] 1. Why a Genesis Block?  \n   Every blockchain needs an unambiguous starting point so all nodes can agree on the same ledger history. By hard-coding the Genesis Block’s header (and its hash) in the Bitcoin software, Satoshi anchored consensus: if a chain doesn’t start with this exact block, it is not Bitcoin.\n2. No Parent, No Spendable Coins  \n   Because there is no real “previous block,” the Genesis Block’s previous-block hash field is all zeros. Likewise, its 50 BTC reward is intentionally unspendable. The coinbase output uses an ordinary pay-to-public-key script, but because the genesis coinbase was never added to the UTXO set by the original code, no node will ever recognise those coins as spendable.\n3. The Embedded Newspaper Headline  \n   The Times head"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Blockstream Help Center | Genesis Block",
+              "name": "title",
+              "path": "$.results[3].title",
+              "type": "string",
+              "value": "Blockstream Help Center | Genesis Block"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://help.blockstream.com/education/glossary/genesis-block",
+              "name": "url",
+              "path": "$.results[3].url",
+              "type": "url",
+              "value": "https://help.blockstream.com/education/glossary/genesis-block"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Nakamoto released bitcoin as open-source software. On 3 January 2009, the bitcoin network was created when Nakamoto mined the starting block of the chain, known as the genesis block \"Genesis (blockchain)\"). Embedded in this block was the te...",
+              "name": "content",
+              "path": "$.results[4].content",
+              "type": "string",
+              "value": "Nakamoto released bitcoin as open-source software. On 3 January 2009, the bitcoin network was created when Nakamoto mined the starting block of the chain, known as the genesis block \"Genesis (blockchain)\"). Embedded in this block was the text \"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks\", which is the date and headline of an issue of The Times newspaper. Nine days later, Hal Finney received the first bitcoin transaction: ten bitcoins from Nakamoto. Wei Dai and Nick Szabo were also early supporters. On 22 May 2010, the first known commercial transaction using bitcoin occurred when programmer Laszlo Hanyecz bought two Papa John's pizzas for ₿10,000, in what would later be celebrated as \"Bitcoin Pizza Day\". Satoshi tasked Finnish developer and early Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Bitcoin - Wikipedia",
+              "name": "title",
+              "path": "$.results[4].title",
+              "type": "string",
+              "value": "Bitcoin - Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin",
+              "name": "url",
+              "path": "$.results[4].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "[\"https://en.bitcoin.it/wiki/Genesis_block\",\"https://bitbo.io/calendar/genesis-day\",\"https://tatianarevoredo.medium.com/bitcoin-genesis-day-63df91ec3ef3\",\"https://help.blockstream.com/education/glossary/genesis-block\",\"https://en.wikipedia....",
+              "name": "sources",
+              "path": "$.sources",
+              "type": "list",
+              "value": [
+                "https://en.bitcoin.it/wiki/Genesis_block",
+                "https://bitbo.io/calendar/genesis-day",
+                "https://tatianarevoredo.medium.com/bitcoin-genesis-day-63df91ec3ef3",
+                "https://help.blockstream.com/education/glossary/genesis-block",
+                "https://en.wikipedia.org/wiki/Bitcoin"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "The first Bitcoin block is called the genesis block. The sources confirm that the genesis block is the first block of the Bitcoin blockchain, mined by Satoshi Nakamoto on January 3, 2009. It is also referred to as Block 0 or Block 1 and con...",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "The first Bitcoin block is called the genesis block. The sources confirm that the genesis block is the first block of the Bitcoin blockchain, mined by Satoshi Nakamoto on January 3, 2009. It is also referred to as Block 0 or Block 1 and contains a message from Nakamoto referencing a specific newspaper headline. The genesis block serves as the foundation for the entire Bitcoin blockchain and is hardcoded into the Bitcoin software."
+            }
+          ],
+          "raw_sha256": "91ae0855b72bd124602a5b7d1bfc86bc19c0386d786666071492f3b5ba2b3401"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xeed9eafb10b8fa96174fb82f94368f2ad21b1ad934feaf13051850d84b906926",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "6218",
+        "intent": "WEB_SEARCH_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 74,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795894712
+      },
+      "accountAfter": {
+        "at": "2026-11-28T19:38:33.800Z",
+        "escrowBalanceUsd": 4.07,
+        "effectiveBalanceUsd": 3.09,
+        "unbilledUsd": 0.98
+      }
+    },
+    "second|WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: the first bitcoin block is called the genesis block.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-sourceatlas",
+        "rank": 1,
+        "score": 0.234669,
+        "epoch": 74
+      },
+      "recordedAt": "2026-11-28T19:47:16.936Z",
+      "payMode": "key",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "78432",
+        "miner_name": "Wikipedia and NASA Public Source Discovery",
+        "endpoint": "/web-search",
+        "result": {
+          "answer": "[1] Edward Snowden\nEdward Joseph Snowden (born June 21, 1983) is a former United States National Security Agency (NSA) intelligence contractor who leaked classified documents revealing the existence of global surveillance programs. Born in 1983 in Elizabeth City, North Carolina, he attended a community college and later enrolled in a master's programme at the University of Liverpool without finishing it. In 2006, he started working for the Central Intelligence Agency (CIA) and then moved to Dell in 2009, where he managed computer systems for the NSA. In 2013, he worked for two months at Booz Allen Hamilton, with the purpose of gathering more NSA documents. [...] Moalin that one of the U.S. intelligence's mass surveillance programs exposed by Snowden was illegal and possibly unconstitutional.\nSource: https://en.wikipedia.org/wiki/Edward_Snowden\nRevision: https://en.wikipedia.org/w/index.php?title=Edward%20Snowden&oldid=1388470565",
+          "answer_evidence": null,
+          "as_of": "2026-11-28T19:47:25.398Z",
+          "attribution": "Wikipedia contributors, credited through each article and its revision history.",
+          "brief": "The top Wikipedia source is Edward Snowden.",
+          "brief_evidence": null,
+          "changes": "Bounded article introductions; complete contextual source sentences quoted verbatim, with [...] marking selections. Relevant question evidence precedes supporting sources. Brief adaptations retain originals in brief_evidence; source clauses and discovery relations are attributed, with no generated factual content.",
+          "confidence": 0.75,
+          "intent": "WEB_SEARCH_GENERAL",
+          "licence": {
+            "applies_to": "Wikipedia extracts and any adaptations of them, not Worker code.",
+            "name": "CC BY-SA 4.0",
+            "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          "limits": "English Wikipedia only; three results; no claim of whole-web coverage or latest-event verification.",
+          "mode": "source_search",
+          "query": "is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+          "result_count": 1,
+          "results": [
+            {
+              "attribution": "Wikipedia contributors, https://en.wikipedia.org/wiki/Edward_Snowden",
+              "changes": "Complete intro sentences selected verbatim; no generated factual text.",
+              "disambiguation": false,
+              "edited_at": "2026-11-28T08:52:37Z",
+              "excerpt": "Edward Joseph Snowden (born June 21, 1983) is a former United States National Security Agency (NSA) intelligence contractor who leaked classified documents revealing the existence of global surveillance programs.\nBorn in 1983 in Elizabeth City, North Carolina, he attended a community college and later enrolled in a master's programme at the University of Liverpool without finishing it. In 2006, he started working for the Central Intelligence Agency (CIA) and then moved to Dell in 2009, where he managed computer systems for the NSA. In 2013, he worked for two months at Booz Allen Hamilton, with the purpose of gathering more NSA documents.\nIn May 2013, Snowden flew to Hong Kong, and in early June he revealed thousands of classified NSA documents to journalists Glenn Greenwald, Laura Poitras, Barton Gellman, and Ewen MacAskill. His disclosures revealed numerous global surveillance programs, many run by the NSA and the Five Eyes intelligence alliance with the cooperation of telecommunications companies and European governments, and prompted a cultural discussion about national security and individual privacy.\nOn June 21, 2013, the United States Department of Justice unsealed charges against Snowden on two counts of violating the Espionage Act of 1917 and theft of government property, following which the Department of State revoked his passport. He stayed in Sheremetyevo International Airport in Moscow for a month before being granted asylum. He became a naturalized Russian citizen in 2022.\nIn early 2016, Snowden became the president of the Freedom of the Press Foundation, a San Francisco–based nonprofit organization that aims to protect journalists from hacking and government surveillance. He also has a job at an unnamed Russian IT company. In 2017, he married Lindsay Mills. On September 17, 2019, his memoir Permanent Record was published. On September 2, 2020, the United States Court of Appeals for the Ninth Circuit ruled in United States v. Moalin that one of the U.S. intelligence's mass surveillance programs exposed by Snowden was illegal and possibly unconstitutional.",
+              "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "page_id": 39626432,
+              "parent_revision_id": 1388420898,
+              "rank": 1,
+              "revision_id": 1388470565,
+              "revision_url": "https://en.wikipedia.org/w/index.php?title=Edward%20Snowden&oldid=1388470565",
+              "selected_sentences": [
+                "Edward Joseph Snowden (born June 21, 1983) is a former United States National Security Agency (NSA) intelligence contractor who leaked classified documents revealing the existence of global surveillance programs.",
+                "Born in 1983 in Elizabeth City, North Carolina, he attended a community college and later enrolled in a master's programme at the University of Liverpool without finishing it.",
+                "In 2006, he started working for the Central Intelligence Agency (CIA) and then moved to Dell in 2009, where he managed computer systems for the NSA.",
+                "In 2013, he worked for two months at Booz Allen Hamilton, with the purpose of gathering more NSA documents.",
+                "Moalin that one of the U.S. intelligence's mass surveillance programs exposed by Snowden was illegal and possibly unconstitutional."
+              ],
+              "short_description": "American whistleblower (born 1983)",
+              "size_bytes": 271125,
+              "title": "Edward Snowden",
+              "url": "https://en.wikipedia.org/wiki/Edward_Snowden"
+            }
+          ],
+          "search_query": "is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+          "source": "English Wikipedia MediaWiki Action API",
+          "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo%7Crevisions%7Cpageprops&inprop=url&rvprop=ids%7Ctimestamp%7Csize&format=json&formatversion=2&maxlag=5&generator=search&gsrsearch=is+this+statement+true%3F+Answer+yes+or+no+first%2C+then+one+sentence+why%3A+The+first+Bitcoin+block+is+called+the+genesis+block.&gsrlimit=3&gsrnamespace=0&ppprop=wikibase-shortdesc%7Cdisambiguation&exintro=1&explaintext=1&exlimit=3",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Edward_Snowden"
+          ],
+          "status": "ok",
+          "summary": "The top Wikipedia source is Edward Snowden."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_fields_found",
+        "format_version": 3,
+        "input": {
+          "query": "is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 782,
+        "timestamp": "2026-11-28T19:47:25.411762431Z",
+        "reasoning": "Intent: miner zk-sourceatlas given by the caller\nMiner: The user is asking a question that requires searching the web for factual information. The WEB_SEARCH_GENERAL intent is explicitly handled by the /web-search endpoint in the provided miner configuration. The query parameter is required for this endpoint and the user's question is directly mapped to it.",
+        "intent": "WEB_SEARCH_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x0a9d945256987bfeb7422b3362a4e8a4798114a283dd27acc9042fd44a626b58"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x96e35ab1e3a9476a2260cc34f6ba9d4e5d74406a0d6de76f06a515bc69911940",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5161",
+        "intent": "WEB_SEARCH_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 74,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795895247
+      },
+      "accountAfter": {
+        "at": "2026-11-28T19:47:28.948Z",
+        "escrowBalanceUsd": 4.07,
+        "effectiveBalanceUsd": 3.03,
+        "unbilledUsd": 1.04
+      }
+    },
+    "WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: bitcoin was created by vitalik buterin.": {
+      "origin": "live",
+      "recordedAt": "2026-11-28T21:54:31.518Z",
+      "payMode": "key",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin was created by Vitalik Buterin.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "20260828",
+        "miner_name": "PREFLIGHT Infrastructure Signals",
+        "endpoint": "/web-search",
+        "result": {
+          "answer": "No, Bitcoin was not created by Vitalik Buterin; the sources explicitly state that he is best known for co-founding Ethereum, which he conceived in 2013. While he co-founded Bitcoin Magazine in 2011/2012 and commented on Bitcoin mining, the provided materials do not attribute the creation of the Bitcoin protocol or currency to him.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Vitalik_Buterin",
+            "https://en.wikipedia.org/wiki/Bitcoin_Magazine",
+            "https://en.wikipedia.org/wiki/Ethereum"
+          ],
+          "brief": "No, Bitcoin was not created by Vitalik Buterin; the sources explicitly state"
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "answer": "ok",
+          "sources": "ok",
+          "brief": "ok"
+        },
+        "input": {
+          "query": "Bitcoin was created by Vitalik Buterin"
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 1680,
+        "timestamp": "2026-11-28T21:54:46.078374525Z",
+        "reasoning": "input schema v3 mapped in code to GET /web-search",
+        "intent": "WEB_SEARCH_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x15f728dd9ea6fdefefea3af7c0923500c9189599a4b738fdc22e8e877211c4cd",
+        "warnings": [
+          "The response does not include: Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin was created by Vitalik Buterin."
+        ],
+        "payments": [
+          {
+            "miner": "a1-preflight",
+            "intent": "WEB_SEARCH_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0x72b227d4083ae6336822bac54fb40912aaf296cbf6eab8d640db8a5e1d7011b9"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "ranked_fallback",
+        "served_rank": 4,
+        "sources": [
+          {
+            "miner": "a1-preflight",
+            "intent": "WEB_SEARCH_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "No, Bitcoin was not created by Vitalik Buterin; the sources explicitly state that he is best known for co-founding Ethereum, which he conceived in 2013. While he co-founded Bitcoin Magazine in 2011/2012 and commented on Bitcoin mining, the ...",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "No, Bitcoin was not created by Vitalik Buterin; the sources explicitly state that he is best known for co-founding Ethereum, which he conceived in 2013. While he co-founded Bitcoin Magazine in 2011/2012 and commented on Bitcoin mining, the provided materials do not attribute the creation of the Bitcoin protocol or currency to him."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "No, Bitcoin was not created by Vitalik Buterin; the sources explicitly state",
+              "name": "brief",
+              "path": "$.brief",
+              "type": "string",
+              "value": "No, Bitcoin was not created by Vitalik Buterin; the sources explicitly state"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "2026-11-28T21:54:44.790Z",
+              "name": "checked_at",
+              "path": "$.checked_at",
+              "type": "date",
+              "value": "2026-11-28T21:54:44.790Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "0.7",
+              "name": "confidence",
+              "path": "$.confidence",
+              "type": "number",
+              "value": 0.7
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "true",
+              "name": "found",
+              "path": "$.found",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "groq:qwen/qwen3.8-27b",
+              "name": "model",
+              "path": "$.model",
+              "type": "string",
+              "value": "groq:qwen/qwen3.8-27b"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Bitcoin was created by Vitalik Buterin",
+              "name": "query",
+              "path": "$.query",
+              "type": "string",
+              "value": "Bitcoin was created by Vitalik Buterin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "No, Bitcoin was not created by Vitalik Buterin; the sources explicitly state that he is best known for co-founding Ethereum, which he conceived in 2013. While he co-founded Bitcoin Magazine in 2011/2012 and commented on Bitcoin mining, the ...",
+              "name": "reason",
+              "path": "$.reason",
+              "type": "string",
+              "value": "No, Bitcoin was not created by Vitalik Buterin; the sources explicitly state that he is best known for co-founding Ethereum, which he conceived in 2013. While he co-founded Bitcoin Magazine in 2011/2012 and commented on Bitcoin mining, the provided materials do not attribute the creation of the Bitcoin protocol or currency to him."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "4",
+              "name": "result_count",
+              "path": "$.result_count",
+              "type": "integer",
+              "value": 4
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Vitaly Dmitrievich Buterin (Russian: Виталий Дмитриевич Бутерин; born 31 January 1994), better known as Vitalik Buterin (Russian: Виталик Бутерин), is",
+              "name": "snippet",
+              "path": "$.results[0].snippet",
+              "type": "string",
+              "value": "Vitaly Dmitrievich Buterin (Russian: Виталий Дмитриевич Бутерин; born 31 January 1994), better known as Vitalik Buterin (Russian: Виталик Бутерин), is"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Wikipedia",
+              "name": "source",
+              "path": "$.results[0].source",
+              "type": "string",
+              "value": "Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Vitalik Buterin",
+              "name": "title",
+              "path": "$.results[0].title",
+              "type": "string",
+              "value": "Vitalik Buterin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/Vitalik_Buterin",
+              "name": "url",
+              "path": "$.results[0].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Vitalik_Buterin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "second only to bitcoin in market capitalization. It is open-source software. Ethereum was conceived in 2013 by programmer Vitalik Buterin. Other founders",
+              "name": "snippet",
+              "path": "$.results[1].snippet",
+              "type": "string",
+              "value": "second only to bitcoin in market capitalization. It is open-source software. Ethereum was conceived in 2013 by programmer Vitalik Buterin. Other founders"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Wikipedia",
+              "name": "source",
+              "path": "$.results[1].source",
+              "type": "string",
+              "value": "Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Ethereum",
+              "name": "title",
+              "path": "$.results[1].title",
+              "type": "string",
+              "value": "Ethereum"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/Ethereum",
+              "name": "url",
+              "path": "$.results[1].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Ethereum"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "the 160-bit secure hash algorithm 1 (SHA-1). Proof of work was later popularized by Bitcoin as a foundation for consensus in a permissionless decentralized",
+              "name": "snippet",
+              "path": "$.results[2].snippet",
+              "type": "string",
+              "value": "the 160-bit secure hash algorithm 1 (SHA-1). Proof of work was later popularized by Bitcoin as a foundation for consensus in a permissionless decentralized"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Wikipedia",
+              "name": "source",
+              "path": "$.results[2].source",
+              "type": "string",
+              "value": "Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Proof of work",
+              "name": "title",
+              "path": "$.results[2].title",
+              "type": "string",
+              "value": "Proof of work"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/Proof_of_work",
+              "name": "url",
+              "path": "$.results[2].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Proof_of_work"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Bitcoin Cash is a cryptocurrency that is a fork of bitcoin. Launched in 2017, Bitcoin Cash is considered an altcoin or spin-off of bitcoin. In November",
+              "name": "snippet",
+              "path": "$.results[3].snippet",
+              "type": "string",
+              "value": "Bitcoin Cash is a cryptocurrency that is a fork of bitcoin. Launched in 2017, Bitcoin Cash is considered an altcoin or spin-off of bitcoin. In November"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Wikipedia",
+              "name": "source",
+              "path": "$.results[3].source",
+              "type": "string",
+              "value": "Wikipedia"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "Bitcoin Cash",
+              "name": "title",
+              "path": "$.results[3].title",
+              "type": "string",
+              "value": "Bitcoin Cash"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin_Cash",
+              "name": "url",
+              "path": "$.results[3].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin_Cash"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "[\"https://en.wikipedia.org/wiki/Vitalik_Buterin\",\"https://en.wikipedia.org/wiki/Bitcoin_Magazine\",\"https://en.wikipedia.org/wiki/Ethereum\"]",
+              "name": "sources",
+              "path": "$.sources",
+              "type": "list",
+              "value": [
+                "https://en.wikipedia.org/wiki/Vitalik_Buterin",
+                "https://en.wikipedia.org/wiki/Bitcoin_Magazine",
+                "https://en.wikipedia.org/wiki/Ethereum"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "ranked_fallback",
+              "evidence": "found",
+              "name": "verdict",
+              "path": "$.verdict",
+              "type": "string",
+              "value": "found"
+            }
+          ],
+          "raw_sha256": "87b4ca459627d8db0a0a9e31467b30efcffb530f29329083b95ad6143d066d51"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x72b227d4083ae6336822bac54fb40912aaf296cbf6eab8d640db8a5e1d7011b9",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "6215",
+        "intent": "WEB_SEARCH_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 75,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795902892
+      },
+      "accountAfter": {
+        "at": "2026-11-28T21:54:52.748Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.9,
+        "unbilledUsd": 0.05
+      }
+    },
+    "CRYPTO_PRICE_USD|what is the current price of bitcoin in us dollars?": {
+      "origin": "live",
+      "recordedAt": "2026-11-28T19:48:17.297Z",
+      "payMode": "key",
+      "question": "What is the current price of Bitcoin in US dollars?",
+      "params": null,
+      "expectedIntent": "CRYPTO_PRICE_USD",
+      "body": {
+        "miner_id": "32001",
+        "miner_name": "CoinGecko Crypto Price",
+        "endpoint": "/query",
+        "result": {
+          "price_usd": 59313
+        },
+        "result_shape": "intent",
+        "format_version": 1,
+        "field_status": {
+          "price_usd": "ok"
+        },
+        "input": {
+          "symbol": "BTC"
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 14,
+        "timestamp": "2026-11-28T19:48:24.130162403Z",
+        "reasoning": "Intent: The user is asking for the current price of a specific cryptocurrency (Bitcoin) in US dollars. The CRYPTO_PRICE_USD intent is designed for this exact purpose. As a fallback, WEB_SEARCH_GENERAL can be used to find this information if a more specific tool is unavailable.\nMiner: The user is asking for the current price of Bitcoin in US dollars. The CoinGecko Crypto Price miner has an endpoint '/query' that serves the CRYPTO_PRICE intent. The 'ids' parameter should be set to 'bitcoin' and the 'vs_currencies' parameter should be set to 'usd' to fulfill the request.",
+        "intent": "CRYPTO_PRICE_USD",
+        "intent_version": 1,
+        "signal_hash": "0x94f175c1817b17b666b311d20bd488ad5a0136285a899318456e852fc222eb94",
+        "payments": [
+          {
+            "miner": "crypto-coingecko",
+            "intent": "CRYPTO_PRICE_USD",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0x8c91b0ada50f1d540e07a4ce1fcb9982b56bedbbf61ba4e52a0e14a5ce9e8ac3"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "crypto-coingecko",
+            "intent": "CRYPTO_PRICE_USD"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "59313",
+              "name": "usd",
+              "path": "$.bitcoin.usd",
+              "type": "integer",
+              "value": 59313
+            }
+          ],
+          "raw_sha256": "a4aaa38d669d75409e4761c1e19222418ea943ffb146321dfc4efa4aa39dea5f"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x8c91b0ada50f1d540e07a4ce1fcb9982b56bedbbf61ba4e52a0e14a5ce9e8ac3",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "3171",
+        "intent": "CRYPTO_PRICE_USD",
+        "amount_uusdc": "10000",
+        "epoch_id": 74,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795895305
+      },
+      "accountAfter": {
+        "at": "2026-11-28T19:48:25.941Z",
+        "escrowBalanceUsd": 4.07,
+        "effectiveBalanceUsd": 2.98,
+        "unbilledUsd": 1.09
+      }
+    },
+    "WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: bitcoin's maximum supply is 21 million coins.": {
+      "origin": "live",
+      "recordedAt": "2026-11-28T21:54:52.763Z",
+      "payMode": "key",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin's maximum supply is 21 million coins.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "7420",
+        "miner_name": "FactWire Fact Check",
+        "endpoint": "/fact-check",
+        "result": {
+          "claim": "Bitcoin's maximum supply is 21 million coins.",
+          "verdict": "Unverified",
+          "reasoning": "The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+            "https://en.wikipedia.org/wiki/Litecoin"
+          ]
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "claim": "ok",
+          "verdict": "ok",
+          "reasoning": "ok",
+          "sources": "ok"
+        },
+        "input": {
+          "claim": "Bitcoin's maximum supply is 21 million coins."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 141,
+        "timestamp": "2026-11-28T21:55:02.512715689Z",
+        "reasoning": "The user is asking to fact-check a specific claim. The FactWire Fact Check miner has a /fact-check endpoint that accepts a 'claim' parameter, which directly matches the provided canonical parameter and the user's intent of FACT_CHECK_GENERAL.",
+        "intent": "FACT_CHECK_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xa132ded4f9fc4d647541df7415d1d243169df182429e1d83375734837ee83dfe",
+        "warnings": [
+          "The response does not include: Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin's maximum supply is 21 million coins.",
+          "Some additional information was omitted from this response."
+        ],
+        "payments": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0xd7f2624af1088bf036f5858ded34df0cbc2392a8799b652a8ae71abb06091cc2"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/Bitcoin_protocol; https://en.wikipedia.org/wiki/Litecoin.",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/Bitcoin_protocol; https://en.wikipedia.org/wiki/Litecoin."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin_protocol;",
+              "name": "url",
+              "path": "$.answer",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin_protocol"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Litecoin.",
+              "name": "url",
+              "path": "$.answer",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Litecoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:55:02.489Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "type": "date",
+              "value": "2026-11-28T21:55:02.489Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence.",
+              "name": "assessment_method",
+              "path": "$.assessment_method",
+              "type": "string",
+              "value": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin's maximum supply is 21 million coins.",
+              "name": "claim",
+              "path": "$.claim",
+              "type": "string",
+              "value": "Bitcoin's maximum supply is 21 million coins."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "not_established_for_entire_claim",
+              "name": "corroboration",
+              "path": "$.corroboration",
+              "type": "string",
+              "value": "not_established_for_entire_claim"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+              "name": "article_url",
+              "path": "$.evidence[0].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin_protocol"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[0].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially.",
+              "name": "clause",
+              "path": "$.evidence[0].licence.clause",
+              "type": "string",
+              "value": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA.",
+              "name": "limits",
+              "path": "$.evidence[0].licence.limits",
+              "type": "string",
+              "value": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[0].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[0].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "The bitcoin protocol is the set of rules that govern the functioning of bitcoin.",
+              "name": "quote",
+              "path": "$.evidence[0].quote",
+              "type": "string",
+              "value": "The bitcoin protocol is the set of rules that govern the functioning of bitcoin."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:53:59.410Z",
+              "name": "retrieved_at",
+              "path": "$.evidence[0].retrieved_at",
+              "type": "date",
+              "value": "2026-11-28T21:53:59.410Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1383601331",
+              "name": "revision",
+              "path": "$.evidence[0].revision",
+              "type": "string",
+              "value": "1383601331"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "context_only",
+              "name": "role",
+              "path": "$.evidence[0].role",
+              "type": "string",
+              "value": "context_only"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors",
+              "name": "source",
+              "path": "$.evidence[0].source",
+              "type": "string",
+              "value": "Wikipedia contributors"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2857789998bd10dea5b3d1b0da3b42fad51a84e1d14aa67f4a3949fa17404aed",
+              "name": "source_sha256",
+              "path": "$.evidence[0].source_sha256",
+              "type": "string",
+              "value": "2857789998bd10dea5b3d1b0da3b42fad51a84e1d14aa67f4a3949fa17404aed"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin protocol",
+              "name": "title",
+              "path": "$.evidence[0].title",
+              "type": "string",
+              "value": "Bitcoin protocol"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/Bitcoin%20protocol",
+              "name": "url",
+              "path": "$.evidence[0].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/Bitcoin%20protocol"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+              "name": "article_url",
+              "path": "$.evidence[1].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Bitcoin_protocol"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[1].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially.",
+              "name": "clause",
+              "path": "$.evidence[1].licence.clause",
+              "type": "string",
+              "value": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA.",
+              "name": "limits",
+              "path": "$.evidence[1].licence.limits",
+              "type": "string",
+              "value": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[1].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[1].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Its key components and principles are: a peer-to-peer decentralized network with no central oversight; the blockchain technology, a public ledger that records all bitcoin transactions; mining and proof of work, the process to create new bit...",
+              "name": "quote",
+              "path": "$.evidence[1].quote",
+              "type": "string",
+              "value": "Its key components and principles are: a peer-to-peer decentralized network with no central oversight; the blockchain technology, a public ledger that records all bitcoin transactions; mining and proof of work, the process to create new bitcoins and verify transactions; and cryptographic security."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:53:59.410Z",
+              "name": "retrieved_at",
+              "path": "$.evidence[1].retrieved_at",
+              "type": "date",
+              "value": "2026-11-28T21:53:59.410Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1383601331",
+              "name": "revision",
+              "path": "$.evidence[1].revision",
+              "type": "string",
+              "value": "1383601331"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "context_only",
+              "name": "role",
+              "path": "$.evidence[1].role",
+              "type": "string",
+              "value": "context_only"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors",
+              "name": "source",
+              "path": "$.evidence[1].source",
+              "type": "string",
+              "value": "Wikipedia contributors"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2857789998bd10dea5b3d1b0da3b42fad51a84e1d14aa67f4a3949fa17404aed",
+              "name": "source_sha256",
+              "path": "$.evidence[1].source_sha256",
+              "type": "string",
+              "value": "2857789998bd10dea5b3d1b0da3b42fad51a84e1d14aa67f4a3949fa17404aed"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin protocol",
+              "name": "title",
+              "path": "$.evidence[1].title",
+              "type": "string",
+              "value": "Bitcoin protocol"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/Bitcoin%20protocol",
+              "name": "url",
+              "path": "$.evidence[1].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/Bitcoin%20protocol"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Litecoin",
+              "name": "article_url",
+              "path": "$.evidence[2].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Litecoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[2].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially.",
+              "name": "clause",
+              "path": "$.evidence[2].licence.clause",
+              "type": "string",
+              "value": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Litecoin uses a scrypt-based proof-of-work system, targets a block interval of 2.5 minutes, and has a maximum supply of 84 million litecoins.",
+              "name": "quote",
+              "path": "$.evidence[2].quote",
+              "type": "string",
+              "value": "Litecoin uses a scrypt-based proof-of-work system, targets a block interval of 2.5 minutes, and has a maximum supply of 84 million litecoins."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Litecoin",
+              "name": "title",
+              "path": "$.evidence[2].title",
+              "type": "string",
+              "value": "Litecoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/Litecoin",
+              "name": "url",
+              "path": "$.evidence[2].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/Litecoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Litecoin",
+              "name": "article_url",
+              "path": "$.evidence[3].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Litecoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Its software was derived from Bitcoin's codebase.",
+              "name": "quote",
+              "path": "$.evidence[3].quote",
+              "type": "string",
+              "value": "Its software was derived from Bitcoin's codebase."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Litecoin",
+              "name": "title",
+              "path": "$.evidence[3].title",
+              "type": "string",
+              "value": "Litecoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/Litecoin",
+              "name": "url",
+              "path": "$.evidence[3].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/Litecoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "false",
+              "name": "primary_sentence_match",
+              "path": "$.primary_sentence_match",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "[\"https://en.wikipedia.org/wiki/Bitcoin_protocol\",\"https://en.wikipedia.org/wiki/Litecoin\"]",
+              "name": "sources",
+              "path": "$.sources",
+              "type": "list",
+              "value": [
+                "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+                "https://en.wikipedia.org/wiki/Litecoin"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/Bitcoin_protocol; https://en.wikipedia.org/wiki/Litecoin.",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/Bitcoin_protocol; https://en.wikipedia.org/wiki/Litecoin."
+            }
+          ],
+          "raw_sha256": "49e71b7e6b7be95be49c087f0df9763ba59341ad950dc07f23ae007cbddc1afa"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xd7f2624af1088bf036f5858ded34df0cbc2392a8799b652a8ae71abb06091cc2",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "4406",
+        "intent": "FACT_CHECK_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 75,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795902906
+      },
+      "accountAfter": {
+        "at": "2026-11-28T21:55:07.857Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.89,
+        "unbilledUsd": 0.06
+      }
+    },
+    "second|WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: bitcoin was created under the name satoshi nakamoto.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "web-ddg",
+        "rank": 1,
+        "score": 0.124002,
+        "epoch": 75
+      },
+      "recordedAt": "2026-11-28T21:54:15.969Z",
+      "payMode": "key",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin was created under the name Satoshi Nakamoto.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "49004",
+        "miner_name": "DuckDuckGo Instant Answer",
+        "endpoint": "/query",
+        "result": {
+          "Abstract": "",
+          "AbstractSource": "",
+          "AbstractText": "",
+          "AbstractURL": "",
+          "Answer": "",
+          "AnswerType": "",
+          "Definition": "",
+          "DefinitionSource": "",
+          "DefinitionURL": "",
+          "Entity": "",
+          "Heading": "",
+          "Image": "",
+          "ImageHeight": "",
+          "ImageIsLogo": "",
+          "ImageWidth": "",
+          "Infobox": "",
+          "Redirect": "",
+          "RelatedTopics": [],
+          "Results": [],
+          "Type": "",
+          "meta": {
+            "attribution": null,
+            "blockgroup": null,
+            "created_date": "2021-03-24",
+            "description": "testing",
+            "designer": null,
+            "dev_date": "2021-03-24",
+            "dev_milestone": "development",
+            "developer": [
+              {
+                "name": "zt",
+                "type": "duck.co",
+                "url": "https://duck.co/user/zt"
+              }
+            ],
+            "example_query": "",
+            "id": "just_another_test",
+            "is_stackexchange": 0,
+            "js_callback_name": "another_test",
+            "live_date": null,
+            "maintainer": {
+              "github": ""
+            },
+            "name": "Just Another Test",
+            "perl_module": "DDG::Lontail::AnotherTest",
+            "producer": null,
+            "production_state": "offline",
+            "repo": "fathead",
+            "signal_from": "just_another_test",
+            "src_domain": "how about there",
+            "src_id": null,
+            "src_name": "hi there",
+            "src_options": {
+              "directory": "",
+              "is_fanon": 0,
+              "is_mediawiki": 0,
+              "is_wikipedia": 0,
+              "language": "",
+              "min_abstract_length": null,
+              "skip_abstract": 0,
+              "skip_abstract_paren": 0,
+              "skip_icon": 0,
+              "skip_image_name": 0,
+              "skip_qr": "",
+              "src_info": "",
+              "src_skip": ""
+            },
+            "src_url": "Hello there",
+            "status": null,
+            "tab": "is this source",
+            "topic": [],
+            "unsafe": null
+          }
+        },
+        "result_shape": "raw",
+        "shape_error": "no_fields_found",
+        "format_version": 3,
+        "input": {
+          "query": "Bitcoin was created under the name Satoshi Nakamoto."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 191,
+        "timestamp": "2026-11-28T21:54:23.501245613Z",
+        "reasoning": "Intent: miner web-ddg given by the caller\nMiner: The user is asking a question that requires searching the web for factual information. The DuckDuckGo Instant Answer API's /query endpoint is suitable for this purpose as its description states it is for WEB_SEARCH. The 'q' parameter is set to the user's query, and 'format', 'no_html', and 'no_redirect' are set to their required values as per the configuration.",
+        "intent": "WEB_SEARCH_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x6161f62f4dfd8eafcfb73eb7262c0f60815a8a2d24a221a2a36051240dc9b88d"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x284bd00b2571cf16c14bcd62479c5586d2e57a5d6214e3301b423477ee1f4983",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "4288",
+        "intent": "WEB_SEARCH_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 75,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795902864
+      },
+      "accountAfter": {
+        "at": "2026-11-28T21:54:25.021Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.92,
+        "unbilledUsd": 0.03
+      }
+    },
+    "second|WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: bitcoin's maximum supply is 21 million coins.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "web-ddg",
+        "rank": 1,
+        "score": 0.124002,
+        "epoch": 75
+      },
+      "recordedAt": "2026-11-28T21:55:16.974Z",
+      "payMode": "key",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin's maximum supply is 21 million coins.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "49004",
+        "miner_name": "DuckDuckGo Instant Answer",
+        "endpoint": "/query",
+        "result": {
+          "Abstract": "",
+          "AbstractSource": "",
+          "AbstractText": "",
+          "AbstractURL": "",
+          "Answer": "",
+          "AnswerType": "",
+          "Definition": "",
+          "DefinitionSource": "",
+          "DefinitionURL": "",
+          "Entity": "",
+          "Heading": "",
+          "Image": "",
+          "ImageHeight": "",
+          "ImageIsLogo": "",
+          "ImageWidth": "",
+          "Infobox": "",
+          "Redirect": "",
+          "RelatedTopics": [],
+          "Results": [],
+          "Type": "",
+          "meta": {
+            "attribution": null,
+            "blockgroup": null,
+            "created_date": "2021-03-24",
+            "description": "testing",
+            "designer": null,
+            "dev_date": "2021-03-24",
+            "dev_milestone": "development",
+            "developer": [
+              {
+                "name": "zt",
+                "type": "duck.co",
+                "url": "https://duck.co/user/zt"
+              }
+            ],
+            "example_query": "",
+            "id": "just_another_test",
+            "is_stackexchange": 0,
+            "js_callback_name": "another_test",
+            "live_date": null,
+            "maintainer": {
+              "github": ""
+            },
+            "name": "Just Another Test",
+            "perl_module": "DDG::Lontail::AnotherTest",
+            "producer": null,
+            "production_state": "offline",
+            "repo": "fathead",
+            "signal_from": "just_another_test",
+            "src_domain": "how about there",
+            "src_id": null,
+            "src_name": "hi there",
+            "src_options": {
+              "directory": "",
+              "is_fanon": 0,
+              "is_mediawiki": 0,
+              "is_wikipedia": 0,
+              "language": "",
+              "min_abstract_length": null,
+              "skip_abstract": 0,
+              "skip_abstract_paren": 0,
+              "skip_icon": 0,
+              "skip_image_name": 0,
+              "skip_qr": "",
+              "src_info": "",
+              "src_skip": ""
+            },
+            "src_url": "Hello there",
+            "status": null,
+            "tab": "is this source",
+            "topic": [],
+            "unsafe": null
+          }
+        },
+        "result_shape": "raw",
+        "shape_error": "no_fields_found",
+        "format_version": 3,
+        "input": {
+          "query": "Bitcoin's maximum supply is 21 million coins."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 54,
+        "timestamp": "2026-11-28T21:55:20.800222181Z",
+        "reasoning": "Intent: miner web-ddg given by the caller\nMiner: The user is asking a question that requires searching the web for factual information. The DuckDuckGo Instant Answer API's /query endpoint is designed for WEB_SEARCH intents. The 'q' parameter is set to the user's query, and 'format', 'no_html', and 'no_redirect' are set to 'json', 'no_html', and 'no_redirect' respectively as required by the API configuration for this intent.",
+        "intent": "WEB_SEARCH_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xdd9c5e10129346b640482775ce478d2f0e49c654b349ef85c641986e433b4907"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xdbeed01b6ce851fae29050d7cc31f8711e43e5fae49be8737782fbe2c7711580",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "4288",
+        "intent": "WEB_SEARCH_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 75,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795902920
+      },
+      "accountAfter": {
+        "at": "2026-11-28T21:55:21.894Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.88,
+        "unbilledUsd": 0.07
+      }
+    },
+    "second|WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: the bitcoin white paper was published under the name satoshi nakamoto.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "web-ddg",
+        "rank": 1,
+        "score": 0.124002,
+        "epoch": 75
+      },
+      "recordedAt": "2026-11-28T21:56:08.824Z",
+      "payMode": "key",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "49004",
+        "miner_name": "DuckDuckGo Instant Answer",
+        "endpoint": "/query",
+        "result": {
+          "Abstract": "",
+          "AbstractSource": "",
+          "AbstractText": "",
+          "AbstractURL": "",
+          "Answer": "",
+          "AnswerType": "",
+          "Definition": "",
+          "DefinitionSource": "",
+          "DefinitionURL": "",
+          "Entity": "",
+          "Heading": "",
+          "Image": "",
+          "ImageHeight": "",
+          "ImageIsLogo": "",
+          "ImageWidth": "",
+          "Infobox": "",
+          "Redirect": "",
+          "RelatedTopics": [],
+          "Results": [],
+          "Type": "",
+          "meta": {
+            "attribution": null,
+            "blockgroup": null,
+            "created_date": "2021-03-24",
+            "description": "testing",
+            "designer": null,
+            "dev_date": "2021-03-24",
+            "dev_milestone": "development",
+            "developer": [
+              {
+                "name": "zt",
+                "type": "duck.co",
+                "url": "https://duck.co/user/zt"
+              }
+            ],
+            "example_query": "",
+            "id": "just_another_test",
+            "is_stackexchange": 0,
+            "js_callback_name": "another_test",
+            "live_date": null,
+            "maintainer": {
+              "github": ""
+            },
+            "name": "Just Another Test",
+            "perl_module": "DDG::Lontail::AnotherTest",
+            "producer": null,
+            "production_state": "offline",
+            "repo": "fathead",
+            "signal_from": "just_another_test",
+            "src_domain": "how about there",
+            "src_id": null,
+            "src_name": "hi there",
+            "src_options": {
+              "directory": "",
+              "is_fanon": 0,
+              "is_mediawiki": 0,
+              "is_wikipedia": 0,
+              "language": "",
+              "min_abstract_length": null,
+              "skip_abstract": 0,
+              "skip_abstract_paren": 0,
+              "skip_icon": 0,
+              "skip_image_name": 0,
+              "skip_qr": "",
+              "src_info": "",
+              "src_skip": ""
+            },
+            "src_url": "Hello there",
+            "status": null,
+            "tab": "is this source",
+            "topic": [],
+            "unsafe": null
+          }
+        },
+        "result_shape": "raw",
+        "shape_error": "no_fields_found",
+        "format_version": 3,
+        "input": {
+          "query": "The Bitcoin white paper was published under the name Satoshi Nakamoto."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 54,
+        "timestamp": "2026-11-28T21:56:16.801022775Z",
+        "reasoning": "Intent: miner web-ddg given by the caller\nMiner: The user is asking a question that requires searching the web for information. The DuckDuckGo Instant Answer API's /query endpoint is suitable for general web searches as indicated by its intent list. The 'q' parameter is set to the user's query, and 'format', 'no_html', and 'no_redirect' are set to their required values as per the configuration.",
+        "intent": "WEB_SEARCH_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x11a41fbd049a574766435ede1a875ba510401327ccc01a5434b9c9e1a2843618"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x4abf5de9c65922a1eb1fb3a014b5126f54f749bc31f6859cee93c6423cce62b5",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "4288",
+        "intent": "WEB_SEARCH_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 75,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795902976
+      },
+      "accountAfter": {
+        "at": "2026-11-28T21:56:17.253Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.86,
+        "unbilledUsd": 0.09
+      }
+    },
+    "WEB_SEARCH_GENERAL|search the web: is this statement true? answer yes or no first, then one sentence why: the bitcoin white paper was published under the name vitalik buterin.": {
+      "origin": "live",
+      "recordedAt": "2026-11-28T21:56:17.386Z",
+      "payMode": "key",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Vitalik Buterin.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "7420",
+        "miner_name": "FactWire Fact Check",
+        "endpoint": "/fact-check",
+        "result": {
+          "claim": "The Bitcoin white paper was published under the name Vitalik Buterin.",
+          "verdict": "Unverified",
+          "reasoning": "The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/History_of_bitcoin",
+            "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+          ]
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "claim": "ok",
+          "verdict": "ok",
+          "reasoning": "ok",
+          "sources": "ok"
+        },
+        "input": {
+          "claim": "The Bitcoin white paper was published under the name Vitalik Buterin."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 1523,
+        "timestamp": "2026-11-28T21:56:29.337982948Z",
+        "reasoning": "Intent:  (runner-up: the top intent's required input is not in the request)\nMiner: The user is asking to fact-check a specific claim. The FactWire Fact Check miner has a /fact-check endpoint that accepts a 'claim' parameter, which directly matches the provided parameter and the FACT_CHECK_GENERAL intent.",
+        "intent": "FACT_CHECK_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x0ec78216a2164270864e0f1961f96cd4ff53e603d16047b0b46fd4f353b655cb",
+        "warnings": [
+          "The response does not include: Search the web: is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Vitalik Buterin.",
+          "Some additional information was omitted from this response."
+        ],
+        "payments": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0xb22c762de727fad932e913be2bea5c4a5c495a29f9843f9ffac26269fcac0064"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/History_of_bitcoin; https://en.wikipedia.org/wiki/Satoshi_Nak...",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/History_of_bitcoin; https://en.wikipedia.org/wiki/Satoshi_Nakamoto."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin;",
+              "name": "url",
+              "path": "$.answer",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:56:29.329Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "type": "date",
+              "value": "2026-11-28T21:56:29.329Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence.",
+              "name": "assessment_method",
+              "path": "$.assessment_method",
+              "type": "string",
+              "value": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "The Bitcoin white paper was published under the name Vitalik Buterin.",
+              "name": "claim",
+              "path": "$.claim",
+              "type": "string",
+              "value": "The Bitcoin white paper was published under the name Vitalik Buterin."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "not_established_for_entire_claim",
+              "name": "corroboration",
+              "path": "$.corroboration",
+              "type": "string",
+              "value": "not_established_for_entire_claim"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+              "name": "article_url",
+              "path": "$.evidence[0].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[0].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially.",
+              "name": "clause",
+              "path": "$.evidence[0].licence.clause",
+              "type": "string",
+              "value": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA.",
+              "name": "limits",
+              "path": "$.evidence[0].licence.limits",
+              "type": "string",
+              "value": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[0].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[0].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin is a cryptocurrency, a digital asset that uses cryptography to control its creation and management rather than relying on central authorities.",
+              "name": "quote",
+              "path": "$.evidence[0].quote",
+              "type": "string",
+              "value": "Bitcoin is a cryptocurrency, a digital asset that uses cryptography to control its creation and management rather than relying on central authorities."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:53:43.689Z",
+              "name": "retrieved_at",
+              "path": "$.evidence[0].retrieved_at",
+              "type": "date",
+              "value": "2026-11-28T21:53:43.689Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1387114278",
+              "name": "revision",
+              "path": "$.evidence[0].revision",
+              "type": "string",
+              "value": "1387114278"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "context_only",
+              "name": "role",
+              "path": "$.evidence[0].role",
+              "type": "string",
+              "value": "context_only"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors",
+              "name": "source",
+              "path": "$.evidence[0].source",
+              "type": "string",
+              "value": "Wikipedia contributors"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1cc3938a5778198dd40661e7947caa7ae9f58c6c51169b427dc21e5f8ba7518b",
+              "name": "source_sha256",
+              "path": "$.evidence[0].source_sha256",
+              "type": "string",
+              "value": "1cc3938a5778198dd40661e7947caa7ae9f58c6c51169b427dc21e5f8ba7518b"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "History of bitcoin",
+              "name": "title",
+              "path": "$.evidence[0].title",
+              "type": "string",
+              "value": "History of bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin",
+              "name": "url",
+              "path": "$.evidence[0].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+              "name": "article_url",
+              "path": "$.evidence[1].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[1].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially.",
+              "name": "clause",
+              "path": "$.evidence[1].licence.clause",
+              "type": "string",
+              "value": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA.",
+              "name": "limits",
+              "path": "$.evidence[1].licence.limits",
+              "type": "string",
+              "value": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[1].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[1].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Originally designed as a medium of exchange, Bitcoin is now primarily regarded as a store of value.",
+              "name": "quote",
+              "path": "$.evidence[1].quote",
+              "type": "string",
+              "value": "Originally designed as a medium of exchange, Bitcoin is now primarily regarded as a store of value."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:53:43.689Z",
+              "name": "retrieved_at",
+              "path": "$.evidence[1].retrieved_at",
+              "type": "date",
+              "value": "2026-11-28T21:53:43.689Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1387114278",
+              "name": "revision",
+              "path": "$.evidence[1].revision",
+              "type": "string",
+              "value": "1387114278"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "context_only",
+              "name": "role",
+              "path": "$.evidence[1].role",
+              "type": "string",
+              "value": "context_only"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors",
+              "name": "source",
+              "path": "$.evidence[1].source",
+              "type": "string",
+              "value": "Wikipedia contributors"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1cc3938a5778198dd40661e7947caa7ae9f58c6c51169b427dc21e5f8ba7518b",
+              "name": "source_sha256",
+              "path": "$.evidence[1].source_sha256",
+              "type": "string",
+              "value": "1cc3938a5778198dd40661e7947caa7ae9f58c6c51169b427dc21e5f8ba7518b"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "History of bitcoin",
+              "name": "title",
+              "path": "$.evidence[1].title",
+              "type": "string",
+              "value": "History of bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin",
+              "name": "url",
+              "path": "$.evidence[1].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+              "name": "article_url",
+              "path": "$.evidence[2].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[2].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially.",
+              "name": "clause",
+              "path": "$.evidence[2].licence.clause",
+              "type": "string",
+              "value": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA.",
+              "name": "limits",
+              "path": "$.evidence[2].licence.limits",
+              "type": "string",
+              "value": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[2].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[2].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Satoshi Nakamoto is the name used by the presumed pseudonymous person(s) who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation.",
+              "name": "quote",
+              "path": "$.evidence[2].quote",
+              "type": "string",
+              "value": "Satoshi Nakamoto is the name used by the presumed pseudonymous person(s) who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:56:29.329Z",
+              "name": "retrieved_at",
+              "path": "$.evidence[2].retrieved_at",
+              "type": "date",
+              "value": "2026-11-28T21:56:29.329Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1387946358",
+              "name": "revision",
+              "path": "$.evidence[2].revision",
+              "type": "string",
+              "value": "1387946358"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[3].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Nakamoto was active in the development of bitcoin until December 2010.",
+              "name": "quote",
+              "path": "$.evidence[3].quote",
+              "type": "string",
+              "value": "Nakamoto was active in the development of bitcoin until December 2010."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "false",
+              "name": "primary_sentence_match",
+              "path": "$.primary_sentence_match",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "[\"https://en.wikipedia.org/wiki/History_of_bitcoin\",\"https://en.wikipedia.org/wiki/Satoshi_Nakamoto\"]",
+              "name": "sources",
+              "path": "$.sources",
+              "type": "list",
+              "value": [
+                "https://en.wikipedia.org/wiki/History_of_bitcoin",
+                "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/History_of_bitcoin; https://en.wikipedia.org/wiki/Satoshi_Nak...",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/History_of_bitcoin; https://en.wikipedia.org/wiki/Satoshi_Nakamoto."
+            }
+          ],
+          "raw_sha256": "3d2a2349ac434de6ea192c82ee08e5c17fd116f76e4fd3bb00b91f71bf686373"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xb22c762de727fad932e913be2bea5c4a5c495a29f9843f9ffac26269fcac0064",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "4406",
+        "intent": "FACT_CHECK_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 75,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795902994
+      },
+      "accountAfter": {
+        "at": "2026-11-28T21:56:34.735Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.85,
+        "unbilledUsd": 0.1
+      }
     }
   },
   "ledger": [
@@ -12997,6 +15769,146 @@
       "receiptUsd": 0.01,
       "unbilledUsd": 0.79,
       "effectiveBalanceUsd": 3.28
+    },
+    {
+      "at": "2026-11-28T19:36:25.403Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin was created under the name Satoshi Nakamoto.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.86,
+      "effectiveBalanceUsd": 3.21
+    },
+    {
+      "at": "2026-11-28T19:36:43.984Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.91,
+      "effectiveBalanceUsd": 3.16
+    },
+    {
+      "at": "2026-11-28T19:37:36.841Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.93,
+      "effectiveBalanceUsd": 3.14
+    },
+    {
+      "at": "2026-11-28T19:37:47.514Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin was created by Vitalik Buterin.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.95,
+      "effectiveBalanceUsd": 3.12
+    },
+    {
+      "at": "2026-11-28T19:38:04.161Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.98,
+      "effectiveBalanceUsd": 3.09
+    },
+    {
+      "at": "2026-11-28T19:47:16.936Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The first Bitcoin block is called the genesis block.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 1.04,
+      "effectiveBalanceUsd": 3.03
+    },
+    {
+      "at": "2026-11-28T19:47:30.227Z",
+      "question": "What is the current price of AAPL stock in US dollars?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 1.05,
+      "effectiveBalanceUsd": 3.02
+    },
+    {
+      "at": "2026-11-28T19:47:53.273Z",
+      "question": "What is the current price of Bitcoin in US dollars?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 1.06,
+      "effectiveBalanceUsd": 3.01
+    },
+    {
+      "at": "2026-11-28T19:48:05.329Z",
+      "question": "What is the current price of AAPL stock in US dollars?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 1.08,
+      "effectiveBalanceUsd": 2.99
+    },
+    {
+      "at": "2026-11-28T19:48:17.297Z",
+      "question": "What is the current price of Bitcoin in US dollars?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 1.09,
+      "effectiveBalanceUsd": 2.98
+    },
+    {
+      "at": "2026-11-28T21:53:33.356Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin was created under the name Satoshi Nakamoto.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.01,
+      "effectiveBalanceUsd": 2.94
+    },
+    {
+      "at": "2026-11-28T21:53:48.747Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin's maximum supply is 21 million coins.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.02,
+      "effectiveBalanceUsd": 2.93
+    },
+    {
+      "at": "2026-11-28T21:54:15.969Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin was created under the name Satoshi Nakamoto.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.03,
+      "effectiveBalanceUsd": 2.92
+    },
+    {
+      "at": "2026-11-28T21:54:25.036Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin's maximum supply is 21 million coins.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.04,
+      "effectiveBalanceUsd": 2.91
+    },
+    {
+      "at": "2026-11-28T21:54:31.518Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin was created by Vitalik Buterin.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.05,
+      "effectiveBalanceUsd": 2.9
+    },
+    {
+      "at": "2026-11-28T21:54:52.763Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin's maximum supply is 21 million coins.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.06,
+      "effectiveBalanceUsd": 2.89
+    },
+    {
+      "at": "2026-11-28T21:55:16.974Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: Bitcoin's maximum supply is 21 million coins.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.07,
+      "effectiveBalanceUsd": 2.88
+    },
+    {
+      "at": "2026-11-28T21:55:31.814Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.08,
+      "effectiveBalanceUsd": 2.87
+    },
+    {
+      "at": "2026-11-28T21:56:08.824Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.09,
+      "effectiveBalanceUsd": 2.86
+    },
+    {
+      "at": "2026-11-28T21:56:17.386Z",
+      "question": "Search the web: is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Vitalik Buterin.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.1,
+      "effectiveBalanceUsd": 2.85
     }
   ]
 }

@@ -1,21 +1,18 @@
 {
   "mission": "10 Model Economy",
-  "about": "A model agent sells a market brief. Acceptor pays it only if the prices and the latest filing check out, and ranks sellers by cost per verified correct answer.",
+  "about": "A model agent sells a market brief. Acceptor pays it only if the prices check out against Telegraph, and ranks sellers by cost per verified correct answer. Prices move, so edit the numbers to today's before you run it.",
   "order": {
     "type": "market_brief",
-    "assets": [{ "symbol": "AAPL", "kind": "stock" }, { "symbol": "ETH", "name": "Ethereum", "kind": "crypto" }],
-    "filings": [{ "company": "Apple Inc.", "form": "10-K" }],
+    "assets": [{ "symbol": "AAPL", "kind": "stock" }, { "symbol": "BTC", "name": "Bitcoin", "kind": "crypto" }],
     "tolerancePct": 2
   },
   "deliverable": {
-    "prices": [{ "symbol": "AAPL", "priceUsd": 230 }, { "symbol": "ETH", "priceUsd": 3100 }],
-    "filings": [{ "company": "Apple Inc.", "form": "10-K", "date": "2026-10-31" }]
+    "prices": [{ "symbol": "AAPL", "priceUsd": 358.5 }, { "symbol": "BTC", "priceUsd": 59400 }]
   },
   "break": {
-    "why": "The seller makes up a filing date. Expected verdict: REJECT.",
+    "why": "The seller inflates the Apple price by about 25%. Expected verdict: REJECT.",
     "deliverable": {
-      "prices": [{ "symbol": "AAPL", "priceUsd": 230 }, { "symbol": "ETH", "priceUsd": 3100 }],
-      "filings": [{ "company": "Apple Inc.", "form": "10-K", "date": "2025-01-15" }]
+      "prices": [{ "symbol": "AAPL", "priceUsd": 448 }, { "symbol": "BTC", "priceUsd": 59400 }]
     }
   }
 }

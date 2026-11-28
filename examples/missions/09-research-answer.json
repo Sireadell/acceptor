@@ -1,15 +1,18 @@
 {
   "mission": "09 Personal Agent",
-  "about": "One personal assistant buys a research answer from another. Acceptor checks each finding before the money moves between them.",
-  "order": { "type": "research", "question": "When was the Bitcoin white paper published, and by whom?", "requires": ["Bitcoin"] },
+  "about": "One personal assistant buys a research answer from another. Acceptor checks each finding before the money moves between them. Free-text facts settle only when a Telegraph provider reads them cleanly, so a correct answer can end in HOLD; a false one is refused.",
+  "order": { "type": "research", "question": "Under what name was the Bitcoin white paper published?", "requires": ["white paper"] },
   "deliverable": {
     "claims": [
-      "The Bitcoin white paper was published on 31 October 2008.",
       { "text": "The Bitcoin white paper was published under the name Satoshi Nakamoto.", "web": true }
     ]
   },
   "break": {
-    "why": "The seller gets the year wrong. Expected verdict: REJECT.",
-    "deliverable": { "claims": ["The Bitcoin white paper was published on 31 October 2010."] }
+    "why": "The seller names the wrong author. Expected verdict: REJECT.",
+    "deliverable": {
+      "claims": [
+        { "text": "The Bitcoin white paper was published under the name Vitalik Buterin.", "web": true }
+      ]
+    }
   }
 }
