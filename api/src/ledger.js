@@ -8,7 +8,7 @@ import path from 'node:path';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(here, '../..');
 const TX = 'https://sepolia.basescan.org/tx/';
-const RAILS = { own: 'Acceptor contract (ERC-8183, flat verdict fee)', virtuals: 'Virtuals ACP contract' };
+const RAILS = { own: 'Acceptor contract', virtuals: 'Virtuals ACP' };
 
 function readJson(file) {
   try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; }
