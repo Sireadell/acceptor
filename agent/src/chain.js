@@ -20,6 +20,9 @@ export const JOB_SUBMITTED = parseAbiItem(
   "event JobSubmitted(uint256 indexed jobId, address indexed provider, bytes32 deliverable)"
 );
 
+// Public Base Sepolia RPC answers eth_getLogs for at most 200 blocks at a time.
+const LOG_STEP = BigInt(process.env.LOG_BLOCK_STEP || 190);
+
 export const JOB_FUNDED = parseAbiItem("event JobFunded(uint256 indexed jobId, address indexed client, uint256 amount)");
 
 const SETTLE_ABI = parseAbi([
@@ -137,7 +140,7 @@ export async function readJob(publicClient, cfg, jobId) {
   };
 }
 
-export async function findSubmitted(publicClient, cfg, { fromBlock, toBlock, step = 2000n }) {
+export async function findSubmitted(publicClient, cfg, { fromBlock, toBlock, step = LOG_STEP }) {
   const out = [];
   for (let start = fromBlock; start <= toBlock; start += step) {
     const end = start + step - 1n > toBlock ? toBlock : start + step - 1n;
@@ -150,7 +153,7 @@ export async function findSubmitted(publicClient, cfg, { fromBlock, toBlock, ste
 }
 
 // Funded jobs, so the judge can decline one before the seller starts work.
-export async function findFunded(publicClient, cfg, { fromBlock, toBlock, step = 2000n }) {
+export async function findFunded(publicClient, cfg, { fromBlock, toBlock, step = LOG_STEP }) {
   const out = [];
   for (let start = fromBlock; start <= toBlock; start += step) {
     const end = start + step - 1n > toBlock ? toBlock : start + step - 1n;

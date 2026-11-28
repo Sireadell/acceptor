@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "rail": "virtuals",
+  "chainId": 84532,
+  "contract": "0x0b93793923CD5De81850aF8604a233f3f24d461e",
+  "jobId": "485",
+  "job": {
+    "client": "0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4",
+    "provider": "0x33554e3Bda9bB17921aF6fCC239A69f212402e33",
+    "evaluator": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "budget": "10000000",
+    "paymentToken": "0xECc22a8F6fD62388498fBa19813E214605a2BDb3",
+    "expiredAt": 1795889268,
+    "statusAtJudging": "Submitted"
+  },
+  "deliverableHash": "0x55611546d91f005ff8c620eeee4e770010778acb72d37eb0319f25fe6633094c",
+  "deliverableIntegrity": "match",
+  "verdict": "COMPLETE",
+  "reason": "Complete: all 2 required claim(s) checked and supported.",
+  "claims": [
+    {
+      "id": "registration",
+      "text": "Stripe Global Holdings Inc. is registered in Delaware and active.",
+      "required": true,
+      "kind": "registration",
+      "subject": "Stripe Global Holdings Inc.",
+      "expected": {
+        "jurisdiction": "Delaware",
+        "active": true
+      },
+      "checks": [
+        {
+          "source": "telegraph",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "priceUsd": 0.01,
+          "answer": "{\"legal_name\":\"STRIPE GLOBAL HOLDINGS INC.\",\"registration_id\":\"254900VYCQ4K0SLSXF22\",\"active\":true,\"jurisdiction\":\"US-DE\",\"registered_address\":\"C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US\",\"incorporated\":\"2025-09-30\"}",
+          "supports": true,
+          "receipt": {
+            "mode": "recorded",
+            "found": true,
+            "origin": "live",
+            "originNote": null,
+            "recordedAt": "2026-11-27T15:14:10.587Z",
+            "question": "Look up Stripe Global Holdings Inc. in the Delaware corporate registry. Is it registered there and active?",
+            "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "routedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "minerName": "Praman Desk Compliance & Procurement Auditor",
+            "signalHash": "0x7a64b5fe1f49134a00d0c66f09c4da50b9cd0a5d7abe9fa257d2051fc42466e1",
+            "payMode": "key",
+            "fulfillment": {
+              "status": "answered",
+              "complete": null,
+              "provenance": null,
+              "answeredBy": {
+                "minerId": "6164",
+                "minerName": "Praman Desk Compliance & Procurement Auditor",
+                "parts": null
+              },
+              "payments": [
+                {
+                  "minerId": "6201",
+                  "minerName": null,
+                  "amountUsd": 0.01,
+                  "receiptHash": "0xa3676cfb6f8293bb281daf4fbc41adb563fb966c1ffb6d80d5840f17e87efb1d"
+                }
+              ],
+              "missing": null,
+              "stopped": null,
+              "conflicts": null,
+              "fieldStatus": {
+                "legal_name": "ok",
+                "registration_id": "ok",
+                "active": "ok",
+                "jurisdiction": "ok",
+                "registered_address": "ok",
+                "incorporated": "ok"
+              },
+              "priceUsd": 0.01
+            },
+            "spentUsd": 0,
+            "gradedBy": "rules",
+            "matchNote": null
+          }
+        }
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "sanctions",
+      "text": "Stripe Global Holdings Inc. has no match on sanctions lists.",
+      "required": true,
+      "kind": "sanctions",
+      "subject": "Stripe Global Holdings Inc.",
+      "expected": {
+        "match": false
+      },
+      "checks": [
+        {
+          "source": "telegraph",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "priceUsd": 0.01,
+          "answer": "{\"name\":\"Stripe Global Holdings Inc\",\"matched\":false,\"matches\":null,\"lists\":null,\"match_score\":null}",
+          "supports": true,
+          "receipt": {
+            "mode": "recorded",
+            "found": true,
+            "origin": "live",
+            "originNote": null,
+            "recordedAt": "2026-11-27T15:14:30.838Z",
+            "question": "Screen \"Stripe Global Holdings Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+            "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "routedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "signalHash": "0x21e49e3e5e257c47d258545ba023ff54a512ebf5f7b2da09e254fe6e063de670",
+            "payMode": "key",
+            "fulfillment": {
+              "status": "answered",
+              "complete": null,
+              "provenance": null,
+              "answeredBy": {
+                "minerId": "302",
+                "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+                "parts": null
+              },
+              "payments": [
+                {
+                  "minerId": "6204",
+                  "minerName": null,
+                  "amountUsd": 0.01,
+                  "receiptHash": "0x1f96cdcfdfdf80212c124662677269caa1393bc43f75e3d3bf9d33416c3724bb"
+                }
+              ],
+              "missing": null,
+              "stopped": null,
+              "conflicts": null,
+              "fieldStatus": {
+                "name": "ok",
+                "matched": "ok",
+                "matches": "missing",
+                "lists": "missing",
+                "match_score": "missing"
+              },
+              "priceUsd": 0.01
+            },
+            "spentUsd": 0,
+            "gradedBy": "rules",
+            "matchNote": null
+          }
+        }
+      ],
+      "status": "supported"
+    }
+  ],
+  "costUsd": 0.02,
+  "spentUsd": 0,
+  "evidence": "recorded",
+  "splitter": {
+    "method": "rules"
+  },
+  "checkers": [
+    "order-terms",
+    "telegraph"
+  ],
+  "order": {
+    "type": "due_diligence",
+    "company": "Stripe Global Holdings Inc.",
+    "requires": [
+      "registration",
+      "sanctions"
+    ],
+    "ask": "Confirm that Stripe Global Holdings Inc. is registered in Delaware and active, and screen it against sanctions lists."
+  },
+  "deliverable": {
+    "company": "Stripe Global Holdings Inc.",
+    "registration": {
+      "jurisdiction": "Delaware",
+      "active": true
+    },
+    "sanctions": {
+      "match": false
+    }
+  },
+  "judgedAt": "2026-11-28T17:49:07.727Z",
+  "receiptHash": "0x32b37281c7691354b8a8a64285e8a6207404009b735760c3867270e7cc2d7acb",
+  "settlement": {
+    "action": "complete",
+    "state": "settled",
+    "tx": "0x0bf795b92d6cf469e53bb9824a1fd724c040a35ef431b0a5732bb6f0e1faa1d2",
+    "block": "64831410",
+    "status": "success"
+  }
+}
