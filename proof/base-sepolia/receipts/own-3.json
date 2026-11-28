@@ -127,5 +127,12 @@
     "action": "hold",
     "state": "no_call",
     "note": "Left unsettled on purpose. The job expires at 2026-11-28T18:05:24.000Z, then after the contract's 1-hour judging grace period the buyer can claim a full refund."
+  },
+  "receiptSignature": {
+    "scheme": "EIP-191",
+    "signer": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "signature": "0x9b52235ac2eef202489b2e14962e2f36dcec36f15dffa1471ef1f44a23704e6b1d1254edc9370c83255114461349775493821d0ace9baa2362869efd0f749a7f1c",
+    "signedAt": "2026-11-28T18:38:51.666Z",
+    "note": "signed after settlement; the hash was already on chain"
   }
 }

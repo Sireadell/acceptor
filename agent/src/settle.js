@@ -36,8 +36,18 @@ export function stableStringify(v) {
 }
 
 export function receiptHash(receipt) {
-  const { receiptHash: _h, settlement: _s, ...core } = receipt;
+  const { receiptHash: _h, settlement: _s, receiptSignature: _sig, ...core } = receipt;
   return keccak256(toBytes(stableStringify(core)));
+}
+
+// EIP-191 signature by the judge wallet over the 32-byte receipt hash. The hash
+// goes on chain as the settlement reason, so the signature ties the receipt to
+// the judge, and the on-chain reason ties it to the money that moved.
+export async function signReceipt(receipt, walletClient) {
+  if (!walletClient?.signMessage || !walletClient.account) return receipt;
+  const signature = await walletClient.signMessage({ message: { raw: receipt.receiptHash } });
+  receipt.receiptSignature = { scheme: "EIP-191", signer: walletClient.account.address, signature, signedAt: new Date().toISOString() };
+  return receipt;
 }
 
 export function receiptPath(rail, jobId, dir = RECEIPTS_DIR) {
@@ -150,6 +160,7 @@ export async function declineIfTooSmall(
     judgedAt: new Date().toISOString(),
   };
   receipt.receiptHash = receiptHash(receipt);
+  await signReceipt(receipt, walletClient);
   receipt.settlement = { action: "reject", state: dryRun ? "dry_run" : "pending", note: "Declined before work: the buyer is refunded in full." };
   mkdirSync(dir, { recursive: true });
   const path = receiptPath(rail, jobId, dir);
@@ -201,6 +212,7 @@ export async function settleJob(
     ...result,
   };
   receipt.receiptHash = receiptHash(receipt);
+  await signReceipt(receipt, walletClient);
 
   const action = receipt.verdict === "COMPLETE" ? "complete" : receipt.verdict === "REJECT" ? "reject" : null;
   receipt.settlement = action
@@ -255,6 +267,7 @@ export async function reconsiderHeld(
   const { settlement: _old, receiptHash: _h, ...rest } = held;
   const receipt = { ...rest, ...again, rejudgedAt: new Date().toISOString() };
   receipt.receiptHash = receiptHash(receipt);
+  await signReceipt(receipt, walletClient);
   const action = receipt.verdict === "COMPLETE" ? "complete" : receipt.verdict === "REJECT" ? "reject" : null;
   receipt.settlement = action
     ? { action, state: dryRun ? "dry_run" : "pending", note: "Decided again after the seller's appeal." }

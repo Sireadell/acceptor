@@ -188,5 +188,12 @@
     "tx": "0x7a56882ae5933a46ed71f317575105f657937f562faf199a61eaf3cc1b216dd3",
     "block": "64831425",
     "status": "success"
+  },
+  "receiptSignature": {
+    "scheme": "EIP-191",
+    "signer": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "signature": "0xdde8d5bb6d9d0bd13d32e88505d105b16762a5dfb4d925741d23b5ab015326944861d9b17c5536c74e7d96c7ff2452aae2ca2cf804b0dc84b26310927f0f871f1b",
+    "signedAt": "2026-11-28T18:38:53.340Z",
+    "note": "signed after settlement; the hash was already on chain"
   }
 }

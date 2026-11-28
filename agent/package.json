@@ -18,7 +18,8 @@
     "test": "node --test",
     "watch": "node src/watch.js",
     "prices": "node src/fees.js",
-    "try-mission": "node src/try-mission.js"
+    "try-mission": "node src/try-mission.js",
+    "verify-receipt": "node src/verify-receipt.js"
   },
   "license": "MIT",
   "dependencies": {
