@@ -1,0 +1,60 @@
+{
+  "about": "Two live calls to Truvian's public preflight desks within their free allowance. Outside check by Truvian, a separate Season II entry. Not counted as outside adoption.",
+  "at": "2026-11-28T19:22:34.761Z",
+  "checks": [
+    {
+      "claim": "Binance 14 holds at least 1000 USDC on Ethereum.",
+      "supports": null,
+      "answer": "Truvian holdings desk decided REVIEW: they could not settle it (REVIEW).",
+      "receipt": {
+        "service": "https://truvian.xyz",
+        "kind": "wallet-holds",
+        "mode": "holdings",
+        "decision": "REVIEW",
+        "request": {
+          "mode": "holdings",
+          "chain": "ethereum",
+          "wallet": "0x28C6c06298d514Db089934071355E5743bf21d60",
+          "holdings": [
+            {
+              "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "claimed": "1000"
+            }
+          ]
+        },
+        "memoId": "Zldhnv75",
+        "sha256": "5e3d448209f3ee40fc488be69855dfe7c1d7530df2e1510d58c7e0d1375ae5ec",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "signature": "0xd215e5811a27ce60038b65e96198fccc71e70db392d35109674e85f2c999a5e422a07185f3437c2e4419b403cef8c36db4c797d4adf45d1c5a3a96983ef069641b",
+        "memoUrl": "/preflight?m=Zldhnv75",
+        "fetchedAt": "2026-11-28T19:21:36.722Z"
+      },
+      "disclosure": "Outside check by Truvian, a separate Season II entry. Not counted as outside adoption."
+    },
+    {
+      "claim": "WETH is safe to trade through the Uniswap V3 WETH/USDC pool.",
+      "supports": null,
+      "answer": "Truvian trade desk decided REVIEW: they could not settle it (REVIEW).",
+      "receipt": {
+        "service": "https://truvian.xyz",
+        "kind": "token-safety",
+        "mode": "trade",
+        "decision": "REVIEW",
+        "request": {
+          "mode": "trade",
+          "chain": "ethereum",
+          "token": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+          "tradeUsd": 1000
+        },
+        "memoId": "tlCU2rpo",
+        "sha256": "80f589004b6862e97834c68eaa3d339e2b3765b277c24f51df8d9adda855ccb1",
+        "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+        "signature": "0x6fe8c393cad2d6919268397f19a32cfa35c6dfa3ef46aec695019a5846d2b97667f0a0af418f2888d3615b7518c4ca811fb769848326f812fa82ba0bd07f09c91c",
+        "memoUrl": "/preflight?m=tlCU2rpo",
+        "fetchedAt": "2026-11-28T19:22:34.761Z"
+      },
+      "disclosure": "Outside check by Truvian, a separate Season II entry. Not counted as outside adoption."
+    }
+  ]
+}

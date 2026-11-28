@@ -1,0 +1,16 @@
+{
+  "name": "acceptor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Acceptor: a referee agent for paid agent jobs. Checks delivered work claim by claim against Telegraph answers, then pays the seller or refunds the buyer.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "npm --prefix agent test && npm --prefix api test",
+    "eval": "node eval/run-eval.mjs",
+    "eval:live": "node eval/run-eval.mjs --live",
+    "prices": "npm --prefix agent run prices",
+    "verify-receipt": "node agent/src/verify-receipt.js"
+  },
+  "license": "MIT"
+}

@@ -5,9 +5,24 @@
       "adapter": "evm-tx-receipt",
       "url": "https://sepolia.base.org",
       "network": "Base Sepolia",
-      "handles": ["tx-status"],
+      "handles": [
+        "tx-status"
+      ],
       "priceUsd": 0,
       "disclosure": "Outside check, not Telegraph. Read from Base's free public Base Sepolia node. Not run by a Season II entrant and not counted as outside adoption."
+    },
+    {
+      "name": "truvian-preflight",
+      "adapter": "truvian-preflight",
+      "url": "https://truvian.xyz/api/preflight",
+      "network": "Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche (their desks)",
+      "handles": [
+        "wallet-holds",
+        "token-safety"
+      ],
+      "priceUsd": 0,
+      "timeoutMs": 60000,
+      "disclosure": "Outside check by Truvian, a separate Season II entry. Not counted as outside adoption."
     }
   ]
 }

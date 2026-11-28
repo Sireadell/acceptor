@@ -11,12 +11,12 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_REGISTRY = path.resolve(here, '../checkers.json');
 const TIMEOUT_MS = 8000;
 
-async function postJson(url, body) {
+async function postJson(url, body, timeoutMs = TIMEOUT_MS) {
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw new Error(`${new URL(url).host} answered HTTP ${res.status}`);
   return res.json();
@@ -65,7 +65,85 @@ async function httpJson(entry, claim) {
   };
 }
 
-export const ADAPTERS = { 'evm-tx-receipt': evmTxReceipt, 'http-json': httpJson };
+// Adapter: Truvian's preflight desks (https://truvian.xyz/docs/api), one endpoint,
+// `mode` picks the desk. Two claim kinds:
+//   wallet-holds  expected { chain, wallet, token, claimed }   desk "holdings"
+//   token-safety  expected { chain, token, pool, tradeUsd? }   desk "trade"
+// Truvian's answers: VERIFIED and HOLD mean no finding against the claim, REJECT
+// means a blocking finding, REVIEW means they could not settle it. Only the first
+// two can support a claim. Anything else, and any failure, timeout, spent daily
+// allowance or unreadable reply, is "not checked" (supports null), never a pass.
+//
+// Their free allowance is 5 runs a day per IP address and 3 a minute. We read
+// the allowance first (GET /api/stats, free) and do not call when it is spent,
+// so this plug-in never reaches their paid (x402) route.
+const TRUVIAN_MINUTE = [];
+export const TRUVIAN_BURST_PER_MIN = 3;
+export function resetTruvianLimiter() {
+  TRUVIAN_MINUTE.length = 0;
+}
+
+function truvianBody(kind, e) {
+  if (kind === 'wallet-holds') {
+    if (!e.chain || !e.wallet || !e.token || e.claimed === undefined) return null;
+    return { mode: 'holdings', chain: e.chain, wallet: e.wallet, holdings: [{ token: e.token, claimed: String(e.claimed), ...(e.pool ? { pool: e.pool } : {}) }] };
+  }
+  if (kind === 'token-safety') {
+    if (!e.chain || !e.token || !e.pool) return null;
+    return { mode: 'trade', chain: e.chain, token: e.token, pool: e.pool, ...(e.tradeUsd ? { tradeUsd: e.tradeUsd } : {}) };
+  }
+  return null;
+}
+
+async function truvianPreflight(entry, claim) {
+  const kind = kindsOf(claim).find((k) => entry.handles.includes(k));
+  const base = new URL(entry.url).origin;
+  const notChecked = (why, extra = {}) => ({
+    supports: null,
+    answer: `Not checked: ${why}`,
+    receipt: { service: base, kind, fetchedAt: new Date().toISOString(), notChecked: true, why, ...extra },
+  });
+  const body = truvianBody(kind, claim.expected || {});
+  if (!body) return notChecked('the claim does not carry the fields this check needs');
+
+  const now = Date.now();
+  while (TRUVIAN_MINUTE.length && now - TRUVIAN_MINUTE[0] > 60_000) TRUVIAN_MINUTE.shift();
+  if (TRUVIAN_MINUTE.length >= TRUVIAN_BURST_PER_MIN) return notChecked('their limit of 3 runs a minute would be passed');
+
+  try {
+    const statsRes = await fetch(`${base}/api/stats`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const stats = statsRes.ok ? await statsRes.json() : null;
+    const left = stats?.you?.checksLeftToday;
+    if (typeof left !== 'number') return notChecked('their free allowance could not be read');
+    if (left <= 0) return notChecked('their free allowance for today (5 runs per address) is used up');
+  } catch (err) {
+    return notChecked(`their free allowance could not be read (${err.message})`);
+  }
+
+  let out;
+  try {
+    TRUVIAN_MINUTE.push(now);
+    out = await postJson(entry.url, body, entry.timeoutMs || 60_000);
+  } catch (err) {
+    return notChecked(`the service did not answer (${err.message})`);
+  }
+  const memo = out?.memo;
+  const decision = String(memo?.decision ?? '').toUpperCase();
+  if (out?.type !== 'memo' || !decision) return notChecked('the reply was not a decision memo');
+  const supports = decision === 'VERIFIED' || decision === 'HOLD' ? true : decision === 'REJECT' ? false : null;
+  const meaning = supports === true ? 'no finding against the claim' : supports === false ? 'a blocking finding against the claim' : 'they could not settle it (REVIEW)';
+  return {
+    supports,
+    answer: `Truvian ${body.mode} desk decided ${decision}: ${meaning}.`,
+    receipt: {
+      service: base, kind, mode: body.mode, decision, request: body,
+      memoId: out.id ?? null, sha256: out.sha256 ?? null, signer: out.signer ?? null, signature: out.signature ?? null, memoUrl: out.url ?? null,
+      fetchedAt: new Date().toISOString(),
+    },
+  };
+}
+
+export const ADAPTERS = { 'evm-tx-receipt': evmTxReceipt, 'http-json': httpJson, 'truvian-preflight': truvianPreflight };
 
 function validateEntry(e, i) {
   const where = `checkers.json entry ${i + 1}`;

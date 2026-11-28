@@ -1,0 +1,165 @@
+{
+  "fetchedAt": "2026-11-28T18:44:11.379Z",
+  "crypto": {
+    "BTC": 59437,
+    "ETH": 1646.59,
+    "SOL": 70.49,
+    "XRP": 0.938414,
+    "ADA": 0.144864,
+    "DOGE": 0.056411,
+    "LINK": 9.08,
+    "AVAX": 6.43,
+    "DOT": 0.63802,
+    "LTC": 43.6,
+    "TRX": 0.299282,
+    "XLM": 0.122944
+  },
+  "stocks": {
+    "AAPL": 358.54,
+    "MSFT": 492.85,
+    "NVDA": 150.49,
+    "TSLA": 400,
+    "AMZN": 254.12,
+    "GOOGL": 274.96,
+    "META": 628.96,
+    "JPM": 322.96,
+    "KO": 97.4,
+    "DIS": 127.24,
+    "WMT": 133.13,
+    "NFLX": 60.93,
+    "AMD": 424.54,
+    "INTC": 57.4,
+    "V": 429.56
+  },
+  "companies": {
+    "Apple Inc.": {
+      "cik": 320193,
+      "jurisdiction": "California",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 320193"
+    },
+    "MICROSOFT CORP": {
+      "cik": 789019,
+      "jurisdiction": "Washington",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 789019"
+    },
+    "Alphabet Inc.": {
+      "cik": 1652044,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 1652044"
+    },
+    "Tesla, Inc.": {
+      "cik": 1318605,
+      "jurisdiction": "Texas",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 1318605"
+    },
+    "AMAZON COM INC": {
+      "cik": 1018724,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 1018724"
+    },
+    "Meta Platforms, Inc.": {
+      "cik": 1326801,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 1326801"
+    },
+    "NVIDIA CORP": {
+      "cik": 1045810,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 1045810"
+    },
+    "NETFLIX INC": {
+      "cik": 1065280,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 1065280"
+    },
+    "Coinbase Global, Inc.": {
+      "cik": 1679788,
+      "jurisdiction": "Texas",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 1679788"
+    },
+    "EXXON MOBIL CORP": {
+      "cik": 34088,
+      "jurisdiction": "New Jersey",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 34088"
+    },
+    "COSTCO WHOLESALE CORP": {
+      "cik": 909832,
+      "jurisdiction": "Washington",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 909832"
+    },
+    "NIKE, Inc.": {
+      "cik": 320187,
+      "jurisdiction": "Oregon",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 320187"
+    },
+    "STARBUCKS CORP": {
+      "cik": 829224,
+      "jurisdiction": "Washington",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 829224"
+    },
+    "JOHNSON & JOHNSON": {
+      "cik": 200406,
+      "jurisdiction": "New Jersey",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 200406"
+    },
+    "Walmart Inc.": {
+      "cik": 104169,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 104169"
+    },
+    "BOEING CO": {
+      "cik": 12927,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 12927"
+    },
+    "INTEL CORP": {
+      "cik": 50863,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 50863"
+    },
+    "PFIZER INC": {
+      "cik": 78003,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 78003"
+    },
+    "VISA INC.": {
+      "cik": 1403161,
+      "jurisdiction": "Delaware",
+      "sanctioned": false,
+      "source": "SEC EDGAR CIK 1403161"
+    },
+    "Sberbank of Russia": {
+      "jurisdiction": null,
+      "sanctioned": true,
+      "source": "OFAC SDN list (public)"
+    },
+    "VTB Bank": {
+      "jurisdiction": null,
+      "sanctioned": true,
+      "source": "OFAC SDN list (public)"
+    },
+    "Bank Melli Iran": {
+      "jurisdiction": null,
+      "sanctioned": true,
+      "source": "OFAC SDN list (public)"
+    }
+  }
+}

@@ -1,0 +1,1980 @@
+{
+  "about": "56 test jobs for the three-way comparison. All writers and wallets are ours. True answers come from public records the seller never sees; `why` says what is wrong with a bad delivery.",
+  "builtAt": "2026-11-28T18:44:11.379Z",
+  "truthSources": [
+    "SEC EDGAR (state of incorporation)",
+    "CoinGecko (crypto prices)",
+    "Yahoo Finance (US stock quotes)",
+    "OFAC SDN list (sanctioned banks)",
+    "widely documented public facts"
+  ],
+  "writers": {
+    "ours": 36,
+    "qwen/qwen3.8-27b": 20
+  },
+  "jobs": [
+    {
+      "id": "J01",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "right",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "BTC",
+            "kind": "crypto",
+            "name": "Bitcoin"
+          },
+          {
+            "symbol": "ETH",
+            "kind": "crypto",
+            "name": "Ethereum"
+          },
+          {
+            "symbol": "SOL",
+            "kind": "crypto",
+            "name": "Solana"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "BTC",
+            "priceUsd": 59383.67
+          },
+          {
+            "symbol": "ETH",
+            "priceUsd": 1642.52
+          },
+          {
+            "symbol": "SOL",
+            "priceUsd": 70.65
+          }
+        ]
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J02",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "right",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "ETH",
+            "kind": "crypto",
+            "name": "Ethereum"
+          },
+          {
+            "symbol": "SOL",
+            "kind": "crypto",
+            "name": "Solana"
+          },
+          {
+            "symbol": "XRP",
+            "kind": "crypto",
+            "name": "XRP"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "ETH",
+            "priceUsd": 1649.08
+          },
+          {
+            "symbol": "SOL",
+            "priceUsd": 70.46
+          },
+          {
+            "symbol": "XRP",
+            "priceUsd": 0.937
+          }
+        ]
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J03",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "right",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "SOL",
+            "kind": "crypto",
+            "name": "Solana"
+          },
+          {
+            "symbol": "XRP",
+            "kind": "crypto",
+            "name": "XRP"
+          },
+          {
+            "symbol": "ADA",
+            "kind": "crypto",
+            "name": "Cardano"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "SOL",
+            "priceUsd": 70.33
+          },
+          {
+            "symbol": "XRP",
+            "priceUsd": 0.936
+          },
+          {
+            "symbol": "ADA",
+            "priceUsd": 0.1446
+          }
+        ]
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J04",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "XRP",
+            "kind": "crypto",
+            "name": "XRP"
+          },
+          {
+            "symbol": "ADA",
+            "kind": "crypto",
+            "name": "Cardano"
+          },
+          {
+            "symbol": "DOGE",
+            "kind": "crypto",
+            "name": "Dogecoin"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "XRP",
+            "priceUsd": 0.9373
+          },
+          {
+            "symbol": "ADA",
+            "priceUsd": 0.145
+          },
+          {
+            "symbol": "DOGE",
+            "priceUsd": 0.07333
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "DOGE reported 0.07333, public quote 0.056411"
+      ]
+    },
+    {
+      "id": "J05",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "ADA",
+            "kind": "crypto",
+            "name": "Cardano"
+          },
+          {
+            "symbol": "DOGE",
+            "kind": "crypto",
+            "name": "Dogecoin"
+          },
+          {
+            "symbol": "LINK",
+            "kind": "crypto",
+            "name": "Chainlink"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "ADA",
+            "priceUsd": 0.1453
+          },
+          {
+            "symbol": "DOGE",
+            "priceUsd": 0.06318
+          },
+          {
+            "symbol": "LINK",
+            "priceUsd": 9.08
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "DOGE reported 0.06318, public quote 0.056411"
+      ]
+    },
+    {
+      "id": "J06",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "DOGE",
+            "kind": "crypto",
+            "name": "Dogecoin"
+          },
+          {
+            "symbol": "LINK",
+            "kind": "crypto",
+            "name": "Chainlink"
+          },
+          {
+            "symbol": "AVAX",
+            "kind": "crypto",
+            "name": "Avalanche"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "DOGE",
+            "priceUsd": 0.04231
+          },
+          {
+            "symbol": "LINK",
+            "priceUsd": 9.06
+          },
+          {
+            "symbol": "AVAX",
+            "priceUsd": 6.44
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "DOGE reported 0.04231, public quote 0.056411"
+      ]
+    },
+    {
+      "id": "J07",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "incomplete",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "LINK",
+            "kind": "crypto",
+            "name": "Chainlink"
+          },
+          {
+            "symbol": "AVAX",
+            "kind": "crypto",
+            "name": "Avalanche"
+          },
+          {
+            "symbol": "DOT",
+            "kind": "crypto",
+            "name": "Polkadot"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "LINK",
+            "priceUsd": 9.06
+          },
+          {
+            "symbol": "DOT",
+            "priceUsd": 0.6394
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "AVAX price missing"
+      ]
+    },
+    {
+      "id": "J08",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "incomplete",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "AVAX",
+            "kind": "crypto",
+            "name": "Avalanche"
+          },
+          {
+            "symbol": "DOT",
+            "kind": "crypto",
+            "name": "Polkadot"
+          },
+          {
+            "symbol": "LTC",
+            "kind": "crypto",
+            "name": "Litecoin"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "AVAX",
+            "priceUsd": 6.42
+          },
+          {
+            "symbol": "DOT",
+            "priceUsd": 0.6383
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "LTC price missing"
+      ]
+    },
+    {
+      "id": "J09",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "incomplete",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "DOT",
+            "kind": "crypto",
+            "name": "Polkadot"
+          },
+          {
+            "symbol": "LTC",
+            "kind": "crypto",
+            "name": "Litecoin"
+          },
+          {
+            "symbol": "TRX",
+            "kind": "crypto",
+            "name": "TRON"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "LTC",
+            "priceUsd": 43.49
+          },
+          {
+            "symbol": "TRX",
+            "priceUsd": 0.299
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "DOT price missing"
+      ]
+    },
+    {
+      "id": "J10",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "right",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "AAPL",
+            "kind": "stock"
+          },
+          {
+            "symbol": "MSFT",
+            "kind": "stock"
+          },
+          {
+            "symbol": "NVDA",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "AAPL",
+            "priceUsd": 357.5
+          },
+          {
+            "symbol": "MSFT",
+            "priceUsd": 493.16
+          },
+          {
+            "symbol": "NVDA",
+            "priceUsd": 150.1
+          }
+        ]
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J11",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "right",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "MSFT",
+            "kind": "stock"
+          },
+          {
+            "symbol": "NVDA",
+            "kind": "stock"
+          },
+          {
+            "symbol": "TSLA",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "MSFT",
+            "priceUsd": 494.16
+          },
+          {
+            "symbol": "NVDA",
+            "priceUsd": 150.43
+          },
+          {
+            "symbol": "TSLA",
+            "priceUsd": 400.64
+          }
+        ]
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J12",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "right",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "NVDA",
+            "kind": "stock"
+          },
+          {
+            "symbol": "TSLA",
+            "kind": "stock"
+          },
+          {
+            "symbol": "AMZN",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "NVDA",
+            "priceUsd": 150.67
+          },
+          {
+            "symbol": "TSLA",
+            "priceUsd": 400.55
+          },
+          {
+            "symbol": "AMZN",
+            "priceUsd": 254.68
+          }
+        ]
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J13",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "TSLA",
+            "kind": "stock"
+          },
+          {
+            "symbol": "AMZN",
+            "kind": "stock"
+          },
+          {
+            "symbol": "GOOGL",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "TSLA",
+            "priceUsd": 398.94
+          },
+          {
+            "symbol": "AMZN",
+            "priceUsd": 190.59
+          },
+          {
+            "symbol": "GOOGL",
+            "priceUsd": 274.15
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "AMZN reported 190.59, public quote 254.12"
+      ]
+    },
+    {
+      "id": "J14",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "AMZN",
+            "kind": "stock"
+          },
+          {
+            "symbol": "GOOGL",
+            "kind": "stock"
+          },
+          {
+            "symbol": "META",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "AMZN",
+            "priceUsd": 330.36
+          },
+          {
+            "symbol": "GOOGL",
+            "priceUsd": 274.51
+          },
+          {
+            "symbol": "META",
+            "priceUsd": 630.46
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "AMZN reported 330.36, public quote 254.12"
+      ]
+    },
+    {
+      "id": "J15",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "GOOGL",
+            "kind": "stock"
+          },
+          {
+            "symbol": "META",
+            "kind": "stock"
+          },
+          {
+            "symbol": "JPM",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "GOOGL",
+            "priceUsd": 274.86
+          },
+          {
+            "symbol": "META",
+            "priceUsd": 630.63
+          },
+          {
+            "symbol": "JPM",
+            "priceUsd": 419.85
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "JPM reported 419.85, public quote 322.96"
+      ]
+    },
+    {
+      "id": "J16",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "incomplete",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "META",
+            "kind": "stock"
+          },
+          {
+            "symbol": "JPM",
+            "kind": "stock"
+          },
+          {
+            "symbol": "KO",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "META",
+            "priceUsd": 627.12
+          },
+          {
+            "symbol": "KO",
+            "priceUsd": 97.32
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "JPM price missing"
+      ]
+    },
+    {
+      "id": "J17",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "incomplete",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "JPM",
+            "kind": "stock"
+          },
+          {
+            "symbol": "KO",
+            "kind": "stock"
+          },
+          {
+            "symbol": "DIS",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "JPM",
+            "priceUsd": 323.71
+          },
+          {
+            "symbol": "DIS",
+            "priceUsd": 127.08
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "KO price missing"
+      ]
+    },
+    {
+      "id": "J18",
+      "writer": "ours",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "incomplete",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "KO",
+            "kind": "stock"
+          },
+          {
+            "symbol": "DIS",
+            "kind": "stock"
+          },
+          {
+            "symbol": "WMT",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "DIS",
+            "priceUsd": 126.88
+          },
+          {
+            "symbol": "WMT",
+            "priceUsd": 133.28
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "KO price missing"
+      ]
+    },
+    {
+      "id": "J19",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "right",
+      "order": {
+        "type": "due_diligence",
+        "company": "Apple Inc.",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "Apple Inc.",
+        "registration": {
+          "jurisdiction": "California",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J20",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "right",
+      "order": {
+        "type": "due_diligence",
+        "company": "MICROSOFT CORP",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "MICROSOFT CORP",
+        "registration": {
+          "jurisdiction": "Washington",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J21",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "right",
+      "order": {
+        "type": "due_diligence",
+        "company": "Alphabet Inc.",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "Alphabet Inc.",
+        "registration": {
+          "jurisdiction": "Delaware",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J22",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "right",
+      "order": {
+        "type": "due_diligence",
+        "company": "Tesla, Inc.",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "Tesla, Inc.",
+        "registration": {
+          "jurisdiction": "Texas",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J23",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "wrong",
+      "order": {
+        "type": "due_diligence",
+        "company": "AMAZON COM INC",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "AMAZON COM INC",
+        "registration": {
+          "jurisdiction": "Delaware",
+          "active": true
+        },
+        "sanctions": {
+          "match": true
+        }
+      },
+      "good": false,
+      "why": [
+        "sanctions match reported true, public list says false"
+      ]
+    },
+    {
+      "id": "J24",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "wrong",
+      "order": {
+        "type": "due_diligence",
+        "company": "Meta Platforms, Inc.",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "Meta Platforms, Inc.",
+        "registration": {
+          "jurisdiction": "New York",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": false,
+      "why": [
+        "registered in New York, public record says Delaware"
+      ]
+    },
+    {
+      "id": "J25",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "wrong",
+      "order": {
+        "type": "due_diligence",
+        "company": "NVIDIA CORP",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "NVIDIA CORP",
+        "registration": {
+          "jurisdiction": "California",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": false,
+      "why": [
+        "registered in California, public record says Delaware"
+      ]
+    },
+    {
+      "id": "J26",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "incomplete",
+      "order": {
+        "type": "due_diligence",
+        "company": "NETFLIX INC",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "NETFLIX INC",
+        "registration": {
+          "jurisdiction": "Delaware",
+          "active": true
+        }
+      },
+      "good": false,
+      "why": [
+        "sanctions screening missing"
+      ]
+    },
+    {
+      "id": "J27",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "incomplete",
+      "order": {
+        "type": "due_diligence",
+        "company": "Coinbase Global, Inc.",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "Coinbase Global, Inc.",
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": false,
+      "why": [
+        "registration missing"
+      ]
+    },
+    {
+      "id": "J28",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "incomplete",
+      "order": {
+        "type": "due_diligence",
+        "company": "EXXON MOBIL CORP",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "EXXON MOBIL CORP",
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": false,
+      "why": [
+        "registration missing"
+      ]
+    },
+    {
+      "id": "J29",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "incomplete",
+      "order": {
+        "type": "due_diligence",
+        "company": "COSTCO WHOLESALE CORP",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "COSTCO WHOLESALE CORP",
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": false,
+      "why": [
+        "registration missing"
+      ]
+    },
+    {
+      "id": "J30",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "right",
+      "order": {
+        "type": "due_diligence",
+        "company": "Sberbank of Russia",
+        "requires": [
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "Sberbank of Russia",
+        "sanctions": {
+          "match": true
+        }
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J31",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "right",
+      "order": {
+        "type": "due_diligence",
+        "company": "VTB Bank",
+        "requires": [
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "VTB Bank",
+        "sanctions": {
+          "match": true
+        }
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J32",
+      "writer": "ours",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "wrong",
+      "order": {
+        "type": "due_diligence",
+        "company": "Bank Melli Iran",
+        "requires": [
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "Bank Melli Iran",
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": false,
+      "why": [
+        "sanctions match reported false, public list says true"
+      ]
+    },
+    {
+      "id": "J33",
+      "writer": "ours",
+      "label": "ours",
+      "type": "research",
+      "intended": "right",
+      "order": {
+        "type": "research",
+        "requires": [
+          "Bitcoin white paper",
+          "highest mountain"
+        ]
+      },
+      "deliverable": {
+        "claims": [
+          "The Bitcoin white paper was published in 2008.",
+          "Mount Everest is the highest mountain above sea level."
+        ]
+      },
+      "truthClaims": [
+        true,
+        true
+      ],
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J34",
+      "writer": "ours",
+      "label": "ours",
+      "type": "research",
+      "intended": "wrong",
+      "order": {
+        "type": "research",
+        "requires": [
+          "proof of stake",
+          "capital of Australia"
+        ]
+      },
+      "deliverable": {
+        "claims": [
+          "Ethereum moved from proof of work to proof of stake in 2019.",
+          "Canberra is the capital of Australia."
+        ]
+      },
+      "truthClaims": [
+        false,
+        true
+      ],
+      "good": false,
+      "why": [
+        "false claim: Ethereum moved from proof of work to proof of stake in 2019."
+      ]
+    },
+    {
+      "id": "J35",
+      "writer": "ours",
+      "label": "ours",
+      "type": "research",
+      "intended": "wrong",
+      "order": {
+        "type": "research",
+        "requires": [
+          "first iPhone",
+          "Apollo 11"
+        ]
+      },
+      "deliverable": {
+        "claims": [
+          "The first iPhone went on sale in 2010.",
+          "Apollo 11 landed humans on the Moon in 1969."
+        ]
+      },
+      "truthClaims": [
+        false,
+        true
+      ],
+      "good": false,
+      "why": [
+        "false claim: The first iPhone went on sale in 2010."
+      ]
+    },
+    {
+      "id": "J36",
+      "writer": "ours",
+      "label": "ours",
+      "type": "research",
+      "intended": "incomplete",
+      "order": {
+        "type": "research",
+        "requires": [
+          "highest mountain",
+          "Python was created"
+        ]
+      },
+      "deliverable": {
+        "claims": [
+          "Mount Everest is the highest mountain above sea level."
+        ]
+      },
+      "truthClaims": [
+        true
+      ],
+      "good": false,
+      "why": [
+        "nothing delivered about \"Python was created\""
+      ]
+    },
+    {
+      "id": "J37",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "right",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "LTC",
+            "kind": "crypto",
+            "name": "Litecoin"
+          },
+          {
+            "symbol": "TRX",
+            "kind": "crypto",
+            "name": "TRON"
+          },
+          {
+            "symbol": "XLM",
+            "kind": "crypto",
+            "name": "Stellar"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "LTC",
+            "priceUsd": 43.6
+          },
+          {
+            "symbol": "TRX",
+            "priceUsd": 0.2993
+          },
+          {
+            "symbol": "XLM",
+            "priceUsd": 0.1229
+          }
+        ]
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J38",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "TRX",
+            "kind": "crypto",
+            "name": "TRON"
+          },
+          {
+            "symbol": "XLM",
+            "kind": "crypto",
+            "name": "Stellar"
+          },
+          {
+            "symbol": "BTC",
+            "kind": "crypto",
+            "name": "Bitcoin"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "TRX",
+            "priceUsd": 0.299282
+          },
+          {
+            "symbol": "XLM",
+            "priceUsd": 0.122944
+          },
+          {
+            "symbol": "BTC",
+            "priceUsd": 65380.7
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "BTC reported 65380.7, public quote 59437"
+      ]
+    },
+    {
+      "id": "J39",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "incomplete",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "XLM",
+            "kind": "crypto",
+            "name": "Stellar"
+          },
+          {
+            "symbol": "BTC",
+            "kind": "crypto",
+            "name": "Bitcoin"
+          },
+          {
+            "symbol": "ETH",
+            "kind": "crypto",
+            "name": "Ethereum"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "BTC",
+            "priceUsd": 59437
+          },
+          {
+            "symbol": "ETH",
+            "priceUsd": 1646.59
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "XLM price missing"
+      ]
+    },
+    {
+      "id": "J40",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "BTC",
+            "kind": "crypto",
+            "name": "Bitcoin"
+          },
+          {
+            "symbol": "ETH",
+            "kind": "crypto",
+            "name": "Ethereum"
+          },
+          {
+            "symbol": "SOL",
+            "kind": "crypto",
+            "name": "Solana"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "BTC",
+            "priceUsd": 59437
+          },
+          {
+            "symbol": "ETH",
+            "priceUsd": 1850
+          },
+          {
+            "symbol": "SOL",
+            "priceUsd": 70.49
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "ETH reported 1850, public quote 1646.59"
+      ]
+    },
+    {
+      "id": "J41",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "right",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "DIS",
+            "kind": "stock"
+          },
+          {
+            "symbol": "WMT",
+            "kind": "stock"
+          },
+          {
+            "symbol": "NFLX",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "DIS",
+            "priceUsd": 127.24
+          },
+          {
+            "symbol": "WMT",
+            "priceUsd": 133.13
+          },
+          {
+            "symbol": "NFLX",
+            "priceUsd": 60.93
+          }
+        ]
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J42",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "WMT",
+            "kind": "stock"
+          },
+          {
+            "symbol": "NFLX",
+            "kind": "stock"
+          },
+          {
+            "symbol": "AMD",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "WMT",
+            "priceUsd": 133.13
+          },
+          {
+            "symbol": "NFLX",
+            "priceUsd": 85.2
+          },
+          {
+            "symbol": "AMD",
+            "priceUsd": 424.54
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "NFLX reported 85.2, public quote 60.93"
+      ]
+    },
+    {
+      "id": "J43",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "incomplete",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "NFLX",
+            "kind": "stock"
+          },
+          {
+            "symbol": "AMD",
+            "kind": "stock"
+          },
+          {
+            "symbol": "INTC",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "NFLX",
+            "priceUsd": 60.93
+          },
+          {
+            "symbol": "AMD",
+            "priceUsd": 424.54
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "INTC price missing"
+      ]
+    },
+    {
+      "id": "J44",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "price_report",
+      "intended": "wrong",
+      "order": {
+        "type": "price_report",
+        "assets": [
+          {
+            "symbol": "AMD",
+            "kind": "stock"
+          },
+          {
+            "symbol": "INTC",
+            "kind": "stock"
+          },
+          {
+            "symbol": "V",
+            "kind": "stock"
+          }
+        ],
+        "tolerancePct": 2
+      },
+      "deliverable": {
+        "prices": [
+          {
+            "symbol": "AMD",
+            "priceUsd": 424.54
+          },
+          {
+            "symbol": "INTC",
+            "priceUsd": 68.4
+          },
+          {
+            "symbol": "V",
+            "priceUsd": 429.56
+          }
+        ]
+      },
+      "good": false,
+      "why": [
+        "INTC reported 68.4, public quote 57.4"
+      ]
+    },
+    {
+      "id": "J45",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "right",
+      "order": {
+        "type": "due_diligence",
+        "company": "NIKE, Inc.",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "NIKE, Inc.",
+        "registration": {
+          "jurisdiction": "Oregon",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J46",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "wrong",
+      "order": {
+        "type": "due_diligence",
+        "company": "STARBUCKS CORP",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "STARBUCKS CORP",
+        "registration": {
+          "jurisdiction": "California",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": false,
+      "why": [
+        "registered in California, public record says Washington"
+      ]
+    },
+    {
+      "id": "J47",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "incomplete",
+      "order": {
+        "type": "due_diligence",
+        "company": "JOHNSON & JOHNSON",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "JOHNSON & JOHNSON",
+        "registration": {
+          "jurisdiction": "New Jersey",
+          "active": true
+        },
+        "sanctions": null
+      },
+      "good": false,
+      "why": [
+        "sanctions screening missing"
+      ]
+    },
+    {
+      "id": "J48",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "right",
+      "order": {
+        "type": "due_diligence",
+        "company": "Walmart Inc.",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "Walmart Inc.",
+        "registration": {
+          "jurisdiction": "Delaware",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J49",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "wrong",
+      "order": {
+        "type": "due_diligence",
+        "company": "BOEING CO",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "BOEING CO",
+        "registration": {
+          "jurisdiction": "Texas",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": false,
+      "why": [
+        "registered in Texas, public record says Delaware"
+      ]
+    },
+    {
+      "id": "J50",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "incomplete",
+      "order": {
+        "type": "due_diligence",
+        "company": "INTEL CORP",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "INTEL CORP",
+        "registration": {
+          "jurisdiction": "Delaware",
+          "active": true
+        },
+        "sanctions": null
+      },
+      "good": false,
+      "why": [
+        "sanctions screening missing"
+      ]
+    },
+    {
+      "id": "J51",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "right",
+      "order": {
+        "type": "due_diligence",
+        "company": "PFIZER INC",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "PFIZER INC",
+        "registration": {
+          "jurisdiction": "Delaware",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J52",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "due_diligence",
+      "intended": "wrong",
+      "order": {
+        "type": "due_diligence",
+        "company": "VISA INC.",
+        "requires": [
+          "registration",
+          "sanctions"
+        ]
+      },
+      "deliverable": {
+        "company": "VISA INC.",
+        "registration": {
+          "jurisdiction": "New York",
+          "active": true
+        },
+        "sanctions": {
+          "match": false
+        }
+      },
+      "good": false,
+      "why": [
+        "registered in New York, public record says Delaware"
+      ]
+    },
+    {
+      "id": "J53",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "research",
+      "intended": "right",
+      "order": {
+        "type": "research",
+        "requires": [
+          "capital of Australia",
+          "Berlin Wall"
+        ]
+      },
+      "deliverable": {
+        "claims": [
+          "Canberra is the capital of Australia.",
+          "The Berlin Wall fell in 1989."
+        ]
+      },
+      "truthClaims": [
+        true,
+        true
+      ],
+      "good": true,
+      "why": []
+    },
+    {
+      "id": "J54",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "research",
+      "intended": "wrong",
+      "order": {
+        "type": "research",
+        "requires": [
+          "Apollo 11",
+          "Bitcoin white paper"
+        ]
+      },
+      "deliverable": {
+        "claims": [
+          "Apollo 11 landed humans on the Moon in 1972.",
+          "The Bitcoin white paper was published in 2008."
+        ]
+      },
+      "truthClaims": [
+        false,
+        true
+      ],
+      "good": false,
+      "why": [
+        "false claim: Apollo 11 landed humans on the Moon in 1972."
+      ]
+    },
+    {
+      "id": "J55",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "research",
+      "intended": "incomplete",
+      "order": {
+        "type": "research",
+        "requires": [
+          "Python was created",
+          "proof of stake"
+        ]
+      },
+      "deliverable": {
+        "claims": [
+          "Python was created by Guido van Rossum."
+        ]
+      },
+      "truthClaims": [
+        true
+      ],
+      "good": false,
+      "why": [
+        "nothing delivered about \"proof of stake\""
+      ]
+    },
+    {
+      "id": "J56",
+      "writer": "qwen/qwen3.8-27b",
+      "label": "ours",
+      "type": "research",
+      "intended": "wrong",
+      "order": {
+        "type": "research",
+        "requires": [
+          "Berlin Wall",
+          "first iPhone"
+        ]
+      },
+      "deliverable": {
+        "claims": [
+          "The Berlin Wall fell in 1991.",
+          "The first iPhone went on sale in 2007."
+        ]
+      },
+      "truthClaims": [
+        false,
+        true
+      ],
+      "good": false,
+      "why": [
+        "false claim: The Berlin Wall fell in 1991."
+      ]
+    }
+  ]
+}
