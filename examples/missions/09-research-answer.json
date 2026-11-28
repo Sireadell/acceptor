@@ -1,0 +1,15 @@
+{
+  "mission": "09 Personal Agent",
+  "about": "One personal assistant buys a research answer from another. Acceptor checks each finding before the money moves between them.",
+  "order": { "type": "research", "question": "When was the Bitcoin white paper published, and by whom?", "requires": ["Bitcoin"] },
+  "deliverable": {
+    "claims": [
+      "The Bitcoin white paper was published on 31 October 2008.",
+      { "text": "The Bitcoin white paper was published under the name Satoshi Nakamoto.", "web": true }
+    ]
+  },
+  "break": {
+    "why": "The seller gets the year wrong. Expected verdict: REJECT.",
+    "deliverable": { "claims": ["The Bitcoin white paper was published on 31 October 2010."] }
+  }
+}

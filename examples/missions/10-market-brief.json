@@ -1,0 +1,21 @@
+{
+  "mission": "10 Model Economy",
+  "about": "A model agent sells a market brief. Acceptor pays it only if the prices and the latest filing check out, and ranks sellers by cost per verified correct answer.",
+  "order": {
+    "type": "market_brief",
+    "assets": [{ "symbol": "AAPL", "kind": "stock" }, { "symbol": "ETH", "name": "Ethereum", "kind": "crypto" }],
+    "filings": [{ "company": "Apple Inc.", "form": "10-K" }],
+    "tolerancePct": 2
+  },
+  "deliverable": {
+    "prices": [{ "symbol": "AAPL", "priceUsd": 230 }, { "symbol": "ETH", "priceUsd": 3100 }],
+    "filings": [{ "company": "Apple Inc.", "form": "10-K", "date": "2026-10-31" }]
+  },
+  "break": {
+    "why": "The seller makes up a filing date. Expected verdict: REJECT.",
+    "deliverable": {
+      "prices": [{ "symbol": "AAPL", "priceUsd": 230 }, { "symbol": "ETH", "priceUsd": 3100 }],
+      "filings": [{ "company": "Apple Inc.", "form": "10-K", "date": "2025-01-15" }]
+    }
+  }
+}

@@ -9,6 +9,8 @@
 // Claim shape (extra fields beyond { text, required } are for checkers):
 //   { id, text, required, kind, subject, expected, missing? }
 // kinds: registration | sanctions | stock_price | crypto_price | fact | web_fact
+//        filing | in_stock | shelf_price | url_safe
+//        order_term (a term of the order settled with no outside call)
 //        missing (the order asked for it, the seller did not deliver it)
 //        unsplit (free text the rules cannot split; never passes)
 //
@@ -18,6 +20,10 @@
 //   price_report   order { assets: [{ symbol, kind: "stock"|"crypto" }], tolerancePct? }
 //                  work  { prices: [{ symbol, priceUsd }] }
 //   research       work  { claims: [ "text" | { text, required?, web? } ] }
+//   market_brief   order { assets: [...], filings?: [{ company, form? }], tolerancePct? }   (mission 10)
+//                  work  { prices: [{ symbol, priceUsd }], filings: [{ company, form, date }] }
+//   checkout       order { item, maxPriceUsd?, store?, tolerancePct? }                     (mission 15)
+//                  work  { item, store, url, priceUsd, inStock }
 
 import { askModel, modelReady, parseJsonReply, MODEL } from "./anthropic.js";
 
@@ -109,6 +115,93 @@ function splitPriceReport(order, work) {
   });
 }
 
+// A term of the order the work can be checked against with no outside call,
+// such as "price at or under the buyer's cap". Settled by the order-terms checker.
+function orderTerm(id, text, ok) {
+  return { id, text, required: true, kind: "order_term", subject: text, expected: { ok } };
+}
+
+const key = (s) => String(s ?? "").trim().toLowerCase();
+
+// Mission 10: a market brief sold by a model agent. Prices plus the latest filing.
+function splitMarketBrief(order, work) {
+  const claims = splitPriceReport(order, work);
+  const delivered = new Map((work.filings || []).map((f) => [key(f.company), f]));
+  for (const want of order.filings || []) {
+    const f = delivered.get(key(want.company));
+    const id = `filing:${want.company}`;
+    if (!f || !f.date) {
+      claims.push(missing(id, `the latest ${want.form ? `${want.form} ` : ""}filing for ${want.company}`));
+      continue;
+    }
+    claims.push({
+      id,
+      text: `${want.company}'s latest ${f.form || want.form || "filing"} was filed on ${f.date}.`,
+      required: want.required !== false,
+      kind: "filing",
+      subject: want.company,
+      expected: { date: String(f.date), form: f.form || want.form || null },
+    });
+  }
+  return claims;
+}
+
+// Mission 15: a shopping agent says an item can be bought now. The buyer's agent
+// only pays once stock, price and the store link are confirmed.
+function splitCheckout(order, work) {
+  const item = order.item || work.item;
+  const store = work.store || order.store || null;
+  const at = store ? ` at ${store}` : "";
+  const claims = [];
+
+  if (typeof work.inStock === "boolean") {
+    claims.push({
+      id: "stock",
+      text: `${item} is ${work.inStock ? "in stock" : "out of stock"}${at}.`,
+      required: true,
+      kind: "in_stock",
+      subject: item,
+      expected: { inStock: work.inStock, store },
+    });
+    if (!work.inStock) claims.push(orderTerm("term:in-stock", `The order needs ${item} in stock; the seller reports it is not.`, false));
+  } else {
+    claims.push(missing("stock", `whether ${item} is in stock`));
+  }
+
+  if (typeof work.priceUsd === "number") {
+    claims.push({
+      id: "price",
+      text: `${item} costs $${work.priceUsd}${at}.`,
+      required: true,
+      kind: "shelf_price",
+      subject: item,
+      expected: { priceUsd: work.priceUsd, tolerancePct: Number(order.tolerancePct ?? 3), store },
+    });
+    if (typeof order.maxPriceUsd === "number") {
+      const ok = work.priceUsd <= order.maxPriceUsd;
+      claims.push(
+        orderTerm("term:price-cap", `The price $${work.priceUsd} is ${ok ? "at or under" : "over"} the buyer's cap of $${order.maxPriceUsd}.`, ok)
+      );
+    }
+  } else {
+    claims.push(missing("price", `a price for ${item}`));
+  }
+
+  if (work.url) {
+    claims.push({
+      id: "url",
+      text: `The checkout link ${work.url} is safe.`,
+      required: true,
+      kind: "url_safe",
+      subject: work.url,
+      expected: { safe: true },
+    });
+  } else if (order.requireUrl !== false) {
+    claims.push(missing("url", "a checkout link"));
+  }
+  return claims;
+}
+
 function splitResearch(order, work) {
   const items = Array.isArray(work.claims) ? work.claims : [];
   const claims = items.map((c, i) => {
@@ -135,6 +228,8 @@ export function splitByRules(order, deliverable) {
   const type = orderType(order);
   if (work && type === "due_diligence") return splitDueDiligence(order, work);
   if (work && type === "price_report") return splitPriceReport(order, work);
+  if (work && type === "market_brief") return splitMarketBrief(order, work);
+  if (work && type === "checkout") return splitCheckout(order, work);
   if (work && (type === "research" || Array.isArray(work.claims))) return splitResearch(order, work);
   return [
     {
@@ -153,6 +248,10 @@ kind is one of:
 - "sanctions": whether a person or company is on a sanctions list. subject = name. expected = {"match": boolean}
 - "stock_price": a US stock price. subject = ticker. expected = {"priceUsd": number, "tolerancePct": 2}
 - "crypto_price": a crypto price in USD. subject = coin name. expected = {"priceUsd": number, "tolerancePct": 2}
+- "filing": a company's latest regulatory filing. subject = company. expected = {"date": "YYYY-MM-DD", "form": string|null}
+- "in_stock": whether an item is in stock. subject = item. expected = {"inStock": boolean, "store": string|null}
+- "shelf_price": a store's price for an item. subject = item. expected = {"priceUsd": number, "tolerancePct": 3, "store": string|null}
+- "url_safe": whether a link is safe to use. subject = the URL. expected = {"safe": boolean}
 - "fact": any other checkable statement. subject = the statement. expected = {}
 - "missing": something the order asked for that the work does not contain. expected = {}
 required is true when the order asked for it or the work's value depends on it.

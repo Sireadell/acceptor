@@ -1,0 +1,22 @@
+{
+  "mission": "15 Consumer Automation",
+  "about": "A shopping agent says an item can be bought now. The buyer's agent pays it only once stock, price and the checkout link are confirmed.",
+  "order": { "type": "checkout", "item": "Nintendo Switch 2", "maxPriceUsd": 500, "tolerancePct": 3 },
+  "deliverable": {
+    "item": "Nintendo Switch 2",
+    "store": "Best Buy",
+    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=nintendo+switch+2",
+    "priceUsd": 449.99,
+    "inStock": true
+  },
+  "break": {
+    "why": "The seller quotes a price over the buyer's cap. Expected verdict: REJECT, with no paid check needed for that term.",
+    "deliverable": {
+      "item": "Nintendo Switch 2",
+      "store": "Best Buy",
+      "url": "https://www.bestbuy.com/site/searchpage.jsp?st=nintendo+switch+2",
+      "priceUsd": 549.99,
+      "inStock": true
+    }
+  }
+}

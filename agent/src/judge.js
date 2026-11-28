@@ -28,9 +28,22 @@ function normaliseCheck(name, c) {
   };
 }
 
+// Terms of the order itself (for example "price at or under the cap") are
+// settled from the order and the work alone: no purchase, no cost.
+export const orderTermsChecker = {
+  name: "order-terms",
+  canCheck: (claim) => claim.kind === "order_term" && typeof claim.expected?.ok === "boolean",
+  check: async (claim) => ({
+    source: "order-terms",
+    priceUsd: 0,
+    supports: claim.expected.ok,
+    receipt: { mode: "local", note: "Checked against the order's own terms, no outside call." },
+  }),
+};
+
 export async function judgeJob({ jobId, rail, order, deliverable }, { checkers = [], telegraph, splitter } = {}) {
   const startedAt = new Date().toISOString();
-  const builtIn = telegraph === false ? [] : [telegraph || telegraphChecker()];
+  const builtIn = [orderTermsChecker, ...(telegraph === false ? [] : [telegraph || telegraphChecker()])];
   const all = [...builtIn, ...checkers.filter((c) => c && c !== telegraph)];
 
   const split = await splitClaims(order ?? {}, deliverable, splitter ? { splitter } : {});
@@ -73,7 +86,12 @@ export async function judgeJob({ jobId, rail, order, deliverable }, { checkers =
   // The account balance after the last live ask, next to what the receipts add
   // up to. Numbers as the balance call gave them; a gap is shown, not explained.
   const lastAccount = claims.flatMap((c) => c.checks).map((c) => c.receipt?.accountAfter).filter(Boolean).pop() || null;
-  const modes = new Set(claims.flatMap((c) => c.checks).map((c) => (c.receipt?.mode === "recorded" ? "recorded" : "live")));
+  const modes = new Set(
+    claims
+      .flatMap((c) => c.checks)
+      .filter((c) => c.receipt?.mode !== "local")
+      .map((c) => (c.receipt?.mode === "recorded" ? "recorded" : "live"))
+  );
   const evidence = modes.size === 0 ? "none" : modes.size === 2 ? "mixed" : [...modes][0];
 
   return {

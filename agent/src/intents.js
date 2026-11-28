@@ -16,6 +16,10 @@ export const INTENTS = {
   CRYPTO_PRICE_USD: "CRYPTO_PRICE_USD",
   QUESTION_ANSWERING: "QUESTION_ANSWERING_GENERAL",
   WEB_SEARCH: "WEB_SEARCH_GENERAL",
+  REGULATORY_FILING_MONITOR: "REGULATORY_FILING_MONITOR_GENERAL",
+  SKU_IN_STOCK: "SKU_IN_STOCK_GENERAL",
+  LIVE_SHELF_PRICE: "LIVE_SHELF_PRICE_GENERAL",
+  URL_SAFE: "URL_SAFE_GENERAL",
 };
 
 // claim.kind -> intent + question
@@ -48,6 +52,23 @@ const ROUTES = {
   crypto_price: (c) => ({
     intent: INTENTS.CRYPTO_PRICE_USD,
     question: `What is the current price of ${c.subject} in US dollars?`,
+  }),
+  // Filing claims ask what the company filed, not whether the seller's filing exists.
+  filing: (c) => ({
+    intent: INTENTS.REGULATORY_FILING_MONITOR,
+    question: `What is the most recent ${c.expected?.form || "regulatory"} filing by ${c.subject}, and on what date was it filed?`,
+  }),
+  in_stock: (c) => ({
+    intent: INTENTS.SKU_IN_STOCK,
+    question: `Is "${c.subject}" in stock right now${c.expected?.store ? ` at ${c.expected.store}` : ""}?`,
+  }),
+  shelf_price: (c) => ({
+    intent: INTENTS.LIVE_SHELF_PRICE,
+    question: `What is the current price of "${c.subject}"${c.expected?.store ? ` at ${c.expected.store}` : ""} in US dollars?`,
+  }),
+  url_safe: (c) => ({
+    intent: INTENTS.URL_SAFE,
+    question: `Is this URL safe to visit and buy from: ${c.subject}`,
   }),
   fact: (c) => ({
     intent: INTENTS.QUESTION_ANSWERING,

@@ -163,7 +163,51 @@ export function compareYesNo(_claim, text) {
   return null;
 }
 
+// Stock: the answer's own in_stock flag wins over text. "out of stock" is read
+// before "in stock" because the first contains the second.
+export function compareInStock(claim, text, raw) {
+  let inStock = rawField(raw, ["in_stock", "inStock", "available", "is_available"]);
+  if (typeof inStock !== "boolean") {
+    const t = lower(text);
+    if (/\b(out of stock|sold out|unavailable|not (in stock|available)|backorder(ed)?)\b/.test(t)) inStock = false;
+    else if (/\b(in stock|available( now)?|ships (today|now))\b/.test(t)) inStock = true;
+  }
+  if (typeof inStock !== "boolean") return null;
+  return inStock === (claim.expected?.inStock !== false);
+}
+
+// URL safety: a seller saying "safe" is backed only by a clear safe verdict.
+export function compareUrlSafe(claim, text, raw) {
+  let safe = rawField(raw, ["safe", "is_safe"]);
+  if (typeof safe !== "boolean") {
+    const verdict = lower(rawField(raw, ["verdict", "label", "status"]));
+    const t = verdict || lower(text);
+    if (/\b(unsafe|malicious|phishing|malware|suspicious|dangerous|not safe)\b/.test(t)) safe = false;
+    else if (/\b(safe|clean|benign|harmless)\b/.test(t)) safe = true;
+  }
+  if (typeof safe !== "boolean") return null;
+  return safe === (claim.expected?.safe !== false);
+}
+
+// Filing: the claimed filing date must match the latest one the monitor finds.
+// A form type, when both sides name one, must match too.
+export function compareFiling(claim, text, raw) {
+  const exp = claim.expected || {};
+  if (!exp.date) return null;
+  const rawDate = rawField(raw, ["filing_date", "filed_at", "filedAt", "latest_filing_date", "date"]);
+  const dates = String(rawDate ?? text ?? "").match(/\b\d{4}-\d{2}-\d{2}\b/g);
+  if (!dates || dates.length === 0) return null;
+  const form = rawField(raw, ["form", "form_type", "filing_type"]);
+  const squash = (s) => lower(s).replace(/[\s-]/g, "");
+  if (exp.form && typeof form === "string" && form.trim() && squash(form) !== squash(exp.form)) return false;
+  return rawDate ? dates[0] === String(exp.date) : dates.includes(String(exp.date));
+}
+
 const BY_KIND = {
+  filing: compareFiling,
+  in_stock: compareInStock,
+  shelf_price: comparePrice,
+  url_safe: compareUrlSafe,
   registration: compareRegistration,
   sanctions: compareSanctions,
   stock_price: comparePrice,
