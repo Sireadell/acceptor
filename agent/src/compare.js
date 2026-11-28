@@ -214,6 +214,7 @@ const BY_KIND = {
   crypto_price: comparePrice,
   fact: compareYesNo,
   web_fact: compareYesNo,
+  evidence: compareYesNo,
 };
 
 export function supportsClaim(claim, text, raw) {

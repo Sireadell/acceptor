@@ -6,10 +6,11 @@
 //      OWN_JOB_CONTRACT (for --rail own), TELEGRAPH_LIVE=1 to buy live checks.
 // A job that already has a receipt file is skipped, so restarts are safe.
 
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { clients, railConfig, findSubmitted, findFunded, readJob } from "./chain.js";
-import { settleJob, receiptPath, declineIfTooSmall } from "./settle.js";
+import { settleJob, receiptPath, declineIfTooSmall, reconsiderHeld } from "./settle.js";
+import { APPEALS_DIR } from "./appeal.js";
 
 function args(argv) {
   const out = { rail: "virtuals", once: false, dryRun: false, fromBlock: null, intervalMs: 4000 };
@@ -57,7 +58,22 @@ export async function scanOnce({ rail, cfg, publicClient, walletClient, judge, f
     log(`job ${s.jobId}: receipt ${path}`);
     settled.push(receipt);
   }
-  return [...declined, ...settled];
+  // Seller appeals on held jobs, decided before any refund can be claimed.
+  const appealed = [];
+  const files = existsSync(APPEALS_DIR) ? readdirSync(APPEALS_DIR).filter((f) => f.startsWith(`${rail}-`) && f.endsWith(".json")) : [];
+  for (const f of files) {
+    const jobId = f.slice(rail.length + 1, -5);
+    const out = await reconsiderHeld({ rail, cfg, jobId, publicClient, walletClient }, { dryRun, checker: checkers.find((c) => c.name === "telegraph") });
+    if (!out) continue;
+    if (out.refused) {
+      log(`job ${jobId}: appeal refused | ${out.refused}`);
+      continue;
+    }
+    log(`job ${jobId}: after appeal ${out.receipt.verdict} | ${out.receipt.reason}`);
+    log(`job ${jobId}: settlement ${out.receipt.settlement.action} ${out.receipt.settlement.state}${out.receipt.settlement.tx ? ` ${out.receipt.settlement.tx}` : ""}`);
+    appealed.push(out.receipt);
+  }
+  return [...declined, ...settled, ...appealed];
 }
 
 export async function main(argv = process.argv.slice(2), { checkers = [] } = {}) {

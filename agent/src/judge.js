@@ -41,7 +41,11 @@ export const orderTermsChecker = {
   }),
 };
 
-export async function judgeJob({ jobId, rail, order, deliverable }, { checkers = [], telegraph, splitter } = {}) {
+// Claims worth a second source: nothing settled them, or the answer was partial.
+// A disputed claim already has two answers that disagree, so it stays held.
+const SECOND_SOURCE_FOR = new Set(["unchecked", "partial"]);
+
+export async function judgeJob({ jobId, rail, order, deliverable }, { checkers = [], telegraph, splitter, secondSource } = {}) {
   const startedAt = new Date().toISOString();
   const builtIn = [orderTermsChecker, ...(telegraph === false ? [] : [telegraph || telegraphChecker()])];
   const all = [...builtIn, ...checkers.filter((c) => c && c !== telegraph)];
@@ -72,6 +76,35 @@ export async function judgeJob({ jobId, rail, order, deliverable }, { checkers =
     const out = { ...claim, checks };
     out.status = claimStatus(out);
     claims.push(out);
+  }
+
+  // Second source, before any hold: a required claim the first answers left
+  // unsettled is asked once more, of the best miner not yet asked.
+  if (secondSource !== false) {
+    for (const out of claims) {
+      if (!out.required || out.missing || !SECOND_SOURCE_FOR.has(out.status)) continue;
+      const exclude = out.checks.flatMap((c) => [c.receipt?.minerName, c.receipt?.minerId, c.receipt?.secondSource?.slug]).filter(Boolean);
+      for (const checker of all) {
+        if (typeof checker.recheck !== "function") continue;
+        let can = false;
+        try {
+          can = Boolean(checker.canCheck(out));
+        } catch {
+          can = false;
+        }
+        if (!can) continue;
+        let second;
+        try {
+          second = await checker.recheck(out, { exclude });
+        } catch (err) {
+          second = { supports: null, receipt: { error: "CHECKER_FAILED", note: err.message } };
+        }
+        if (!second) continue;
+        out.checks.push({ ...normaliseCheck(checker.name, second), secondSource: true });
+        out.secondSourceAsked = true;
+      }
+      out.status = claimStatus(out);
+    }
   }
 
   const { verdict, reason } = decide(claims);

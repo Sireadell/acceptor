@@ -16,7 +16,10 @@ export function claimStatus(claim) {
   const yes = votes.filter((v) => v).length;
   const no = votes.length - yes;
   if (yes > 0 && no > 0) return "disputed";
-  if (checks.some((c) => c.partial)) return "partial";
+  // A partial answer cannot settle a claim, but a complete one from a second
+  // source can: only complete answers count as votes once one exists.
+  const whole = checks.filter((c) => !c.partial && (c.supports === true || c.supports === false));
+  if (checks.some((c) => c.partial) && whole.length === 0) return "partial";
   if (no > 0) return "contradicted";
   if (yes > 0) return "supported";
   return "unchecked";

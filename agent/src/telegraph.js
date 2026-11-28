@@ -209,6 +209,28 @@ export async function askWithWallet(query, { intent, params, fetchFn = fetch, ac
   return { body, receipt: paymentReceipt(res), mode: "wallet", payer: account.address };
 }
 
+// Named-miner ask (key mode): one miner we choose, no routing. Same route as
+// `anjoman.mjs miner <slug>` in telegraph-mcp. A slug is sent rather than an id,
+// since an id can be refused as ambiguous (409). Used only for the second source.
+export async function askNamed(miner, query, { intent, params, fetchFn = fetch, key = apiKey(), timeoutMs = TIMEOUT_MS } = {}) {
+  if (!key) throw new EngineError("PAYMENT_NOT_CONFIGURED", "TELEGRAPH_API_KEY is not set, so a named miner cannot be asked.", 503);
+  let res;
+  try {
+    res = await fetchFn(`${BACKEND_URL}/engine/ask/${encodeURIComponent(miner)}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ query, ...(intent ? { intent } : {}), ...(intent && params ? { params } : {}) }),
+      signal: withTimeout(timeoutMs),
+    });
+  } catch (err) {
+    throw new EngineError(err.name === "TimeoutError" ? "ENGINE_TIMEOUT" : "ENGINE_NETWORK_ERROR", `Could not reach Telegraph: ${err.message}`);
+  }
+  const body = await readBody(res);
+  if (!res.ok) throw refusal(res.status, body, `/engine/ask/${miner}`);
+  const node = body && typeof body.result === "object" && body.result !== null ? body.result : { result: body?.result };
+  return { body: node, receipt: body?.receipt ?? null, mode: "key" };
+}
+
 export async function ask(query, opts = {}) {
   const mode = opts.mode || payMode();
   if (mode === "key") return askWithKey(query, opts);

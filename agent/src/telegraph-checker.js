@@ -14,7 +14,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { routeClaim } from "./intents.js";
 import { explainClaim } from "./compare.js";
-import { ask, extractAnswer, readFulfillment, payMode, accountBalance, EngineError } from "./telegraph.js";
+import { ask, askNamed, extractAnswer, readFulfillment, payMode, accountBalance, EngineError } from "./telegraph.js";
+import { nextBestProvider } from "./providers.js";
 import { askModel, modelReady } from "./anthropic.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -23,6 +24,11 @@ const DEFAULT_PRICE_USD = 0.01;
 
 export function fixtureKey(intent, question) {
   return `${intent}|${String(question).toLowerCase().replace(/\s+/g, " ").trim()}`;
+}
+
+// Second-source answers are saved apart from routed ones: same question, one named miner.
+export function secondFixtureKey(intent, question) {
+  return `second|${fixtureKey(intent, question)}`;
 }
 
 function loadFixtures(path) {
@@ -81,24 +87,30 @@ export function telegraphChecker(opts = {}) {
     return { supports, gradedBy, matchNote };
   }
 
-  async function checkLive(claim, route) {
+  // named: { slug, rank, score, epoch } asks that one miner (second source);
+  // without it the node routes the question as usual.
+  async function checkLive(claim, route, named = null) {
     const at = new Date().toISOString();
-    const mode = opts.mode || payMode();
+    const mode = named ? "key" : opts.mode || payMode();
+    const tag = named ? { secondSource: named } : {};
     try {
-      const { body, receipt: payReceipt, payer } = await ask(route.question, {
-        mode,
-        fetchFn: opts.fetchFn,
-        ...(route.params || opts.sendIntent ? { intent: route.intent } : {}),
-        ...(route.params ? { params: route.params } : {}),
-      });
+      const { body, receipt: payReceipt, payer } = named
+        ? await askNamed(named.slug, route.question, { fetchFn: opts.fetchFn, intent: route.intent, ...(route.params ? { params: route.params } : {}) })
+        : await ask(route.question, {
+            mode,
+            fetchFn: opts.fetchFn,
+            ...(route.params || opts.sendIntent ? { intent: route.intent } : {}),
+            ...(route.params ? { params: route.params } : {}),
+          });
       const { text, raw } = extractAnswer(body.result);
       const { supports, gradedBy, matchNote } = await judgeAnswer(claim, text, raw);
       const fulfillment = readFulfillment(body, payReceipt);
       const priceUsd = fulfillment.priceUsd ?? DEFAULT_PRICE_USD;
       const account = mode === "key" ? await accountBalance({ fetchFn: opts.balanceFetchFn || opts.fetchFn }) : null;
       if (record) {
-        saveFixture(fixturesPath, fixtureKey(route.intent, route.question), {
+        saveFixture(fixturesPath, (named ? secondFixtureKey : fixtureKey)(route.intent, route.question), {
           origin: "live",
+          ...tag,
           recordedAt: at,
           payMode: mode,
           question: route.question,
@@ -122,12 +134,14 @@ export function telegraphChecker(opts = {}) {
         answer: text ?? (raw === null ? null : JSON.stringify(raw)),
         supports,
         ...flagsOf(fulfillment),
+        ...(named ? { secondSource: true } : {}),
         receipt: {
           mode: "live",
           payMode: mode,
           at,
           question: route.question,
           expectedIntent: route.intent,
+          ...tag,
           routedIntent: body.intent ?? null,
           intentMatched: body.intent ? body.intent === route.intent : null,
           minerId: body.miner_id ?? null,
@@ -148,12 +162,14 @@ export function telegraphChecker(opts = {}) {
         priceUsd: 0,
         answer: null,
         supports: null,
+        ...(named ? { secondSource: true } : {}),
         receipt: {
           mode: "live",
           payMode: mode,
           at,
           question: route.question,
           expectedIntent: route.intent,
+          ...tag,
           error: err instanceof EngineError ? err.code : "ERROR",
           note: err.message,
         },
@@ -161,8 +177,9 @@ export function telegraphChecker(opts = {}) {
     }
   }
 
-  function checkRecorded(claim, route) {
-    const key = fixtureKey(route.intent, route.question);
+  // second = true replays a saved second-source answer instead of the routed one.
+  function checkRecorded(claim, route, second = false) {
+    const key = (second ? secondFixtureKey : fixtureKey)(route.intent, route.question);
     const entry = loadFixtures(fixturesPath).answers[key];
     if (!entry) {
       return {
@@ -171,16 +188,57 @@ export function telegraphChecker(opts = {}) {
         priceUsd: 0,
         answer: null,
         supports: null,
+        ...(second ? { secondSource: true } : {}),
         receipt: {
           mode: "recorded",
           found: false,
           question: route.question,
           expectedIntent: route.intent,
-          note: "No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one.",
+          ...(second ? { secondSource: null } : {}),
+          note: second
+            ? "No recorded second-source answer for this question. Run with TELEGRAPH_LIVE=1 to buy one."
+            : "No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one.",
         },
       };
     }
     return { entry, key };
+  }
+
+  async function replay(claim, route, second) {
+    const hit = checkRecorded(claim, route, second);
+    if (!hit.entry) return hit;
+    const { entry } = hit;
+    const body = entry.body || {};
+    const { text, raw } = extractAnswer(body.result);
+    const { supports, gradedBy, matchNote } = await judgeAnswer(claim, text, raw);
+    const fulfillment = readFulfillment(body, entry.paymentReceipt);
+    return {
+      source: "telegraph",
+      intent: body.intent || route.intent,
+      priceUsd: fulfillment.priceUsd ?? DEFAULT_PRICE_USD,
+      answer: text ?? (raw === null ? null : JSON.stringify(raw)),
+      supports,
+      ...flagsOf(fulfillment),
+      ...(second ? { secondSource: true } : {}),
+      receipt: {
+        mode: "recorded",
+        found: true,
+        origin: entry.origin || "unknown",
+        originNote: entry.note || null,
+        recordedAt: entry.recordedAt || null,
+        question: route.question,
+        expectedIntent: route.intent,
+        ...(second ? { secondSource: entry.secondSource ?? null } : {}),
+        routedIntent: body.intent ?? null,
+        minerName: body.miner_name ?? null,
+        signalHash: body.signal_hash ?? null,
+        payMode: entry.payMode ?? null,
+        fulfillment,
+        spentUsd: 0,
+        gradedBy,
+        matchNote,
+      },
+    };
   }
 
   return {
@@ -191,39 +249,32 @@ export function telegraphChecker(opts = {}) {
     async check(claim) {
       const route = routeClaim(claim);
       if (live) return checkLive(claim, route);
-
-      const hit = checkRecorded(claim, route);
-      if (!hit.entry) return hit;
-      const { entry } = hit;
-      const body = entry.body || {};
-      const { text, raw } = extractAnswer(body.result);
-      const { supports, gradedBy, matchNote } = await judgeAnswer(claim, text, raw);
-      const fulfillment = readFulfillment(body, entry.paymentReceipt);
-      return {
+      return replay(claim, route, false);
+    },
+    // Second source: ask the best-scoring miner not yet asked (never one of
+    // ours), once. No miner left, or any error, leaves the claim unsettled:
+    // never a pass.
+    async recheck(claim, { exclude = [] } = {}) {
+      const route = routeClaim(claim);
+      if (!route) return null;
+      if (!live) return replay(claim, route, true);
+      const unsettled = (note, error) => ({
         source: "telegraph",
-        intent: body.intent || route.intent,
-        priceUsd: fulfillment.priceUsd ?? DEFAULT_PRICE_USD,
-        answer: text ?? (raw === null ? null : JSON.stringify(raw)),
-        supports,
-        ...flagsOf(fulfillment),
-        receipt: {
-          mode: "recorded",
-          found: true,
-          origin: entry.origin || "unknown",
-          originNote: entry.note || null,
-          recordedAt: entry.recordedAt || null,
-          question: route.question,
-          expectedIntent: route.intent,
-          routedIntent: body.intent ?? null,
-          minerName: body.miner_name ?? null,
-          signalHash: body.signal_hash ?? null,
-          payMode: entry.payMode ?? null,
-          fulfillment,
-          spentUsd: 0,
-          gradedBy,
-          matchNote,
-        },
-      };
+        intent: route.intent,
+        priceUsd: 0,
+        answer: null,
+        supports: null,
+        secondSource: true,
+        receipt: { mode: "live", question: route.question, expectedIntent: route.intent, secondSource: null, ...(error ? { error } : {}), note },
+      });
+      let named;
+      try {
+        named = await (opts.nextBest || nextBestProvider)(route.intent, { exclude, ...(opts.scoresFetchFn ? { fetchFn: opts.scoresFetchFn } : {}) });
+      } catch (err) {
+        return unsettled(`Could not read miner rankings: ${err.message}`, "RANKING_UNAVAILABLE");
+      }
+      if (!named) return unsettled("No other scored miner on this intent to ask.");
+      return checkLive(claim, route, named);
     },
   };
 }

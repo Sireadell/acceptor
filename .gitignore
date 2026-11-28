@@ -21,3 +21,4 @@ contracts/broadcast/
 # Judge agent working output
 agent/receipts/
 agent/deliveries/
+agent/appeals/

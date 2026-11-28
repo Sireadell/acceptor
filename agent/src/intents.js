@@ -78,6 +78,11 @@ const ROUTES = {
     intent: INTENTS.WEB_SEARCH,
     question: `Search the web: is this statement true? Answer yes or no first, then one sentence why: ${c.text}`,
   }),
+  // Appeal evidence: the seller points at a public source; Telegraph reads it.
+  evidence: (c) => ({
+    intent: INTENTS.WEB_SEARCH,
+    question: `Open ${c.expected?.source} and say whether it shows this is true. Answer yes or no first, then one sentence why: ${c.subject}`,
+  }),
 };
 
 export function routeClaim(claim) {

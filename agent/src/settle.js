@@ -227,3 +227,48 @@ export async function settleJob(
   }
   return { receipt, path };
 }
+
+// A held job with a valid seller appeal is decided again before any refund can
+// be claimed. Returns null when there is nothing to do.
+export async function reconsiderHeld(
+  { rail, cfg, jobId, publicClient, walletClient },
+  { checker, dryRun = false, dir = RECEIPTS_DIR, appealsDir, now } = {}
+) {
+  const { loadAppeal, validateAppeal, rejudgeWithAppeal } = await import("./appeal.js");
+  const path = receiptPath(rail, jobId, dir);
+  if (!existsSync(path)) return null;
+  const held = JSON.parse(readFileSync(path, "utf8"));
+  if (held.verdict !== "HOLD" || held.appeal || held.appealRefused) return null;
+  const appeal = loadAppeal(rail, jobId, appealsDir);
+  if (!appeal) return null;
+
+  const valid = await validateAppeal(appeal, held, now ? { now } : {});
+  if (!valid.ok) {
+    held.appealRefused = { at: new Date().toISOString(), reason: valid.reason, signer: appeal.signer ?? null };
+    writeFileSync(path, JSON.stringify(held, null, 2) + "\n");
+    return { receipt: held, path, refused: valid.reason };
+  }
+  const job = await readJob(publicClient, cfg, jobId);
+  if (job.statusName !== "Submitted") return null;
+
+  const again = await rejudgeWithAppeal(held, appeal, { checker: checker || (await import("./telegraph-checker.js")).telegraphChecker() });
+  const { settlement: _old, receiptHash: _h, ...rest } = held;
+  const receipt = { ...rest, ...again, rejudgedAt: new Date().toISOString() };
+  receipt.receiptHash = receiptHash(receipt);
+  const action = receipt.verdict === "COMPLETE" ? "complete" : receipt.verdict === "REJECT" ? "reject" : null;
+  receipt.settlement = action
+    ? { action, state: dryRun ? "dry_run" : "pending", note: "Decided again after the seller's appeal." }
+    : { action: "hold", state: "no_call", note: "Still held after the appeal. The buyer can claim a full refund once the job expires and the grace hour passes." };
+  writeFileSync(path, JSON.stringify(receipt, null, 2) + "\n");
+  if (action && !dryRun) {
+    if (!walletClient) throw new Error("JUDGE_KEY is not set, so the judge cannot settle the appealed job.");
+    try {
+      const sent = await sendSettlement(publicClient, walletClient, cfg, { action, jobId, reasonHash: receipt.receiptHash });
+      receipt.settlement = { ...receipt.settlement, state: sent.status === "success" ? "settled" : "reverted", ...sent };
+    } catch (err) {
+      receipt.settlement = { ...receipt.settlement, state: "failed", note: err.shortMessage || err.message };
+    }
+    writeFileSync(path, JSON.stringify(receipt, null, 2) + "\n");
+  }
+  return { receipt, path };
+}
