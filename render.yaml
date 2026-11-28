@@ -1,0 +1,19 @@
+# Render blueprint for the public judge (ledger page, POST /judge, POST /mcp).
+# Free plan sleeps after 15 minutes idle; the first request after that is slow
+# (the measured cold start is in the README). No secrets are needed: the service
+# replays saved Telegraph answers, and a caller can pay for live checks with
+# their own key in the x-telegraph-key header.
+services:
+  - type: web
+    name: acceptor-judge
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm --prefix agent install --omit=dev && npm --prefix api install --omit=dev
+    startCommand: node api/src/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: ACCEPTOR_SPLITTER
+        value: rules

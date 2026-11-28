@@ -95,9 +95,10 @@ export function telegraphChecker(opts = {}) {
     const tag = named ? { secondSource: named } : {};
     try {
       const { body, receipt: payReceipt, payer } = named
-        ? await askNamed(named.slug, route.question, { fetchFn: opts.fetchFn, intent: route.intent, ...(route.params ? { params: route.params } : {}) })
+        ? await askNamed(named.slug, route.question, { fetchFn: opts.fetchFn, ...(opts.key ? { key: opts.key } : {}), intent: route.intent, ...(route.params ? { params: route.params } : {}) })
         : await ask(route.question, {
             mode,
+            ...(opts.key ? { key: opts.key } : {}),
             fetchFn: opts.fetchFn,
             ...(route.params || opts.sendIntent ? { intent: route.intent } : {}),
             ...(route.params ? { params: route.params } : {}),
@@ -106,7 +107,7 @@ export function telegraphChecker(opts = {}) {
       const { supports, gradedBy, matchNote } = await judgeAnswer(claim, text, raw);
       const fulfillment = readFulfillment(body, payReceipt);
       const priceUsd = fulfillment.priceUsd ?? DEFAULT_PRICE_USD;
-      const account = mode === "key" ? await accountBalance({ fetchFn: opts.balanceFetchFn || opts.fetchFn }) : null;
+      const account = mode === "key" ? await accountBalance({ fetchFn: opts.balanceFetchFn || opts.fetchFn, ...(opts.key ? { key: opts.key } : {}) }) : null;
       if (record) {
         saveFixture(fixturesPath, (named ? secondFixtureKey : fixtureKey)(route.intent, route.question), {
           origin: "live",

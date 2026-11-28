@@ -3,6 +3,29 @@
 import { judgeJob, telegraphChecker, coreKind } from './core.js';
 import { loadRegistry, makeChecker, describe } from './checkers.js';
 import { createStore } from './store.js';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const REPLAY_FILES = [path.resolve(here, '../../agent/fixtures/telegraph.json'), path.resolve(here, '../../eval/fixtures/telegraph.json')];
+
+// Replays saved Telegraph answers from every fixture file, first match wins.
+// A question with no saved answer comes back unsettled (never a pass).
+function replayChain(makers) {
+  const all = makers.map((m) => m());
+  const first = all[0];
+  const walk = (method) => async (claim, o) => {
+    let last = null;
+    for (const c of all) {
+      const r = await c[method](claim, o);
+      if (r && r.receipt?.found !== false) return r;
+      last = r;
+    }
+    return last;
+  };
+  return { name: first.name, canCheck: (c) => first.canCheck(c), check: walk('check'), recheck: walk('recheck') };
+}
 
 export const LIMITS = { fieldChars: 20000, jobIdChars: 128, railChars: 64 };
 
@@ -50,16 +73,24 @@ export function createService({ registry, store, extraCheckers = [] } = {}) {
   const outside = entries.map(makeChecker);
   const byName = new Map(entries.map((e) => [e.name, e]));
 
+  // Default: replay saved Telegraph answers, which costs nothing and lets nobody
+  // spend our account. A caller can pay for live checks with their own Telegraph
+  // (Anjoman) key, sent per request and never stored.
   let telegraph = null;
-  try { telegraph = telegraphChecker({}); } catch { telegraph = null; }
+  try {
+    telegraph = replayChain(REPLAY_FILES.filter((f) => existsSync(f)).map((f) => () => telegraphChecker({ live: false, fixturesPath: f, useModel: false })));
+  } catch { telegraph = null; }
 
-  function checkers() {
-    return [...(telegraph ? [telegraph] : []), ...outside, ...extraCheckers];
+  // The one Telegraph checker used for a request.
+  function telegraphFor(ctx = {}) {
+    return ctx.telegraphKey
+      ? telegraphChecker({ live: true, record: false, key: ctx.telegraphKey, mode: 'key', useModel: false })
+      : telegraph;
   }
 
-  async function judge(input) {
+  async function judge(input, ctx = {}) {
     const job = validate(input);
-    const result = await judgeJob(job, { checkers: checkers() });
+    const result = await judgeJob(job, { checkers: [...outside, ...extraCheckers], telegraph: telegraphFor(ctx) || false });
 
     // Make sure every check from an outside source carries its disclosure,
     // even if the judge core dropped extra fields.
@@ -84,6 +115,7 @@ export function createService({ registry, store, extraCheckers = [] } = {}) {
       id: receipts.newId(),
       createdAt: new Date().toISOString(),
       judgeCore: coreKind,
+      evidence: result.evidence ?? null,
       job,
       verdict: result.verdict,
       reason: result.reason,

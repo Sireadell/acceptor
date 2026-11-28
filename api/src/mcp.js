@@ -14,7 +14,8 @@ function asError(message) {
   return { isError: true, content: [{ type: 'text', text: message }] };
 }
 
-export function createMcpServer(service = createService()) {
+// ctx.telegraphKey: the caller's own Telegraph key, when they send one over HTTP.
+export function createMcpServer(service = createService(), ctx = {}) {
   const server = new McpServer({ name: 'acceptor', version: '0.1.0' });
 
   server.registerTool('judge_job', {
@@ -28,7 +29,7 @@ export function createMcpServer(service = createService()) {
     },
   }, async (args) => {
     try {
-      const receipt = await service.judge(args);
+      const receipt = await service.judge(args, ctx);
       return asText({ receiptId: receipt.id, ...receipt });
     } catch (err) {
       if (err instanceof InputError) return asError(err.message);
