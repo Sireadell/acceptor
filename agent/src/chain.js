@@ -20,6 +20,8 @@ export const JOB_SUBMITTED = parseAbiItem(
   "event JobSubmitted(uint256 indexed jobId, address indexed provider, bytes32 deliverable)"
 );
 
+export const JOB_FUNDED = parseAbiItem("event JobFunded(uint256 indexed jobId, address indexed client, uint256 amount)");
+
 const SETTLE_ABI = parseAbi([
   "function complete(uint256 jobId, bytes32 reason, bytes optParams)",
   "function reject(uint256 jobId, bytes32 reason, bytes optParams)",
@@ -131,6 +133,7 @@ export async function readJob(publicClient, cfg, jobId) {
     budget: j.budget.toString(),
     description: j.description,
     paymentToken: j.paymentToken ?? TEST_USDC,
+    hook: j.hook ?? null,
   };
 }
 
@@ -142,6 +145,17 @@ export async function findSubmitted(publicClient, cfg, { fromBlock, toBlock, ste
     for (const l of logs) {
       out.push({ jobId: l.args.jobId.toString(), provider: l.args.provider, deliverable: l.args.deliverable, block: l.blockNumber });
     }
+  }
+  return out;
+}
+
+// Funded jobs, so the judge can decline one before the seller starts work.
+export async function findFunded(publicClient, cfg, { fromBlock, toBlock, step = 2000n }) {
+  const out = [];
+  for (let start = fromBlock; start <= toBlock; start += step) {
+    const end = start + step - 1n > toBlock ? toBlock : start + step - 1n;
+    const logs = await publicClient.getLogs({ address: cfg.address, event: JOB_FUNDED, fromBlock: start, toBlock: end });
+    for (const l of logs) out.push({ jobId: l.args.jobId.toString(), client: l.args.client, amount: l.args.amount.toString(), block: l.blockNumber });
   }
   return out;
 }

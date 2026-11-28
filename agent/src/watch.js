@@ -8,8 +8,8 @@
 
 import { existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { clients, railConfig, findSubmitted, readJob } from "./chain.js";
-import { settleJob, receiptPath } from "./settle.js";
+import { clients, railConfig, findSubmitted, findFunded, readJob } from "./chain.js";
+import { settleJob, receiptPath, declineIfTooSmall } from "./settle.js";
 
 function args(argv) {
   const out = { rail: "virtuals", once: false, dryRun: false, fromBlock: null, intervalMs: 4000 };
@@ -27,6 +27,18 @@ function args(argv) {
 const fmt = (units) => (Number(units) / 1e6).toFixed(2);
 
 export async function scanOnce({ rail, cfg, publicClient, walletClient, judge, fromBlock, toBlock, dryRun, checkers, log = console.log }) {
+  const declined = [];
+  for (const f of await findFunded(publicClient, cfg, { fromBlock, toBlock })) {
+    if (existsSync(receiptPath(rail, f.jobId))) continue;
+    const job = await readJob(publicClient, cfg, f.jobId);
+    if (job.evaluator.toLowerCase() !== judge.toLowerCase()) continue;
+    const out = await declineIfTooSmall({ rail, cfg, jobId: f.jobId, publicClient, walletClient }, { dryRun });
+    if (!out) continue;
+    log(`job ${f.jobId}: DECLINED | ${out.receipt.reason}`);
+    log(`job ${f.jobId}: settlement reject ${out.receipt.settlement.state}${out.receipt.settlement.tx ? ` ${out.receipt.settlement.tx}` : ""}`);
+    declined.push(out.receipt);
+  }
+
   const submitted = await findSubmitted(publicClient, cfg, { fromBlock, toBlock });
   const settled = [];
   for (const s of submitted) {
@@ -45,7 +57,7 @@ export async function scanOnce({ rail, cfg, publicClient, walletClient, judge, f
     log(`job ${s.jobId}: receipt ${path}`);
     settled.push(receipt);
   }
-  return settled;
+  return [...declined, ...settled];
 }
 
 export async function main(argv = process.argv.slice(2), { checkers = [] } = {}) {

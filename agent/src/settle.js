@@ -16,6 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { keccak256, toBytes } from "viem";
 import { judgeJob } from "./judge.js";
+import { feeCheck, FEE_MODELS } from "./fees.js";
 import { readJob, sendSettlement } from "./chain.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -109,6 +110,61 @@ function heldForIntegrity(integrity) {
     spentUsd: 0,
     evidence: "none",
   };
+}
+
+// Which way the judge is paid on this job. Virtuals pays a share on approve only;
+// our contract pays a flat fee when the job uses FLAT_FEE_HOOK.
+export function feeModelFor(rail, job, flatHook = process.env.FLAT_FEE_HOOK) {
+  if (rail === "own" && flatHook && job.hook && job.hook.toLowerCase() === flatHook.toLowerCase()) return FEE_MODELS.flat;
+  return FEE_MODELS.percent;
+}
+
+// A funded job too small to pay for its own checks is declined at once: the
+// judge rejects it before the seller works, so the buyer is refunded in full and
+// the seller has lost nothing. Returns null when the job is worth judging.
+export async function declineIfTooSmall(
+  { rail, cfg, jobId, publicClient, walletClient },
+  { dryRun = false, dir = RECEIPTS_DIR } = {}
+) {
+  const job = await readJob(publicClient, cfg, jobId);
+  if (job.statusName !== "Funded") return null;
+  const model = feeModelFor(rail, job);
+  const budgetUsd = Number(job.budget) / 1e6;
+  const fee = feeCheck({ budgetUsd, model });
+  if (fee.ok) return null;
+
+  const receipt = {
+    version: 1,
+    rail,
+    chainId: await publicClient.getChainId(),
+    contract: cfg.address,
+    jobId: String(jobId),
+    job: { client: job.client, provider: job.provider, evaluator: job.evaluator, budget: job.budget, paymentToken: job.paymentToken, expiredAt: job.expiredAt, statusAtJudging: job.statusName },
+    verdict: "DECLINED",
+    reason: fee.reason,
+    fee: { model: model.name, ...fee },
+    claims: [],
+    costUsd: 0,
+    spentUsd: 0,
+    evidence: "none",
+    judgedAt: new Date().toISOString(),
+  };
+  receipt.receiptHash = receiptHash(receipt);
+  receipt.settlement = { action: "reject", state: dryRun ? "dry_run" : "pending", note: "Declined before work: the buyer is refunded in full." };
+  mkdirSync(dir, { recursive: true });
+  const path = receiptPath(rail, jobId, dir);
+  writeFileSync(path, JSON.stringify(receipt, null, 2) + "\n");
+  if (!dryRun) {
+    if (!walletClient) throw new Error("JUDGE_KEY is not set, so the judge cannot sign the decline.");
+    try {
+      const sent = await sendSettlement(publicClient, walletClient, cfg, { action: "reject", jobId, reasonHash: receipt.receiptHash });
+      receipt.settlement = { ...receipt.settlement, state: sent.status === "success" ? "settled" : "reverted", ...sent };
+    } catch (err) {
+      receipt.settlement = { ...receipt.settlement, state: "failed", note: err.shortMessage || err.message };
+    }
+    writeFileSync(path, JSON.stringify(receipt, null, 2) + "\n");
+  }
+  return { receipt, path };
 }
 
 export async function settleJob(

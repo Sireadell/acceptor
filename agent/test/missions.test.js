@@ -143,3 +143,12 @@ test("mission 10 scoreboard: cost per verified correct answer, wrong sellers not
   assert.equal(rows[1].correctShare, 0.5);
   assert.equal(rows[1].paidUsd, 1);
 });
+
+import { verdictSummary } from "../src/scoreboard.js";
+
+test("verdict summary: reject rate over judged jobs, declines counted apart", () => {
+  const s = verdictSummary([{ verdict: "COMPLETE" }, { verdict: "REJECT" }, { verdict: "HOLD" }, { verdict: "REJECT" }, { verdict: "DECLINED" }]);
+  assert.equal(s.judged, 4);
+  assert.equal(s.rejectRate, 0.5);
+  assert.equal(s.DECLINED, 1);
+});

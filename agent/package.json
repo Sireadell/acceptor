@@ -16,7 +16,9 @@
   },
   "scripts": {
     "test": "node --test",
-    "watch": "node src/watch.js"
+    "watch": "node src/watch.js",
+    "prices": "node src/fees.js",
+    "try-mission": "node src/try-mission.js"
   },
   "license": "MIT",
   "dependencies": {

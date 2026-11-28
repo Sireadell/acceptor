@@ -35,3 +35,18 @@ export function sellerScoreboard(jobs) {
     }))
     .sort((a, b) => (a.costPerVerifiedUsd ?? Infinity) - (b.costPerVerifiedUsd ?? Infinity) || (b.correctShare ?? 0) - (a.correctShare ?? 0));
 }
+
+// Verdict counts and the reject rate, published so anyone can see the judge is
+// not approving everything. Declines (fee too small) are counted apart: they
+// happen before any work and are not a judgement of the work.
+export function verdictSummary(results) {
+  const n = { COMPLETE: 0, REJECT: 0, HOLD: 0, DECLINED: 0 };
+  for (const r of results) if (r && n[r.verdict] !== undefined) n[r.verdict] += 1;
+  const judged = n.COMPLETE + n.REJECT + n.HOLD;
+  return {
+    ...n,
+    judged,
+    rejectRate: judged ? Number((n.REJECT / judged).toFixed(3)) : null,
+    holdRate: judged ? Number((n.HOLD / judged).toFixed(3)) : null,
+  };
+}
