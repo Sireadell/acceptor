@@ -58,6 +58,19 @@ async function gradeWithModel(claim, answer) {
   return null;
 }
 
+// Our own Telegraph miners never count as evidence for our own verdicts. If the
+// router hands a question to one anyway, the answer is kept in the receipt, marked
+// as ours, and the claim is left unsettled so a second source can decide.
+const OWN_MINER_IDS = new Set(["9002", "94217603", ...String(process.env.ACCEPTOR_OWN_MINER_IDS || "").split(",").filter(Boolean)]);
+const OWN_MINER_NAMES = /txlens|telegraph sentinel/i;
+export function isOwnMiner(body) {
+  return OWN_MINER_IDS.has(String(body?.miner_id ?? "")) || OWN_MINER_NAMES.test(String(body?.miner_name ?? ""));
+}
+function ownGuard(body, judged) {
+  if (!isOwnMiner(body)) return judged;
+  return { supports: null, gradedBy: judged.gradedBy, matchNote: `Answered by one of our own miners (${body.miner_name ?? body.miner_id}), which does not count as evidence.`, ownMiner: true };
+}
+
 function flagsOf(fulfillment) {
   return {
     partial: fulfillment.complete === false,
@@ -104,7 +117,9 @@ export function telegraphChecker(opts = {}) {
             ...(route.params ? { params: route.params } : {}),
           });
       const { text, raw } = extractAnswer(body.result);
-      const { supports, gradedBy, matchNote } = await judgeAnswer(claim, text, raw);
+      const judged = ownGuard(body, await judgeAnswer(claim, text, raw));
+      const { supports, gradedBy, matchNote } = judged;
+      const ownMiner = judged.ownMiner === true;
       const fulfillment = readFulfillment(body, payReceipt);
       const priceUsd = fulfillment.priceUsd ?? DEFAULT_PRICE_USD;
       const account = mode === "key" ? await accountBalance({ fetchFn: opts.balanceFetchFn || opts.fetchFn, ...(opts.key ? { key: opts.key } : {}) }) : null;
@@ -134,6 +149,7 @@ export function telegraphChecker(opts = {}) {
         priceUsd,
         answer: text ?? (raw === null ? null : JSON.stringify(raw)),
         supports,
+        ...(ownMiner ? { ownMiner: true } : {}),
         ...flagsOf(fulfillment),
         ...(named ? { secondSource: true } : {}),
         receipt: {
@@ -211,7 +227,9 @@ export function telegraphChecker(opts = {}) {
     const { entry } = hit;
     const body = entry.body || {};
     const { text, raw } = extractAnswer(body.result);
-    const { supports, gradedBy, matchNote } = await judgeAnswer(claim, text, raw);
+    const judged = ownGuard(body, await judgeAnswer(claim, text, raw));
+      const { supports, gradedBy, matchNote } = judged;
+      const ownMiner = judged.ownMiner === true;
     const fulfillment = readFulfillment(body, entry.paymentReceipt);
     return {
       source: "telegraph",
@@ -219,6 +237,7 @@ export function telegraphChecker(opts = {}) {
       priceUsd: fulfillment.priceUsd ?? DEFAULT_PRICE_USD,
       answer: text ?? (raw === null ? null : JSON.stringify(raw)),
       supports,
+      ...(ownMiner ? { ownMiner: true } : {}),
       ...flagsOf(fulfillment),
       ...(second ? { secondSource: true } : {}),
       receipt: {

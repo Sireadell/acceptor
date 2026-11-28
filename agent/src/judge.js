@@ -25,6 +25,7 @@ function normaliseCheck(name, c) {
     receipt: c?.receipt ?? null,
     ...(c?.partial ? { partial: true } : {}),
     ...(c?.conflict ? { conflict: true } : {}),
+    ...(c?.ownMiner ? { ownMiner: true } : {}),
   };
 }
 

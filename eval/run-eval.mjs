@@ -88,7 +88,7 @@ function evidenceText(acceptorResult) {
   const lines = [];
   for (const c of acceptorResult.claims) {
     if (c.kind === "order_term") continue;
-    const answers = c.checks.filter((k) => k.source === "telegraph" && k.answer).map((k) => `  - ${String(k.answer).replace(/\s+/g, " ").slice(0, 400)}`);
+    const answers = c.checks.filter((k) => k.source === "telegraph" && k.answer && !k.ownMiner).map((k) => `  - ${String(k.answer).replace(/\s+/g, " ").slice(0, 400)}`);
     lines.push(`Claim: ${c.text}${answers.length ? `\n${answers.join("\n")}` : "\n  - (no answer was bought for this claim)"}`);
   }
   return lines.join("\n");
@@ -233,6 +233,18 @@ async function main() {
 
   if (MODE === "record") {
     writeFileSync(ARMS_FILE, JSON.stringify({ model: JUDGE_MODEL, recordedAt: new Date().toISOString(), note: "Replies of the model arms. A saw order and work; B also saw the Telegraph answers Acceptor bought.", jobs: modelReplies }, null, 2) + "\n");
+  }
+  if (MODE !== "live" && LIMIT === Infinity) {
+    const summary = {
+      jobs: jobs.length,
+      good: t.sc.A.good,
+      bad: t.sc.A.bad,
+      model: JUDGE_MODEL,
+      snapshot: file.builtAt,
+      arms: Object.fromEntries(["A", "B", "C"].map((k) => [k, { badPaid: t.sc[k].badPaid, badStopped: t.sc[k].badStopped, goodPaid: t.sc[k].goodPaid, goodRefused: t.sc[k].goodRefused, goodHeld: t.sc[k].goodHeld, right: t.sc[k].right }])),
+      note: "All jobs and wallets are ours. True answers come from public records. The model arms use " + JUDGE_MODEL + ". See eval/results/RESULTS.md for every job and every miss.",
+    };
+    writeFileSync(join(HERE, "results", "summary.json"), JSON.stringify(summary, null, 2) + "\n");
   }
   if (MODE !== "live") writeFileSync(join(HERE, "results", "RESULTS.md"), body);
   else writeFileSync(join(HERE, "results", "LIVE.md"), body);
