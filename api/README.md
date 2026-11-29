@@ -10,7 +10,7 @@ Two ways to use Acceptor from your own app, plus a way to plug your own check in
 
 Needs Node 20 or newer.
 
-> Right now this runs on a stand-in judge (`src/stub-judge.js`) while the real one is finished in `agent/`. The stand-in splits the work into sentences and only uses the outside checks below. It buys no Telegraph checks. Every answer says which one ran: `"judgeCore": "stub"` or `"real"`. When `agent/src/judge.js` exists, it is picked up on its own.
+> The judge is the real one in `agent/` (`"judgeCore": "real"`). It splits the work into claims and checks each against Telegraph answers. Without a Telegraph key it replays saved answers and labels them "recorded"; with your own key in `x-telegraph-key` it buys live checks from your account. A public copy runs at https://acceptor-judge.onrender.com.
 
 ## Run it
 
@@ -24,48 +24,15 @@ It listens on port 8787. Set `PORT` to change it.
 
 ## Judge a job over HTTP
 
-This job says a payment went through on Base Sepolia, and gives the transaction. Acceptor looks the transaction up on Base's public node and decides.
+The buyer asked for Apple's price within 2%. The seller says $448, about 25% too high. Send the order and the delivered work as structured JSON. Free text needs a model key to split into claims, so without one it is held.
 
 ```bash
-curl -s -X POST http://localhost:8787/judge \
-  -H "content-type: application/json" \
-  -d '{"jobId":"demo-1","rail":"erc8183","order":"Pay the supplier 5 test USDC on Base Sepolia and send me the transaction hash.","deliverable":"Payment sent in transaction 0xedc4fef7b72210380cbfa2f1ca346db8a00f57b41227f5fc008a05f097dc76f4."}'
+curl -s -X POST http://localhost:8787/judge   -H "content-type: application/json"   -d '{"order":{"type":"market_brief","assets":[{"symbol":"AAPL","kind":"stock"},{"symbol":"BTC","name":"Bitcoin","kind":"crypto"}],"tolerancePct":2},"deliverable":{"prices":[{"symbol":"AAPL","priceUsd":448},{"symbol":"BTC","priceUsd":59400}]}}'
 ```
 
 On Windows PowerShell, type `curl.exe` instead of `curl` and put the body in a file: `curl.exe -s -X POST http://localhost:8787/judge -H "content-type: application/json" --data-binary "@job.json"`.
 
-What comes back (shortened):
-
-```json
-{
-  "receiptId": "rcpt_XgouloykYZty",
-  "receiptUrl": "/receipts/rcpt_XgouloykYZty",
-  "judgeCore": "stub",
-  "verdict": "COMPLETE",
-  "reason": "[stub judge] All 1 claims were checked and held up.",
-  "claims": [
-    {
-      "text": "Payment sent in transaction 0xedc4...76f4.",
-      "required": true,
-      "checks": [
-        {
-          "source": "base-sepolia-public-rpc",
-          "intent": "tx-status",
-          "priceUsd": 0,
-          "answer": "Transaction succeeded in block 64298472 on Base Sepolia.",
-          "supports": true,
-          "receipt": { "rpc": "https://sepolia.base.org", "blockNumber": 64298472, "status": "0x1" },
-          "outside": true,
-          "disclosure": "Outside check, not Telegraph. Read from Base's free public Base Sepolia node. ..."
-        }
-      ]
-    }
-  ],
-  "costUsd": 0,
-  "telegraphCostUsd": 0,
-  "outsideChecks": [{ "source": "base-sepolia-public-rpc", "disclosure": "Outside check, not Telegraph. ..." }]
-}
-```
+You get back `"verdict": "REJECT"` with one claim per asset, each check's Telegraph answer and price, and a receipt id. Change `448` to `358.5` and the verdict is `COMPLETE`. Without a Telegraph key the answers are replayed from saved ones and marked `"evidence": "recorded"`. More commands, all tested against the live copy, are in `JUDGE_GUIDE.md` at the top of this repo.
 
 The three verdicts:
 
