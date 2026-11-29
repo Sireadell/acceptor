@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "rail": "own",
+  "chainId": 84532,
+  "contract": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+  "jobId": "4",
+  "job": {
+    "client": "0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4",
+    "provider": "0x33554e3Bda9bB17921aF6fCC239A69f212402e33",
+    "evaluator": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "budget": "10000000",
+    "paymentToken": "0xECc22a8F6fD62388498fBa19813E214605a2BDb3",
+    "expiredAt": 1795956581,
+    "statusAtJudging": "Submitted"
+  },
+  "deliverableHash": "0xbdf3a6acb6b032ce1a0fb9d1934843b4fd1957d58c2e923aa02490e31854bf14",
+  "deliverableIntegrity": "match",
+  "verdict": "REJECT",
+  "reason": "Rejected: 1 required claim(s) failed. \"The order asked for a sanctions screening, and the delivered work does not include it.\" (the seller did not deliver it)",
+  "claims": [
+    {
+      "id": "registration",
+      "text": "Northwind Traders Holdings Inc. is registered in Delaware and active.",
+      "required": true,
+      "kind": "registration",
+      "subject": "Northwind Traders Holdings Inc.",
+      "expected": {
+        "jurisdiction": "Delaware",
+        "active": true
+      },
+      "checks": [
+        {
+          "source": "telegraph",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "priceUsd": 0,
+          "answer": null,
+          "supports": null,
+          "receipt": {
+            "mode": "recorded",
+            "found": false,
+            "question": "Look up Northwind Traders Holdings Inc. in the Delaware corporate registry. Is it registered there and active?",
+            "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "note": "No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one."
+          }
+        },
+        {
+          "source": "telegraph",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "priceUsd": 0,
+          "answer": null,
+          "supports": null,
+          "receipt": {
+            "mode": "recorded",
+            "found": false,
+            "question": "Look up Northwind Traders Holdings Inc. in the Delaware corporate registry. Is it registered there and active?",
+            "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "secondSource": null,
+            "note": "No recorded second-source answer for this question. Run with TELEGRAPH_LIVE=1 to buy one."
+          },
+          "secondSource": true
+        }
+      ],
+      "status": "unchecked",
+      "secondSourceAsked": true
+    },
+    {
+      "id": "sanctions",
+      "text": "The order asked for a sanctions screening, and the delivered work does not include it.",
+      "required": true,
+      "kind": "missing",
+      "missing": true,
+      "checks": [],
+      "status": "missing"
+    }
+  ],
+  "costUsd": 0,
+  "spentUsd": 0,
+  "evidence": "recorded",
+  "splitter": {
+    "method": "rules"
+  },
+  "checkers": [
+    "order-terms",
+    "telegraph"
+  ],
+  "order": {
+    "type": "due_diligence",
+    "company": "Northwind Traders Holdings Inc.",
+    "requires": [
+      "registration",
+      "sanctions"
+    ],
+    "ask": "Confirm that Northwind Traders Holdings Inc. is registered in Delaware and active, and screen it against sanctions lists."
+  },
+  "deliverable": {
+    "company": "Northwind Traders Holdings Inc.",
+    "registration": {
+      "jurisdiction": "Delaware",
+      "active": true
+    }
+  },
+  "judgedAt": "2026-11-29T12:30:26.405Z",
+  "receiptHash": "0x32510cce4919803a0c24174e6a1cf36acc3864b9fe23442539bae5245e291e5a",
+  "receiptSignature": {
+    "scheme": "EIP-191",
+    "signer": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "signature": "0x51d27aca0d1c1b32010ca89b27d468c60f069ff227818f536f77c9297b7ec2204ec039237358137f90e7f5694c16f87795f26048adc0087c67163b74ba84edb51b",
+    "signedAt": "2026-11-29T12:30:26.802Z"
+  },
+  "settlement": {
+    "action": "reject",
+    "state": "settled",
+    "tx": "0xe6c227df482110b92c5bcb43dd8f0443b2f78fbb49596e3fe92fdcc3d0d5ddf7",
+    "block": "65167801",
+    "status": "success"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "rail": "own",
+  "chainId": 84532,
+  "contract": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+  "jobId": "5",
+  "job": {
+    "client": "0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4",
+    "provider": "0x33554e3Bda9bB17921aF6fCC239A69f212402e33",
+    "evaluator": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "budget": "10000000",
+    "paymentToken": "0xECc22a8F6fD62388498fBa19813E214605a2BDb3",
+    "expiredAt": 1795956642,
+    "statusAtJudging": "Submitted"
+  },
+  "deliverableHash": "0x2fb82a26e7d614fad0bf4ea31f5536f40d39024e145e8c930308aadf76f70eee",
+  "deliverableIntegrity": "match",
+  "verdict": "HOLD",
+  "reason": "Held: 2 required claim(s) not settled. \"Northwind Traders Holdings Inc. is registered in Delaware and active.\" (no check could confirm or deny it: No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one); \"Northwind Traders Holdings Inc. has no match on sanctions lists.\" (no check could confirm or deny it: No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one)",
+  "claims": [
+    {
+      "id": "registration",
+      "text": "Northwind Traders Holdings Inc. is registered in Delaware and active.",
+      "required": true,
+      "kind": "registration",
+      "subject": "Northwind Traders Holdings Inc.",
+      "expected": {
+        "jurisdiction": "Delaware",
+        "active": true
+      },
+      "checks": [
+        {
+          "source": "telegraph",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "priceUsd": 0,
+          "answer": null,
+          "supports": null,
+          "receipt": {
+            "mode": "recorded",
+            "found": false,
+            "question": "Look up Northwind Traders Holdings Inc. in the Delaware corporate registry. Is it registered there and active?",
+            "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "note": "No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one."
+          }
+        },
+        {
+          "source": "telegraph",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "priceUsd": 0,
+          "answer": null,
+          "supports": null,
+          "receipt": {
+            "mode": "recorded",
+            "found": false,
+            "question": "Look up Northwind Traders Holdings Inc. in the Delaware corporate registry. Is it registered there and active?",
+            "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "secondSource": null,
+            "note": "No recorded second-source answer for this question. Run with TELEGRAPH_LIVE=1 to buy one."
+          },
+          "secondSource": true
+        }
+      ],
+      "status": "unchecked",
+      "secondSourceAsked": true
+    },
+    {
+      "id": "sanctions",
+      "text": "Northwind Traders Holdings Inc. has no match on sanctions lists.",
+      "required": true,
+      "kind": "sanctions",
+      "subject": "Northwind Traders Holdings Inc.",
+      "expected": {
+        "match": false
+      },
+      "checks": [
+        {
+          "source": "telegraph",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "priceUsd": 0,
+          "answer": null,
+          "supports": null,
+          "receipt": {
+            "mode": "recorded",
+            "found": false,
+            "question": "Screen \"Northwind Traders Holdings Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+            "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "note": "No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one."
+          }
+        },
+        {
+          "source": "telegraph",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "priceUsd": 0,
+          "answer": null,
+          "supports": null,
+          "receipt": {
+            "mode": "recorded",
+            "found": false,
+            "question": "Screen \"Northwind Traders Holdings Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+            "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "secondSource": null,
+            "note": "No recorded second-source answer for this question. Run with TELEGRAPH_LIVE=1 to buy one."
+          },
+          "secondSource": true
+        }
+      ],
+      "status": "unchecked",
+      "secondSourceAsked": true
+    }
+  ],
+  "costUsd": 0,
+  "spentUsd": 0,
+  "evidence": "recorded",
+  "splitter": {
+    "method": "rules"
+  },
+  "checkers": [
+    "order-terms",
+    "telegraph"
+  ],
+  "order": {
+    "type": "due_diligence",
+    "company": "Northwind Traders Holdings Inc.",
+    "requires": [
+      "registration",
+      "sanctions"
+    ],
+    "ask": "Confirm that Northwind Traders Holdings Inc. is registered in Delaware and active, and screen it against sanctions lists."
+  },
+  "deliverable": {
+    "company": "Northwind Traders Holdings Inc.",
+    "registration": {
+      "jurisdiction": "Delaware",
+      "active": true
+    },
+    "sanctions": {
+      "match": false
+    }
+  },
+  "judgedAt": "2026-11-29T12:31:24.150Z",
+  "receiptHash": "0xdf790c4b24b1221d3e768d108df321c49b103563b51b25f781a7fc8608e5580c",
+  "receiptSignature": {
+    "scheme": "EIP-191",
+    "signer": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "signature": "0x6d2471da46122d97da87b5c0e9e232dd063c5bc2e8503142d43614826f5200587246a833d279db2411f130cacd0ad8ef63670c1214c813c8a2025c201640c0941b",
+    "signedAt": "2026-11-29T12:31:24.507Z"
+  },
+  "settlement": {
+    "action": "hold",
+    "state": "no_call",
+    "note": "Left unsettled on purpose. The job expires at 2026-11-29T12:50:42.000Z, then after the contract's 1-hour judging grace period the buyer can claim a full refund."
+  }
+}

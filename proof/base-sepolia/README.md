@@ -7,6 +7,8 @@ All wallets here are ours: buyer 0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4, sel
 | Ours (ERC-8183 + flat fee hook) | 1 | COMPLETE | [complete](https://sepolia.basescan.org/tx/0x07ac7cee783bdd4c6fa5835717c6c707eab90a75b180f2e651f2d0aa9f7d9168) | receipts/own-1.json |
 | Ours (ERC-8183 + flat fee hook) | 2 | REJECT | [reject](https://sepolia.basescan.org/tx/0xdd3fd1fb3cb75f155fe88dcc02b372eae48d39c33fb79afe9f01e9d9c1cb5908) | receipts/own-2.json |
 | Ours (ERC-8183 + flat fee hook) | 3 | HOLD | no call, refund after expiry | receipts/own-3.json |
+| Ours (ERC-8183 + flat fee hook) | 4 | REJECT (a required part was never delivered) | [reject](https://sepolia.basescan.org/tx/0xe6c227df482110b92c5bcb43dd8f0443b2f78fbb49596e3fe92fdcc3d0d5ddf7) | receipts/own-4.json |
+| Ours (ERC-8183 + flat fee hook) | 5 | HOLD (no saved answer for either claim) | no call, refund after expiry | receipts/own-5.json |
 | Virtuals ACP | 485 | COMPLETE | [complete](https://sepolia.basescan.org/tx/0x0bf795b92d6cf469e53bb9824a1fd724c040a35ef431b0a5732bb6f0e1faa1d2) | receipts/virtuals-485.json |
 | Virtuals ACP | 486 | REJECT | [reject](https://sepolia.basescan.org/tx/0x7a56882ae5933a46ed71f317575105f657937f562faf199a61eaf3cc1b216dd3) | receipts/virtuals-486.json |
 | Virtuals ACP | 487 | HOLD | no call, refund after expiry | receipts/virtuals-487.json |
@@ -15,4 +17,4 @@ Contracts: ours 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92 (reused qntx ERC-8183
 
 Each settlement sends the receipt hash as its reason. Opening and submit transactions: see jobs.log.
 
-Note on the two HOLD rows (own job 3, Virtuals job 487): both delivered work with a required part left out. They were judged under the first rule, which held such jobs. Today Acceptor refuses them, because an appeal cannot add a missing part and waiting only delays the buyer's refund. A HOLD is now used when the evidence is thin or the sources disagree. These two jobs are shown as they happened; they were not re-run.
+Note on the two HOLD rows (own job 3, Virtuals job 487): both delivered work with a required part left out. They were judged under the first rule, which held such jobs. Today Acceptor refuses them, because an appeal cannot add a missing part and waiting only delays the buyer's refund. A HOLD is now used when the evidence is thin or the sources disagree. These two jobs are shown as they happened. Own job 4 is the same kind of job run under today's rule, and it is refused at once. Own job 5 is a HOLD under today's rule: the work looked complete, but this run replays saved answers and had none for that company, so it moved no money. A fresh hold like job 5 refunds the buyer one hour after it expires.
