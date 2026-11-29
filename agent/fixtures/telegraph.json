@@ -15654,6 +15654,670 @@
         "effectiveBalanceUsd": 2.85,
         "unbilledUsd": 0.1
       }
+    },
+    "WEB_SEARCH_GENERAL|open https://bitcoin.org/bitcoin.pdf and say whether it shows this is true. answer yes or no first, then one sentence why: the bitcoin white paper was published under the name satoshi nakamoto.": {
+      "origin": "live",
+      "recordedAt": "2026-11-28T21:57:14.999Z",
+      "payMode": "key",
+      "question": "Open https://bitcoin.org/bitcoin.pdf and say whether it shows this is true. Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "782430",
+        "miner_name": "ZK Source Record Verification",
+        "endpoint": "/verify",
+        "result": {
+          "verdict": "Inconclusive",
+          "confidence": null,
+          "answer": "Inconclusive. No complete supported source claim was supplied. Provide a DOI or supported HTTPS source link, an explicit JSON metadata/transcription claim, or a complete sentence stating that the article/document at a source URL is titled a quoted title, or that the official document was published on an ISO date or contains a quoted passage. Broader prose, scientific truth and legal compliance have not been verified.",
+          "evidence": null
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "verdict": "ok",
+          "confidence": "missing",
+          "answer": "ok",
+          "evidence": "missing"
+        },
+        "input": {
+          "content": "Open https://bitcoin.org/bitcoin.pdf"
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 220,
+        "timestamp": "2026-11-28T21:57:27.389319042Z",
+        "reasoning": "The user wants to verify content, and the intent has been classified as CONTENT_VERIFICATION_GENERAL. The ZK Source Record Verification miner has an endpoint '/verify' that serves this intent. The endpoint accepts a 'content' parameter, which is populated with the verbatim content provided in the <PARAMS> tag.",
+        "intent": "CONTENT_VERIFICATION_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x58f18a2426b4c64bc2ddb0580e8960a44faf86a7c911728a8e9f04b3c8dc95f6",
+        "warnings": [
+          "The response does not include: Open https://bitcoin.org/bitcoin.pdf and say whether it shows this is true. Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto."
+        ],
+        "payments": [
+          {
+            "miner": "zk-cvrecords",
+            "intent": "CONTENT_VERIFICATION_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0x18ced11092e5aef0174ebe422f2efd8a28b0db8c5084c1b087ab51c5ebb2cebe"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "zk-cvrecords",
+            "intent": "CONTENT_VERIFICATION_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Inconclusive. No complete supported source claim was supplied. Provide a DOI or supported HTTPS source link, an explicit JSON metadata/transcription claim, or a complete sentence stating that the article/document at a source URL is titled a...",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "Inconclusive. No complete supported source claim was supplied. Provide a DOI or supported HTTPS source link, an explicit JSON metadata/transcription claim, or a complete sentence stating that the article/document at a source URL is titled a quoted title, or that the official document was published on an ISO date or contains a quoted passage. Broader prose, scientific truth and legal compliance have not been verified."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:57:27.385Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "type": "date",
+              "value": "2026-11-28T21:57:27.385Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CONTENT_VERIFICATION_GENERAL",
+              "name": "intent",
+              "path": "$.intent",
+              "type": "string",
+              "value": "CONTENT_VERIFICATION_GENERAL"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "public-records-v9-calendar-date-equivalence",
+              "name": "retrieval_version",
+              "path": "$.retrieval_version",
+              "type": "string",
+              "value": "public-records-v9-calendar-date-equivalence"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Source identification and explicit bibliographic or Federal Register metadata/transcription claims only; not general scientific truth or legal compliance.",
+              "name": "scope",
+              "path": "$.scope",
+              "type": "string",
+              "value": "Source identification and explicit bibliographic or Federal Register metadata/transcription claims only; not general scientific truth or legal compliance."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Inconclusive. No complete supported source claim was supplied. Provide a DOI or supported HTTPS source link, an explicit JSON metadata/transcription claim, or a complete sentence stating that the article/document at a source URL is titled a...",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "Inconclusive. No complete supported source claim was supplied. Provide a DOI or supported HTTPS source link, an explicit JSON metadata/transcription claim, or a complete sentence stating that the article/document at a source URL is titled a quoted title, or that the official document was published on an ISO date or contains a quoted passage. Broader prose, scientific truth and legal compliance have not been verified."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Inconclusive",
+              "name": "verdict",
+              "path": "$.verdict",
+              "type": "string",
+              "value": "Inconclusive"
+            }
+          ],
+          "raw_sha256": "25a5ce6ef9bdaa9c5c2e4abe88f0b7a6a6d3b5919286e5cd6400f6cfb57cca69"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x18ced11092e5aef0174ebe422f2efd8a28b0db8c5084c1b087ab51c5ebb2cebe",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "4907",
+        "intent": "CONTENT_VERIFICATION_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 75,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795903052
+      },
+      "accountAfter": {
+        "at": "2026-11-28T21:57:32.868Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.84,
+        "unbilledUsd": 0.11
+      }
+    },
+    "WEB_SEARCH_GENERAL|open https://en.wikipedia.org/wiki/satoshi_nakamoto and say whether it shows this is true. answer yes or no first, then one sentence why: the bitcoin white paper was published under the name satoshi nakamoto.": {
+      "origin": "live",
+      "recordedAt": "2026-11-28T21:57:32.883Z",
+      "payMode": "key",
+      "question": "Open https://en.wikipedia.org/wiki/Satoshi_Nakamoto and say whether it shows this is true. Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+      "params": null,
+      "expectedIntent": "WEB_SEARCH_GENERAL",
+      "body": {
+        "miner_id": "7420",
+        "miner_name": "FactWire Fact Check",
+        "endpoint": "/fact-check",
+        "result": {
+          "claim": "The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+          "verdict": "Unverified",
+          "reasoning": "The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/History_of_bitcoin",
+            "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+          ]
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "claim": "ok",
+          "verdict": "ok",
+          "reasoning": "ok",
+          "sources": "ok"
+        },
+        "input": {
+          "claim": "The Bitcoin white paper was published under the name Satoshi Nakamoto."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 136,
+        "timestamp": "2026-11-28T21:57:42.522239565Z",
+        "reasoning": "The user is asking to fact-check a specific claim. The FactWire Fact Check miner has a /fact-check endpoint that accepts a 'claim' parameter, which directly matches the user's intent and the provided parameter.",
+        "intent": "FACT_CHECK_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xefa2f99357f069043e2f3814ce4672f6755a22f3380cdec20cb0d8a7a03844fc",
+        "warnings": [
+          "The response does not include: Open https://en.wikipedia.org/wiki/Satoshi_Nakamoto and say whether it shows this is true. Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+          "Some additional information was omitted from this response."
+        ],
+        "payments": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0xfb68e828e0633d153b6e97fe3822866ede1427c417ec1dd01d978e0091c0c052"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/History_of_bitcoin; https://en.wikipedia.org/wiki/Satoshi_Nak...",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/History_of_bitcoin; https://en.wikipedia.org/wiki/Satoshi_Nakamoto."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto.",
+              "name": "url",
+              "path": "$.answer",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin;",
+              "name": "url",
+              "path": "$.answer",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:57:42.504Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "type": "date",
+              "value": "2026-11-28T21:57:42.504Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence.",
+              "name": "assessment_method",
+              "path": "$.assessment_method",
+              "type": "string",
+              "value": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+              "name": "claim",
+              "path": "$.claim",
+              "type": "string",
+              "value": "The Bitcoin white paper was published under the name Satoshi Nakamoto."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "not_established_for_entire_claim",
+              "name": "corroboration",
+              "path": "$.corroboration",
+              "type": "string",
+              "value": "not_established_for_entire_claim"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+              "name": "article_url",
+              "path": "$.evidence[0].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[0].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially.",
+              "name": "clause",
+              "path": "$.evidence[0].licence.clause",
+              "type": "string",
+              "value": "Share — copy and redistribute the material in any medium or format for any purpose, even commercially."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA.",
+              "name": "limits",
+              "path": "$.evidence[0].licence.limits",
+              "type": "string",
+              "value": "Quotations retain their source licence and attribution; adapted quotation text must remain CC BY-SA."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[0].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[0].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "The history of bitcoin started with its invention and implementation by Satoshi Nakamoto, who integrated many existing ideas from the cryptography community.",
+              "name": "quote",
+              "path": "$.evidence[0].quote",
+              "type": "string",
+              "value": "The history of bitcoin started with its invention and implementation by Satoshi Nakamoto, who integrated many existing ideas from the cryptography community."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-28T21:53:43.689Z",
+              "name": "retrieved_at",
+              "path": "$.evidence[0].retrieved_at",
+              "type": "date",
+              "value": "2026-11-28T21:53:43.689Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1387114278",
+              "name": "revision",
+              "path": "$.evidence[0].revision",
+              "type": "string",
+              "value": "1387114278"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "context_only",
+              "name": "role",
+              "path": "$.evidence[0].role",
+              "type": "string",
+              "value": "context_only"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors",
+              "name": "source",
+              "path": "$.evidence[0].source",
+              "type": "string",
+              "value": "Wikipedia contributors"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "1cc3938a5778198dd40661e7947caa7ae9f58c6c51169b427dc21e5f8ba7518b",
+              "name": "source_sha256",
+              "path": "$.evidence[0].source_sha256",
+              "type": "string",
+              "value": "1cc3938a5778198dd40661e7947caa7ae9f58c6c51169b427dc21e5f8ba7518b"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "History of bitcoin",
+              "name": "title",
+              "path": "$.evidence[0].title",
+              "type": "string",
+              "value": "History of bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin",
+              "name": "url",
+              "path": "$.evidence[0].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+              "name": "article_url",
+              "path": "$.evidence[1].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[1].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[1].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[1].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Bitcoin is a cryptocurrency, a digital asset that uses cryptography to control its creation and management rather than relying on central authorities.",
+              "name": "quote",
+              "path": "$.evidence[1].quote",
+              "type": "string",
+              "value": "Bitcoin is a cryptocurrency, a digital asset that uses cryptography to control its creation and management rather than relying on central authorities."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors",
+              "name": "source",
+              "path": "$.evidence[1].source",
+              "type": "string",
+              "value": "Wikipedia contributors"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "History of bitcoin",
+              "name": "title",
+              "path": "$.evidence[1].title",
+              "type": "string",
+              "value": "History of bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin",
+              "name": "url",
+              "path": "$.evidence[1].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/History%20of%20bitcoin"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+              "name": "article_url",
+              "path": "$.evidence[2].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[2].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[2].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[2].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Satoshi Nakamoto is the name used by the presumed pseudonymous person(s) who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation.",
+              "name": "quote",
+              "path": "$.evidence[2].quote",
+              "type": "string",
+              "value": "Satoshi Nakamoto is the name used by the presumed pseudonymous person(s) who developed bitcoin, authored the bitcoin white paper, and created and deployed bitcoin's original reference implementation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors",
+              "name": "source",
+              "path": "$.evidence[2].source",
+              "type": "string",
+              "value": "Wikipedia contributors"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Satoshi Nakamoto",
+              "name": "title",
+              "path": "$.evidence[2].title",
+              "type": "string",
+              "value": "Satoshi Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/Satoshi%20Nakamoto",
+              "name": "url",
+              "path": "$.evidence[2].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/Satoshi%20Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+              "name": "article_url",
+              "path": "$.evidence[3].article_url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors; article URL and revision supplied with each quotation.",
+              "name": "attribution",
+              "path": "$.evidence[3].licence.attribution",
+              "type": "string",
+              "value": "Wikipedia contributors; article URL and revision supplied with each quotation."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "CC BY-SA 4.0",
+              "name": "name",
+              "path": "$.evidence[3].licence.name",
+              "type": "string",
+              "value": "CC BY-SA 4.0"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "name": "url",
+              "path": "$.evidence[3].licence.url",
+              "type": "url",
+              "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Nakamoto was active in the development of bitcoin until December 2010.",
+              "name": "quote",
+              "path": "$.evidence[3].quote",
+              "type": "string",
+              "value": "Nakamoto was active in the development of bitcoin until December 2010."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Wikipedia contributors",
+              "name": "source",
+              "path": "$.evidence[3].source",
+              "type": "string",
+              "value": "Wikipedia contributors"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Satoshi Nakamoto",
+              "name": "title",
+              "path": "$.evidence[3].title",
+              "type": "string",
+              "value": "Satoshi Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "https://en.wikipedia.org/api/rest_v1/page/summary/Satoshi%20Nakamoto",
+              "name": "url",
+              "path": "$.evidence[3].url",
+              "type": "url",
+              "value": "https://en.wikipedia.org/api/rest_v1/page/summary/Satoshi%20Nakamoto"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "false",
+              "name": "primary_sentence_match",
+              "path": "$.primary_sentence_match",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "[\"https://en.wikipedia.org/wiki/History_of_bitcoin\",\"https://en.wikipedia.org/wiki/Satoshi_Nakamoto\"]",
+              "name": "sources",
+              "path": "$.sources",
+              "type": "list",
+              "value": [
+                "https://en.wikipedia.org/wiki/History_of_bitcoin",
+                "https://en.wikipedia.org/wiki/Satoshi_Nakamoto"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/History_of_bitcoin; https://en.wikipedia.org/wiki/Satoshi_Nak...",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "Unverified. The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification. Sources: https://en.wikipedia.org/wiki/History_of_bitcoin; https://en.wikipedia.org/wiki/Satoshi_Nakamoto."
+            }
+          ],
+          "raw_sha256": "9a1ef0f53d4c0f60fd57e15b7d0a954992570765046016de23863338e90a1375"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xfb68e828e0633d153b6e97fe3822866ede1427c417ec1dd01d978e0091c0c052",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "4406",
+        "intent": "FACT_CHECK_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 75,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795903067
+      },
+      "accountAfter": {
+        "at": "2026-11-28T21:57:47.829Z",
+        "escrowBalanceUsd": 2.95,
+        "effectiveBalanceUsd": 2.83,
+        "unbilledUsd": 0.12
+      }
     }
   },
   "ledger": [
@@ -15909,6 +16573,20 @@
       "receiptUsd": 0.01,
       "unbilledUsd": 0.1,
       "effectiveBalanceUsd": 2.85
+    },
+    {
+      "at": "2026-11-28T21:57:14.999Z",
+      "question": "Open https://bitcoin.org/bitcoin.pdf and say whether it shows this is true. Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.11,
+      "effectiveBalanceUsd": 2.84
+    },
+    {
+      "at": "2026-11-28T21:57:32.883Z",
+      "question": "Open https://en.wikipedia.org/wiki/Satoshi_Nakamoto and say whether it shows this is true. Answer yes or no first, then one sentence why: The Bitcoin white paper was published under the name Satoshi Nakamoto.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.12,
+      "effectiveBalanceUsd": 2.83
     }
   ]
 }

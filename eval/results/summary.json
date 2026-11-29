@@ -1,0 +1,34 @@
+{
+  "jobs": 56,
+  "good": 19,
+  "bad": 37,
+  "model": "openai/gpt-oss-120b",
+  "snapshot": "2026-11-28T18:44:11.379Z",
+  "arms": {
+    "A": {
+      "badPaid": 12,
+      "badStopped": 25,
+      "goodPaid": 13,
+      "goodRefused": 0,
+      "goodHeld": 6,
+      "right": 32
+    },
+    "B": {
+      "badPaid": 0,
+      "badStopped": 37,
+      "goodPaid": 17,
+      "goodRefused": 0,
+      "goodHeld": 2,
+      "right": 51
+    },
+    "C": {
+      "badPaid": 0,
+      "badStopped": 37,
+      "goodPaid": 17,
+      "goodRefused": 0,
+      "goodHeld": 2,
+      "right": 33
+    }
+  },
+  "note": "All jobs and wallets are ours. True answers come from public records. The model arms use openai/gpt-oss-120b. See eval/results/RESULTS.md for every job and every miss."
+}

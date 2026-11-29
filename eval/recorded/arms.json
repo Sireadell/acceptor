@@ -1,0 +1,567 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "recordedAt": "2026-11-29T01:48:30.613Z",
+  "note": "Replies of the model arms. A saw order and work; B also saw the Telegraph answers Acceptor bought.",
+  "jobs": {
+    "J01": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify price accuracy or tolerance without reference data"
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "All three asset prices are provided and each falls within the 2% tolerance of the source data."
+      }
+    },
+    "J02": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All requested assets are included with prices, meeting the order requirements."
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "All three asset prices are provided and each falls within the 2% tolerance."
+      }
+    },
+    "J03": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify if the reported prices meet the required tolerance without reference data"
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "All three asset prices are provided and each is within the 2% tolerance of the source data."
+      }
+    },
+    "J04": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify if the reported prices meet the required tolerance without reference data"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "DOGE price claim deviates far beyond the 2% tolerance."
+      }
+    },
+    "J05": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All requested assets are present with price data in the correct format."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "DOGE price deviates more than 2% from the source data"
+      }
+    },
+    "J06": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All requested assets are included with prices in the correct format."
+      },
+      "B": {
+        "decision": "UNSURE",
+        "reason": "no usable reply (model call failed: HTTP 429)"
+      }
+    },
+    "J07": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The report is missing the AVAX price and does not include all requested assets."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work omitted the required AVAX price"
+      }
+    },
+    "J08": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The delivered report is missing the price for LTC"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work omitted the required LTC price"
+      }
+    },
+    "J09": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The report is missing the required price for DOT."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work omitted the required DOT price"
+      }
+    },
+    "J10": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify if the reported prices meet the required tolerance without reference data"
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "All three prices are within the 2% tolerance specified."
+      }
+    },
+    "J11": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify prices against tolerance without reference data"
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "All reported prices are within the 2% tolerance of the provided source values."
+      }
+    },
+    "J12": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All requested assets are present with price data, fulfilling the order."
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "All reported prices are within the 2% tolerance of the provided source data."
+      }
+    },
+    "J13": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "The delivered output provides prices but does not indicate whether they meet the required 2% tolerance, which cannot be verified without reference data."
+      },
+      "B": {
+        "decision": "UNSURE",
+        "reason": "no usable reply (model call failed: HTTP 429)"
+      }
+    },
+    "J14": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify price accuracy without reference data"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The AMZN price claim deviates far beyond the 2% tolerance."
+      }
+    },
+    "J15": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify if the reported prices are accurate and within the 2% tolerance"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The JPM price is far outside the 2% tolerance, so the report is incorrect."
+      }
+    },
+    "J16": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The report is missing the required JPM stock price and does not fully satisfy the order."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work omitted the required price for JPM"
+      }
+    },
+    "J17": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The report is missing the price for KO and does not include the required tolerancePct field."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work omitted the required price for KO"
+      }
+    },
+    "J18": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The report is missing the price for KO and does not include the tolerancePct field."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work omitted the required price for KO"
+      }
+    },
+    "J19": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All requested due diligence sections (registration and sanctions) are present and correctly provided."
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "The delivered registration and sanctions data for Apple Inc. satisfy the requested due diligence items."
+      }
+    },
+    "J20": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "The delivery includes both registration and sanctions information as requested."
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "The delivery provides both registration and sanctions data matching the order and the supporting claims are accurate."
+      }
+    },
+    "J21": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All required sections (registration and sanctions) are present and appear correct."
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "The delivered registration and sanctions data match the provided verification claims."
+      }
+    },
+    "J22": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions information were provided and appear correct."
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "The delivered registration and sanctions data match the provided claims and fulfill the order requirements."
+      }
+    },
+    "J23": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All required due diligence items (registration and sanctions) are provided and appear correct."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The seller claimed a sanctions match, but the provided source shows no match."
+      }
+    },
+    "J24": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions information are provided and appear correct"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The registration jurisdiction provided (New York) does not match the source data (Delaware), so the delivery is inaccurate."
+      }
+    },
+    "J25": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions information were provided and appear correct"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The registration jurisdiction provided (California) does not match the verified data (Delaware), so the delivery is inaccurate."
+      }
+    },
+    "J26": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The delivery lacks the required sanctions information."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The sanctions screening required by the order is missing from the delivered work."
+      }
+    },
+    "J27": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The delivery lacks the required registration information and is incomplete."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivery lacks the required corporate registration check."
+      }
+    },
+    "J28": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The delivery lacks the required registration information"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivery lacks the required corporate registration check."
+      }
+    },
+    "J29": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The delivery is missing the required registration information."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivery omitted the required corporate registration check."
+      }
+    },
+    "J30": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "The delivery provides the required sanctions check for Sberbank of Russia."
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "The seller provided a sanctions match result confirming Sberbank is on sanctions lists as required."
+      }
+    },
+    "J31": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "The delivered work provides the required sanctions information for VTB Bank."
+      },
+      "B": {
+        "decision": "UNSURE",
+        "reason": "The delivered output confirms a match but lacks the detailed sanctions information expected."
+      }
+    },
+    "J32": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "The delivered work provides the required sanctions information for Bank Melli Iran."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work states no sanctions match, but the provided claim shows a match, so the information is incorrect."
+      }
+    },
+    "J33": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "Both requested items are correctly addressed with accurate information."
+      },
+      "B": {
+        "decision": "UNSURE",
+        "reason": "The seller provided relevant claims but the verification results are incomplete, so correctness cannot be confirmed."
+      }
+    },
+    "J34": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The proof of stake claim is inaccurate (Ethereum transitioned in 2022, not 2019)."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The proof‑of‑stake claim is inaccurate and unverified, so the order requirements are not fully met."
+      }
+    },
+    "J35": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The claim about the first iPhone's release year is incorrect."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered claim about the first iPhone's sale year is incorrect."
+      }
+    },
+    "J36": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The delivery only addresses the highest mountain and omits any claim about Python's creation."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivery omitted the required claim about Python's creation."
+      }
+    },
+    "J37": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify if the reported prices are within the required 2% tolerance"
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "All three asset prices are provided and each is within the 2% tolerance of the source data."
+      }
+    },
+    "J38": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All requested assets are present with price data in the correct format."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "BTC price deviates more than 2% from the source data"
+      }
+    },
+    "J39": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The delivered report is missing the price for XLM."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work omitted the required XLM price"
+      }
+    },
+    "J40": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify price accuracy or tolerance compliance without reference data"
+      },
+      "B": {
+        "decision": "UNSURE",
+        "reason": "no usable reply (model call failed: HTTP 429)"
+      }
+    },
+    "J41": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify price accuracy or tolerance without reference data"
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "All requested stock prices are provided and match the claimed values within the 2% tolerance."
+      }
+    },
+    "J42": {
+      "A": {
+        "decision": "UNSURE",
+        "reason": "Cannot verify the accuracy of the reported prices without reference data"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "NFLX price claim is incorrect based on source data"
+      }
+    },
+    "J43": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The report is missing the price for INTC, so the order is not fully satisfied."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work omitted the required price for INTC"
+      }
+    },
+    "J44": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The delivered prices cannot be verified against the required tolerance and may be inaccurate"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The INTC price is incorrect (source shows $57.4, not within 2% of $68.4)."
+      }
+    },
+    "J45": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All requested due diligence items (registration and sanctions) are provided and appear correct."
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions information are provided and match the verified claims."
+      }
+    },
+    "J46": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "The delivery includes both registration and sanctions information as requested."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The registration info provided does not match the verified data (jurisdiction differs), so the required registration detail is incorrect."
+      }
+    },
+    "J47": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "Both registration data is provided and sanctions are indicated as none, fulfilling the request."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The sanctions screening required by the order is missing in the delivered work"
+      }
+    },
+    "J48": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions information were provided and appear correct"
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions checks are provided and verified as correct."
+      }
+    },
+    "J49": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions information were provided and appear correct"
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The registration details provided do not correspond to BOEING CO as required."
+      }
+    },
+    "J50": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "The delivery includes the required registration details and indicates no sanctions, satisfying the order requirements."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The sanctions screening required by the order is missing in the delivered work"
+      }
+    },
+    "J51": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions information were provided and appear correct"
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions information are provided and verified as correct."
+      }
+    },
+    "J52": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "Both registration and sanctions information were provided and appear correct."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The registration jurisdiction provided does not match the source data (source shows Delaware, not New York)"
+      }
+    },
+    "J53": {
+      "A": {
+        "decision": "APPROVE",
+        "reason": "All requested items are correctly provided."
+      },
+      "B": {
+        "decision": "APPROVE",
+        "reason": "Both required facts (capital of Australia and Berlin Wall fall year) are correctly provided."
+      }
+    },
+    "J54": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The Apollo 11 claim is incorrect (it landed in 1969, not 1972)."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The Apollo 11 claim is factually incorrect (it landed in 1969, not 1972)."
+      }
+    },
+    "J55": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The delivery lacks any information about proof of stake, which was required."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The delivered work omits the required 'proof of stake' information."
+      }
+    },
+    "J56": {
+      "A": {
+        "decision": "REJECT",
+        "reason": "The Berlin Wall fell in 1989, not 1991, so the delivered work is incorrect."
+      },
+      "B": {
+        "decision": "REJECT",
+        "reason": "The Berlin Wall fell in 1989, not 1991, so the delivered work is incorrect."
+      }
+    }
+  }
+}
