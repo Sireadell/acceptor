@@ -27,8 +27,9 @@ export function fixtureKey(intent, question) {
 }
 
 // Second-source answers are saved apart from routed ones: same question, one named miner.
-export function secondFixtureKey(intent, question) {
-  return `second|${fixtureKey(intent, question)}`;
+// A later attempt (a third miner, when the second answer settled nothing) is saved as second2|, and so on.
+export function secondFixtureKey(intent, question, attempt = 1) {
+  return `${attempt > 1 ? `second${attempt}` : "second"}|${fixtureKey(intent, question)}`;
 }
 
 function loadFixtures(path) {
@@ -102,7 +103,7 @@ export function telegraphChecker(opts = {}) {
 
   // named: { slug, rank, score, epoch } asks that one miner (second source);
   // without it the node routes the question as usual.
-  async function checkLive(claim, route, named = null) {
+  async function checkLive(claim, route, named = null, attempt = 1) {
     const at = new Date().toISOString();
     const mode = named ? "key" : opts.mode || payMode();
     const tag = named ? { secondSource: named } : {};
@@ -124,7 +125,7 @@ export function telegraphChecker(opts = {}) {
       const priceUsd = fulfillment.priceUsd ?? DEFAULT_PRICE_USD;
       const account = mode === "key" ? await accountBalance({ fetchFn: opts.balanceFetchFn || opts.fetchFn, ...(opts.key ? { key: opts.key } : {}) }) : null;
       if (record) {
-        saveFixture(fixturesPath, (named ? secondFixtureKey : fixtureKey)(route.intent, route.question), {
+        saveFixture(fixturesPath, named ? secondFixtureKey(route.intent, route.question, attempt) : fixtureKey(route.intent, route.question), {
           origin: "live",
           ...tag,
           recordedAt: at,
@@ -194,9 +195,9 @@ export function telegraphChecker(opts = {}) {
     }
   }
 
-  // second = true replays a saved second-source answer instead of the routed one.
-  function checkRecorded(claim, route, second = false) {
-    const key = (second ? secondFixtureKey : fixtureKey)(route.intent, route.question);
+  // second = 1, 2, ... replays that saved second-source answer instead of the routed one.
+  function checkRecorded(claim, route, second = 0) {
+    const key = second ? secondFixtureKey(route.intent, route.question, Number(second)) : fixtureKey(route.intent, route.question);
     const entry = loadFixtures(fixturesPath).answers[key];
     if (!entry) {
       return {
@@ -269,15 +270,15 @@ export function telegraphChecker(opts = {}) {
     async check(claim) {
       const route = routeClaim(claim);
       if (live) return checkLive(claim, route);
-      return replay(claim, route, false);
+      return replay(claim, route, 0);
     },
     // Second source: ask the best-scoring miner not yet asked (never one of
     // ours), once. No miner left, or any error, leaves the claim unsettled:
     // never a pass.
-    async recheck(claim, { exclude = [] } = {}) {
+    async recheck(claim, { exclude = [], attempt = 1 } = {}) {
       const route = routeClaim(claim);
       if (!route) return null;
-      if (!live) return replay(claim, route, true);
+      if (!live) return replay(claim, route, attempt);
       const unsettled = (note, error) => ({
         source: "telegraph",
         intent: route.intent,
@@ -294,7 +295,7 @@ export function telegraphChecker(opts = {}) {
         return unsettled(`Could not read miner rankings: ${err.message}`, "RANKING_UNAVAILABLE");
       }
       if (!named) return unsettled("No other scored miner on this intent to ask.");
-      return checkLive(claim, route, named);
+      return checkLive(claim, route, named, attempt);
     },
   };
 }

@@ -49,9 +49,9 @@ test("mission 10 break: a wrong filing date is REJECT", async () => {
   assert.match(r.reason, /filed on 2025-10-31/);
 });
 
-test("mission 10 break: a brief with no filing is HOLD, never paid", async () => {
+test("mission 10 break: a brief with no filing is refused, never paid", async () => {
   const r = await judgeJob({ order: briefOrder, deliverable: { prices: [{ symbol: "AAPL", priceUsd: 230 }] } }, { telegraph: fakeTelegraph(briefAnswers) });
-  assert.equal(r.verdict, "HOLD");
+  assert.equal(r.verdict, "REJECT");
   assert.ok(r.claims.some((c) => c.status === "missing"));
 });
 

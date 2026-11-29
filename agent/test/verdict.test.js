@@ -32,7 +32,10 @@ test("HOLD when two checks disagree", () => {
 test("HOLD when evidence is missing", () => {
   assert.equal(decide([claim("a", [null])]).verdict, "HOLD");
   assert.equal(decide([claim("a", [])]).verdict, "HOLD");
-  assert.equal(decide([claim("a", [true]), { text: "b", required: true, missing: true, checks: [] }]).verdict, "HOLD");
+});
+
+test("REJECT when a required part was never delivered, even if the rest is supported", () => {
+  assert.equal(decide([claim("a", [true]), { text: "b", required: true, missing: true, checks: [] }]).verdict, "REJECT");
 });
 
 test("never a silent pass: no required claims is HOLD", () => {

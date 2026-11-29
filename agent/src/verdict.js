@@ -1,5 +1,7 @@
 // The verdict rule. Never a silent pass:
 //   REJECT   if any required claim is contradicted (its checks agree it is false)
+//            or was never delivered (an appeal cannot add work, so waiting
+//            would only delay the buyer's refund)
 //   HOLD     if any required claim has no usable evidence, its checks disagree,
 //            or the only answer was partial
 //   COMPLETE only if every required claim is supported
@@ -48,12 +50,12 @@ export function decide(claims) {
   const rows = required.map((c) => ({ claim: c, status: claimStatus(c) }));
   const short = (c) => (c.text.length > 90 ? `${c.text.slice(0, 87)}...` : c.text);
 
-  const contradicted = rows.filter((r) => r.status === "contradicted");
-  if (contradicted.length > 0) {
+  const failed = rows.filter((r) => r.status === "contradicted" || r.status === "missing");
+  if (failed.length > 0) {
     return {
       verdict: "REJECT",
-      reason: `Rejected: ${contradicted.length} required claim(s) failed. ${contradicted
-        .map((r) => `"${short(r.claim)}" (${WHY.contradicted})`)
+      reason: `Rejected: ${failed.length} required claim(s) failed. ${failed
+        .map((r) => `"${short(r.claim)}" (${WHY[r.status]})`)
         .join("; ")}`,
     };
   }

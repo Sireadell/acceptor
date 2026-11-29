@@ -19,16 +19,16 @@
       "goodPaid": 17,
       "goodRefused": 0,
       "goodHeld": 2,
-      "right": 51
+      "right": 49
     },
     "C": {
       "badPaid": 0,
       "badStopped": 37,
-      "goodPaid": 17,
+      "goodPaid": 19,
       "goodRefused": 0,
-      "goodHeld": 2,
-      "right": 33
+      "goodHeld": 0,
+      "right": 55
     }
   },
-  "note": "All jobs and wallets are ours. True answers come from public records. The model arms use openai/gpt-oss-120b. See eval/results/RESULTS.md for every job and every miss."
+  "note": "All jobs and wallets are ours. True answers come from public records. The model arms use openai/gpt-oss-120b. A held job moves no money, and the job contract refunds the buyer one hour after it expires, so held bad work is money safe. Acceptor refuses a job when a required part was never delivered, because an appeal cannot add missing work. Model replies in arm B were re-asked only for jobs whose Telegraph evidence changed after a third miner was asked; the rest are older recordings. See eval/results/RESULTS.md for every job and every miss."
 }

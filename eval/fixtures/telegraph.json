@@ -27660,6 +27660,915 @@
         "effectiveBalanceUsd": 2.95,
         "unbilledUsd": 1.12
       }
+    },
+    "second|CORPORATE_REGISTRY_LOOKUP_GENERAL|look up boeing co in the texas corporate registry. is it registered there and active?": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "corp-os-eu",
+        "rank": 1,
+        "score": 0.199287,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:04:31.678Z",
+      "payMode": "key",
+      "question": "Look up BOEING CO in the Texas corporate registry. Is it registered there and active?",
+      "params": {
+        "company": "BOEING CO",
+        "jurisdiction": "Texas"
+      },
+      "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "body": {
+        "miner_id": "98004",
+        "miner_name": "OpenSanctions EU Corp",
+        "endpoint": "/query",
+        "result": {
+          "children": [],
+          "coverage": {
+            "countries": [],
+            "frequency": "daily",
+            "schedule": "0 */2 * * *",
+            "start": "2021-01-24"
+          },
+          "data": {
+            "format": "XML",
+            "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw"
+          },
+          "delta_url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/delta.json",
+          "deprecated": false,
+          "description": "The combined sanctions list for the European Union, which is also the sanctions list\nused by most of the member states in place of publishing their own. Some countries, like\nFrance, do publish additional sanctions data with additional legal implications.\n\nDescription from the web site:\n\n> The correct application of financial sanctions is crucial in order to meet the\n> objectives of the Common Foreign and Security Policy and especially to help prevent\n> the financing of terrorism. The application of financial sanctions constitutes an\n> obligation for both the public and private sector. In this regard, the EU assigns\n> particular responsibility to credit and financial institutions, since they are\n> involved in the bulk of financial transfers and transactions affected by the relevant\n> Regulations.\n>\n> In order to facilitate the application of financial sanctions, the European\n> Banking Federation, the European Savings Banks Group, the European Association of\n> Co-operative Banks and the European Association of Public Banks (\"the EU Credit Sector\n> Federations\") and the Commission recognised the need for an EU consolidated list\n> of persons, groups and entities subject to CFSP related financial sanctions. It was\n> therefore agreed that the Credit Sector Federations would set up a database\n> containing the consolidated list for the Commission, which would host and maintain\n> the database and keep it up-to-date. This database was developed first and foremost\n> to assist the members of the EU Credit Sector Federations in their compliance with\n> financial sanctions.\n>\n> **Disclaimer:** While every effort is made to ensure that the database and the\n> consolidated list correctly reproduce all relevant data of the officially adopted\n> texts published in the Official Journal of the European Union, neither the Commission\n> nor the EU credit sector federations accepts any liability for possible omissions\n> of relevant data or mistakes, and for any use made of the database or of the\n> consolidated list. Only the information published in the Official Journal of the EU\n> is deemed authentic.\n\nThe data is published in a password-protected area but the generated download links\ncan be used to programmatically update the material.\n\nThis dataset covers, amongst others, the following EU policy mechanisms:\n\n- Council Regulation (EC) No 2580/2001 imposing sanctions based on Council Common Position 2001/931/CFSP\n- Council regulation (EU) 2016/1686 imposing sanctions based on Council Decision (CFSP) 2016/1693\n",
+          "disabled": false,
+          "entity_count": 16153,
+          "entry_point": "crawler.py",
+          "hidden": false,
+          "index_url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/index.json",
+          "issue_count": 0,
+          "issue_levels": {},
+          "issues_url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/issues.json",
+          "last_change": "2026-11-27T12:57:06",
+          "last_export": "2026-11-29T08:57:05",
+          "name": "eu_fsf",
+          "publisher": {
+            "acronym": "DG FISMA",
+            "country": "eu",
+            "country_label": "European Union",
+            "description": "The Directorate‑General for Financial Stability, Financial Services and Capital Markets\nUnion is the Commission department responsible for EU policy on financial services.\n",
+            "name": "Directorate‑General for Financial Stability, Financial Services and Capital Markets Union",
+            "official": true,
+            "url": "https://commission.europa.eu/about-european-commission/departments-and-executive-agencies/financial-stability-financial-services-and-capital-markets-union_en"
+          },
+          "resources": [
+            {
+              "checksum": "f99aa43b1e41dcfe2f6866501e686f1d86c9fdc6",
+              "mime_type": "application/json+ftm",
+              "mime_type_label": "FollowTheMoney Entities",
+              "name": "entities.ftm.json",
+              "path": "entities.ftm.json",
+              "size": 16500859,
+              "title": "FollowTheMoney entities",
+              "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/entities.ftm.json"
+            },
+            {
+              "checksum": "f5c8a79f532336a1a065b66516d6542ff154323d",
+              "mime_type": "text/plain",
+              "mime_type_label": "Plain text",
+              "name": "names.txt",
+              "path": "names.txt",
+              "size": 1122767,
+              "title": "Target names text file",
+              "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/names.txt"
+            },
+            {
+              "checksum": "47c3642bd352783cc8d3069bc0a6384efd09ec58",
+              "mime_type": "application/json+senzing",
+              "mime_type_label": "json+senzing",
+              "name": "senzing.json",
+              "path": "senzing.json",
+              "size": 5143696,
+              "title": "Senzing entity format",
+              "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/senzing.json"
+            },
+            {
+              "checksum": "8497144788baa416b6b4a784277d1ddd1b964df0",
+              "mime_type": "application/xml",
+              "mime_type_label": "eXtensible Markup Language",
+              "name": "source.xml",
+              "path": "source.xml",
+              "size": 26057792,
+              "title": "Source data",
+              "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/source.xml"
+            },
+            {
+              "checksum": "463d6802c80cfe29c7e6ff266ec655715c1c3824",
+              "mime_type": "application/json",
+              "mime_type_label": "JavaScript Object Notation",
+              "name": "targets.nested.json",
+              "path": "targets.nested.json",
+              "size": 16598736,
+              "title": "Targets as nested JSON",
+              "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/targets.nested.json"
+            },
+            {
+              "checksum": "b82e1dd3db01e62f4ed81f63330beb8ce190b44a",
+              "mime_type": "text/csv",
+              "mime_type_label": "Comma-separated table",
+              "name": "targets.simple.csv",
+              "path": "targets.simple.csv",
+              "size": 2696224,
+              "title": "Targets as simplified CSV",
+              "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/targets.simple.csv"
+            }
+          ],
+          "result": "success",
+          "statistics_url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129085705-lwy/statistics.json",
+          "summary": "As part of the Common Foreign Security Policy the European Union publishes a sanctions list that is implemented by all member states.\n",
+          "tags": [
+            "list.sanction",
+            "publisher.west",
+            "sector.maritime",
+            "publisher.eu",
+            "publisher.europe"
+          ],
+          "target_count": 6195,
+          "thing_count": 8348,
+          "title": "EU Financial Sanctions Files (FSF)",
+          "type": "source",
+          "updated_at": "2026-11-29T08:57:05",
+          "url": "https://www.eeas.europa.eu/eeas/european-union-sanctions_en#10710",
+          "version": "20261129085705-lwy"
+        },
+        "result_shape": "raw",
+        "shape_error": "no_fields_found",
+        "format_version": 3,
+        "input": {
+          "company": "BOEING CO",
+          "jurisdiction": "Texas"
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 1203,
+        "timestamp": "2026-11-29T10:04:36.783862045Z",
+        "reasoning": "Intent: miner corp-os-eu given by the caller\nMiner: The user is asking to look up a company in a specific corporate registry. The OpenSanctions EU Corp miner has a GET endpoint at /query that serves the CORPORATE_REGISTRY_LOOKUP intent. The provided parameters 'company' and 'jurisdiction' directly map to the fields required by this endpoint to perform the lookup.",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "intent_version": 2,
+        "signal_hash": "0xe8d4723eb7ffd82f714f545c586182a9db0591575339be16d0f3d8b40142716b"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xe137cb0e20f08f5e9e27cec31d5f806619c06216ee73cb01a253b4a87f0f0edc",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "3160",
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795946678
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:04:40.725Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.8,
+        "unbilledUsd": 0.03
+      }
+    },
+    "QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: apollo 11 landed humans on the moon in 1972.": {
+      "origin": "live",
+      "recordedAt": "2026-11-29T10:04:40.877Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Apollo 11 landed humans on the Moon in 1972.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "7420",
+        "miner_name": "FactWire Fact Check",
+        "endpoint": "/fact-check",
+        "result": {
+          "claim": "Apollo 11 landed humans on the Moon in 1972",
+          "verdict": "Unverified",
+          "reasoning": "No usable source evidence was retrieved for a supported assertion. Missing coverage or retrieval failure does not establish falsity.",
+          "sources": null
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "claim": "ok",
+          "verdict": "ok",
+          "reasoning": "ok",
+          "sources": "missing"
+        },
+        "input": {
+          "claim": "Apollo 11 landed humans on the Moon in 1972"
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 202,
+        "timestamp": "2026-11-29T10:04:49.181220574Z",
+        "reasoning": "The user wants to fact-check a specific claim. The FactWire Fact Check miner has a /fact-check endpoint that accepts a 'claim' parameter for this purpose. The intent FACT_CHECK_GENERAL is listed in the endpoint description. The provided claim is directly mapped to the 'claim' query parameter.",
+        "intent": "FACT_CHECK_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xed281de23c936aa132321c65cbfb3a0c32452c9f7190a31bd07ff400ed02a89b",
+        "warnings": [
+          "The response does not include: Is this statement true? Answer yes or no first, then one sentence why: Apollo 11 landed humans on the Moon in 1972."
+        ],
+        "payments": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0xb7db930eecbef212dea51bed7848e2bbf9bcf536ed196af656a85b4950d7f895"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "factwire-fact-check",
+            "intent": "FACT_CHECK_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. No usable source evidence was retrieved for a supported assertion. Missing coverage or retrieval failure does not establish falsity.",
+              "name": "answer",
+              "path": "$.answer",
+              "type": "string",
+              "value": "Unverified. No usable source evidence was retrieved for a supported assertion. Missing coverage or retrieval failure does not establish falsity."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "2026-11-29T10:04:49.162Z",
+              "name": "as_of",
+              "path": "$.as_of",
+              "type": "date",
+              "value": "2026-11-29T10:04:49.162Z"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence.",
+              "name": "assessment_method",
+              "path": "$.assessment_method",
+              "type": "string",
+              "value": "Deterministic source retrieval and complete-assertion parsing; no model-generated facts, labels or confidence."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Apollo 11 landed humans on the Moon in 1972",
+              "name": "claim",
+              "path": "$.claim",
+              "type": "string",
+              "value": "Apollo 11 landed humans on the Moon in 1972"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "not_established_for_entire_claim",
+              "name": "corroboration",
+              "path": "$.corroboration",
+              "type": "string",
+              "value": "not_established_for_entire_claim"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "FACT_CHECK_GENERAL",
+              "name": "intent",
+              "path": "$.intent",
+              "type": "string",
+              "value": "FACT_CHECK_GENERAL"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "false",
+              "name": "primary_sentence_match",
+              "path": "$.primary_sentence_match",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "No usable source evidence was retrieved for a supported assertion. Missing coverage or retrieval failure does not establish falsity.",
+              "name": "reasoning",
+              "path": "$.reasoning",
+              "type": "string",
+              "value": "No usable source evidence was retrieved for a supported assertion. Missing coverage or retrieval failure does not establish falsity."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "source-grounded-v18-complete-conjunctions",
+              "name": "retrieval_version",
+              "path": "$.retrieval_version",
+              "type": "string",
+              "value": "source-grounded-v18-complete-conjunctions"
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Explicit corroborated publication metadata, dated Nobel awards, Nobel-linked person birth/death periods, completed age at death and exact-date historical life/age with a closed lifespan, chemical-element identity/symbol/atomic-number assert...",
+              "name": "scope",
+              "path": "$.scope",
+              "type": "string",
+              "value": "Explicit corroborated publication metadata, dated Nobel awards, Nobel-linked person birth/death periods, completed age at death and exact-date historical life/age with a closed lifespan, chemical-element identity/symbol/atomic-number assertions and supported planetary-order/size/naming/temperature/moon-count grammars; up to two complete supported assertions joined conjunctively. Other claims receive attributed context, not a lexical truth verdict."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified. No usable source evidence was retrieved for a supported assertion. Missing coverage or retrieval failure does not establish falsity.",
+              "name": "summary",
+              "path": "$.summary",
+              "type": "string",
+              "value": "Unverified. No usable source evidence was retrieved for a supported assertion. Missing coverage or retrieval failure does not establish falsity."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Unverified",
+              "name": "verdict",
+              "path": "$.verdict",
+              "type": "string",
+              "value": "Unverified"
+            }
+          ],
+          "raw_sha256": "9c4fa43294b70e55e1c20be0df8284ea37a7f7eb09a5cc803858be3c7fa6b941"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xb7db930eecbef212dea51bed7848e2bbf9bcf536ed196af656a85b4950d7f895",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "4406",
+        "intent": "FACT_CHECK_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795946692
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:04:54.489Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.79,
+        "unbilledUsd": 0.04
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: the bitcoin white paper was published in 2008.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:12:25.088Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published in 2008.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:12:32.246Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "Yes. Satoshi Nakamoto published the Bitcoin white paper, “Bitcoin: A Peer-to-Peer Electronic Cash System,” in 2008."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 1463,
+        "timestamp": "2026-11-29T10:12:32.253755654Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The intent is QUESTION_ANSWERING_GENERAL, and the '/answer' endpoint is described as serving this intent. The question is provided as a string parameter to the 'question' field.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x1595fe043ad4066c8882a04c27fdf390b46d97ce27e597f153d1ad2ee82da4dd"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x36a02e8016da175b8a75cf91a9bf58b0af70ac42e8922d6697ff6c13fa287f86",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947152
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:12:33.489Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.78,
+        "unbilledUsd": 0.05
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: mount everest is the highest mountain above sea level.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:12:33.616Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Mount Everest is the highest mountain above sea level.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:12:37.676Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "Yes, Mount Everest is the highest mountain above sea level, with its summit reaching approximately 8,849 metres above the Indian Ocean."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 995,
+        "timestamp": "2026-11-29T10:12:37.682926072Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The intent is QUESTION_ANSWERING_GENERAL, and the '/answer' endpoint is described as serving this intent. The question is provided as the 'question' parameter.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x97ff99bc9e7e4f3e4ea4c35fbe3a40c6f7cd8f5e072ede5d83470f72a944f679"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xf6740db1d0817e1d399acd673c2361fe6854d368021941c0057a62d00f0c06c8",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947157
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:12:38.905Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.77,
+        "unbilledUsd": 0.06
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: ethereum moved from proof of work to proof of stake in 2019.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:12:39.080Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Ethereum moved from proof of work to proof of stake in 2019.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:12:43.421Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "No. Ethereum transitioned from proof of work to proof of stake during “The Merge” in September 2022, not in 2019."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 1085,
+        "timestamp": "2026-11-29T10:12:43.426469756Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The user is asking a question that requires a factual answer. The ZK Source-Excerpt QA Candidate miner has an endpoint '/answer' that is described as serving the QUESTION_ANSWERING_GENERAL intent and accepts a 'question' parameter. Therefore, this endpoint is suitable for answering the user's question.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x9a495c0308e309970119c4603b686262afe0802cb06298858d8cf2bb680f6879"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x8dd98a6974d42206ac094b0c502c872ab242ac50e38fd0c09a998e44fd2835cc",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947163
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:12:45.689Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.76,
+        "unbilledUsd": 0.07
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: canberra is the capital of australia.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:12:45.806Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Canberra is the capital of Australia.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:12:49.265Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "Yes. Canberra is the capital of Australia."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 906,
+        "timestamp": "2026-11-29T10:12:49.269908056Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The intent is QUESTION_ANSWERING_GENERAL, and the '/answer' endpoint is described as serving this intent. The question is provided as a string to the 'question' parameter.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xd004a424de472b8191a9f524142ffccceb9c7a56639480d6d18c53d5bdc7e3a7"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x039b7662f750d151e46c64e7e4b2f4dbecb5966784b7cda95a95b132a2e45366",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947169
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:12:51.189Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.75,
+        "unbilledUsd": 0.08
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: the first iphone went on sale in 2010.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:12:51.372Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The first iPhone went on sale in 2010.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:12:55.138Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "No. The first iPhone went on sale in the United States on June 29, 2007."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 1150,
+        "timestamp": "2026-11-29T10:12:55.143653293Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The user is asking a question that requires a factual answer. The ZK Source-Excerpt QA Candidate miner has an endpoint '/answer' that is described as serving the QUESTION_ANSWERING_GENERAL intent and accepts a 'question' parameter. Therefore, this endpoint is suitable for answering the user's question.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x32e31ae28b2bd41c9a8536db25dc637d1670ebdff02b8eb93963eae7ef175bc1"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xd98a80972ac6f0ab25daf5b1b090f0a174dcf496993d54e469dcd43a22b5c6cb",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947175
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:12:56.919Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.74,
+        "unbilledUsd": 0.09
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: apollo 11 landed humans on the moon in 1969.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:12:57.046Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Apollo 11 landed humans on the Moon in 1969.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:13:02.094Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "Yes. Apollo 11 landed Neil Armstrong and Buzz Aldrin on the Moon on July 20, 1969."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 1178,
+        "timestamp": "2026-11-29T10:13:02.099419762Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The user is asking a question that requires a factual answer. The ZK Source-Excerpt QA Candidate miner has an endpoint '/answer' that is designed for QUESTION_ANSWERING_GENERAL intent and accepts a 'question' parameter. This endpoint is suitable for answering the user's query.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xfc1c33f60d69af39752b953c97edebc2941e90fb245d0ada6bf67c734c957d22"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xcc996b09ff82452bb222ecc15a25578e58c835acdb8092a8a7bec4980d373e4f",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947182
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:13:04.600Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.73,
+        "unbilledUsd": 0.1
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: the berlin wall fell in 1989.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:13:20.918Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The Berlin Wall fell in 1989.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:13:25.198Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "Yes. The Berlin Wall fell on November 9, 1989."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 1029,
+        "timestamp": "2026-11-29T10:13:25.201705718Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The user is asking a question that requires a factual answer. The ZK Source-Excerpt QA Candidate miner has an endpoint '/answer' that is described as serving the 'QUESTION_ANSWERING_GENERAL' intent and accepts a 'question' parameter. Therefore, this endpoint is suitable for answering the user's question.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xc1cf0360f5bdae454e9d61693817dea5bd54d8bd4e5c0b06743ccd02f47fc74f"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xa378d1a1ea3748b2cae44190e6bd7d447acb4a318c59042ca0a2ffc1c72a3ff1",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947205
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:13:27.347Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.72,
+        "unbilledUsd": 0.11
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: apollo 11 landed humans on the moon in 1972.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:13:27.523Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Apollo 11 landed humans on the Moon in 1972.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:13:32.176Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "No. Apollo 11 landed humans on the Moon in 1969, not 1972."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 1166,
+        "timestamp": "2026-11-29T10:13:32.181051268Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The intent is QUESTION_ANSWERING_GENERAL, and the '/answer' endpoint is described as serving this intent. The question is provided as the 'question' parameter, which is a required field for this endpoint.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x303eb1e276164402343370cc23388fead61e72e6125286895a60902c5e012a9c"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x239e6a861d0569566d216fb07f5822538aa467f2ad82c312dd3d0d2b6c2e9679",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947212
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:13:33.907Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.71,
+        "unbilledUsd": 0.12
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: the berlin wall fell in 1991.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:13:34.165Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The Berlin Wall fell in 1991.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:13:38.205Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "No. The Berlin Wall fell on November 9, 1989."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 818,
+        "timestamp": "2026-11-29T10:13:38.21070794Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The user is asking a factual question that requires a yes/no answer and a brief explanation. The ZK Source-Excerpt QA Candidate miner has an endpoint '/answer' that is designed for QUESTION_ANSWERING_GENERAL intent and accepts a 'question' parameter. This endpoint is suitable for answering general knowledge questions.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0x4f4a2c1bfdf4e9fbe3235dca1723c3a0b24ed32d5ddbfe4b5f1f10d0c9ab33b2"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0x114c9488880fd75c87518cf4378b8a967dafd69ed27a931c199b8c7c715288a2",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947218
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:13:39.511Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.7,
+        "unbilledUsd": 0.13
+      }
+    },
+    "second2|QUESTION_ANSWERING_GENERAL|is this statement true? answer yes or no first, then one sentence why: the first iphone went on sale in 2007.": {
+      "origin": "live",
+      "secondSource": {
+        "slug": "zk-qa-source",
+        "rank": 1,
+        "score": 0.157794,
+        "epoch": 78
+      },
+      "recordedAt": "2026-11-29T10:13:39.650Z",
+      "payMode": "key",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The first iPhone went on sale in 2007.",
+      "params": null,
+      "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+      "body": {
+        "miner_id": "780019",
+        "miner_name": "ZK Source-Excerpt QA Candidate",
+        "endpoint": "/answer",
+        "result": {
+          "as_of": "2026-11-29T10:13:44.184Z",
+          "attribution": "Answer produced with MiniMax (MiniMax-M2.5-highspeed, embo-01 for embeddings) under a commercial MiniMax plan held by zkasuran.",
+          "confidence": 0.95,
+          "intent": "QUESTION_ANSWERING",
+          "model": "MiniMax-M2.5-highspeed",
+          "source": "MiniMax language model",
+          "summary": "Yes. The original iPhone went on sale in the United States on June 29, 2007."
+        },
+        "result_shape": "raw",
+        "shape_error": "no_format",
+        "cost_usd": 0.01,
+        "duration_ms": 1295,
+        "timestamp": "2026-11-29T10:13:44.189745967Z",
+        "reasoning": "Intent: miner zk-qa-source given by the caller\nMiner: The user is asking a general knowledge question that requires a yes/no answer and a brief explanation. The ZK Source-Excerpt QA Candidate miner's /answer endpoint is designed for QUESTION_ANSWERING_GENERAL intent and accepts a 'question' parameter, which is suitable for this query.",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xdfbd9de51a932b75f019f7169c8b1504ce777b7a7a05c76706fd42d25991872f"
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xac9e37b899a49b031548db4d2110a1bb2e1c55b469a51ad3a5287060c9f8dfe9",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "5028",
+        "intent": "QUESTION_ANSWERING_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 78,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1795947224
+      },
+      "accountAfter": {
+        "at": "2026-11-29T10:13:45.943Z",
+        "escrowBalanceUsd": 2.83,
+        "effectiveBalanceUsd": 2.69,
+        "unbilledUsd": 0.14
+      }
     }
   },
   "ledger": [
@@ -28236,6 +29145,90 @@
       "receiptUsd": 0.01,
       "unbilledUsd": 1.12,
       "effectiveBalanceUsd": 2.95
+    },
+    {
+      "at": "2026-11-29T10:04:31.678Z",
+      "question": "Look up BOEING CO in the Texas corporate registry. Is it registered there and active?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.03,
+      "effectiveBalanceUsd": 2.8
+    },
+    {
+      "at": "2026-11-29T10:04:40.877Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Apollo 11 landed humans on the Moon in 1972.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.04,
+      "effectiveBalanceUsd": 2.79
+    },
+    {
+      "at": "2026-11-29T10:12:25.088Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The Bitcoin white paper was published in 2008.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.05,
+      "effectiveBalanceUsd": 2.78
+    },
+    {
+      "at": "2026-11-29T10:12:33.616Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Mount Everest is the highest mountain above sea level.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.06,
+      "effectiveBalanceUsd": 2.77
+    },
+    {
+      "at": "2026-11-29T10:12:39.080Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Ethereum moved from proof of work to proof of stake in 2019.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.07,
+      "effectiveBalanceUsd": 2.76
+    },
+    {
+      "at": "2026-11-29T10:12:45.806Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Canberra is the capital of Australia.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.08,
+      "effectiveBalanceUsd": 2.75
+    },
+    {
+      "at": "2026-11-29T10:12:51.372Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The first iPhone went on sale in 2010.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.09,
+      "effectiveBalanceUsd": 2.74
+    },
+    {
+      "at": "2026-11-29T10:12:57.046Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Apollo 11 landed humans on the Moon in 1969.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.1,
+      "effectiveBalanceUsd": 2.73
+    },
+    {
+      "at": "2026-11-29T10:13:20.918Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The Berlin Wall fell in 1989.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.11,
+      "effectiveBalanceUsd": 2.72
+    },
+    {
+      "at": "2026-11-29T10:13:27.523Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: Apollo 11 landed humans on the Moon in 1972.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.12,
+      "effectiveBalanceUsd": 2.71
+    },
+    {
+      "at": "2026-11-29T10:13:34.165Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The Berlin Wall fell in 1991.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.13,
+      "effectiveBalanceUsd": 2.7
+    },
+    {
+      "at": "2026-11-29T10:13:39.650Z",
+      "question": "Is this statement true? Answer yes or no first, then one sentence why: The first iPhone went on sale in 2007.",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.14,
+      "effectiveBalanceUsd": 2.69
     }
   ]
 }

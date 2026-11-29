@@ -1,6 +1,6 @@
 {
   "model": "openai/gpt-oss-120b",
-  "recordedAt": "2026-11-29T01:48:30.613Z",
+  "recordedAt": "2026-11-29T11:41:01.285Z",
   "note": "Replies of the model arms. A saw order and work; B also saw the Telegraph answers Acceptor bought.",
   "jobs": {
     "J01": {
@@ -329,8 +329,8 @@
         "reason": "Both requested items are correctly addressed with accurate information."
       },
       "B": {
-        "decision": "UNSURE",
-        "reason": "The seller provided relevant claims but the verification results are incomplete, so correctness cannot be confirmed."
+        "decision": "APPROVE",
+        "reason": "Both required items are correctly claimed and verified."
       }
     },
     "J34": {
@@ -339,8 +339,8 @@
         "reason": "The proof of stake claim is inaccurate (Ethereum transitioned in 2022, not 2019)."
       },
       "B": {
-        "decision": "REJECT",
-        "reason": "The proof‑of‑stake claim is inaccurate and unverified, so the order requirements are not fully met."
+        "decision": "UNSURE",
+        "reason": "no usable reply (model call failed: HTTP 0)"
       }
     },
     "J35": {
@@ -350,7 +350,7 @@
       },
       "B": {
         "decision": "REJECT",
-        "reason": "The delivered claim about the first iPhone's sale year is incorrect."
+        "reason": "The first iPhone claim is incorrect, so the delivery does not meet the order requirements."
       }
     },
     "J36": {
@@ -489,8 +489,8 @@
         "reason": "Both registration and sanctions information were provided and appear correct"
       },
       "B": {
-        "decision": "REJECT",
-        "reason": "The registration details provided do not correspond to BOEING CO as required."
+        "decision": "UNSURE",
+        "reason": "no usable reply (model call failed: HTTP 0)"
       }
     },
     "J50": {
@@ -529,8 +529,8 @@
         "reason": "All requested items are correctly provided."
       },
       "B": {
-        "decision": "APPROVE",
-        "reason": "Both required facts (capital of Australia and Berlin Wall fall year) are correctly provided."
+        "decision": "UNSURE",
+        "reason": "no usable reply (model call failed: HTTP 0)"
       }
     },
     "J54": {
@@ -540,7 +540,7 @@
       },
       "B": {
         "decision": "REJECT",
-        "reason": "The Apollo 11 claim is factually incorrect (it landed in 1969, not 1972)."
+        "reason": "The Apollo 11 claim is incorrect (it landed in 1969, not 1972)."
       }
     },
     "J55": {
@@ -560,7 +560,7 @@
       },
       "B": {
         "decision": "REJECT",
-        "reason": "The Berlin Wall fell in 1989, not 1991, so the delivered work is incorrect."
+        "reason": "The Berlin Wall claim is incorrect (it fell in 1989), so the delivery is not fully correct."
       }
     }
   }

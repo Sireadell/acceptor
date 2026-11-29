@@ -230,13 +230,13 @@ test("appeal: only one per job, and a refused appeal moves no money", async () =
   assert.equal(sent.length, 0);
 });
 
-test("appeal: a part the seller never delivered stays missing, so the job stays held", async () => {
+test("appeal: a part the seller never delivered stays missing, so the buyer is refunded", async () => {
   const dir = mkdtempSync(join(tmpdir(), "acceptor-appeal-"));
   const appealsDir = join(dir, "appeals");
   writeFileSync(receiptPath("own", 3, dir), JSON.stringify(heldReceipt()));
   saveAppeal(await signAppeal(seller, { rail: "own", chainId: 84532, contract: CONTRACT, jobId: 3, evidence: { "price:AAPL": { source: "https://example.com/aapl" } } }), appealsDir);
   const { publicClient, walletClient, sent } = chain();
   const out = await reconsiderHeld({ rail: "own", cfg: { address: CONTRACT, getJobAbi: [] }, jobId: 3, publicClient, walletClient }, { checker: evidenceChecker(true), dir, appealsDir, now: EXPIRES - 60 });
-  assert.equal(out.receipt.verdict, "HOLD");
-  assert.equal(sent.length, 0);
+  assert.equal(out.receipt.verdict, "REJECT");
+  assert.equal(sent.length, 1);
 });

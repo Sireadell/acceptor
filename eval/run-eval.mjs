@@ -108,11 +108,20 @@ async function askArm(job, evidence) {
 
 async function runModelArms(jobs, acceptor) {
   const out = {};
+  // --ask J33,J34: only these jobs get a fresh model B reply (their evidence changed).
+  // Everything else keeps the reply already recorded, since the model has nothing new to read.
+  const only = opt("ask", "") ? new Set(String(opt("ask", "")).split(",")) : null;
+  const saved = only && existsSync(ARMS_FILE) ? JSON.parse(readFileSync(ARMS_FILE, "utf8")).jobs : {};
   const queue = [...jobs];
   const worker = async () => {
     while (queue.length) {
       const job = queue.shift();
-      const [A, B] = [await askArm(job, null), await askArm(job, evidenceText(acceptor[job.id]))];
+      if (only && !only.has(job.id) && saved[job.id]) {
+        out[job.id] = saved[job.id];
+        continue;
+      }
+      const A = only && saved[job.id] ? saved[job.id].A : await askArm(job, null);
+      const B = await askArm(job, evidenceText(acceptor[job.id]));
       out[job.id] = { A, B };
       process.stdout.write(`${job.id} A:${A.decision} B:${B.decision}\n`);
     }
@@ -242,7 +251,7 @@ async function main() {
       model: JUDGE_MODEL,
       snapshot: file.builtAt,
       arms: Object.fromEntries(["A", "B", "C"].map((k) => [k, { badPaid: t.sc[k].badPaid, badStopped: t.sc[k].badStopped, goodPaid: t.sc[k].goodPaid, goodRefused: t.sc[k].goodRefused, goodHeld: t.sc[k].goodHeld, right: t.sc[k].right }])),
-      note: "All jobs and wallets are ours. True answers come from public records. The model arms use " + JUDGE_MODEL + ". See eval/results/RESULTS.md for every job and every miss.",
+      note: "All jobs and wallets are ours. True answers come from public records. The model arms use " + JUDGE_MODEL + ". A held job moves no money, and the job contract refunds the buyer one hour after it expires, so held bad work is money safe. Acceptor refuses a job when a required part was never delivered, because an appeal cannot add missing work. Model replies in arm B were re-asked only for jobs whose Telegraph evidence changed after a third miner was asked; the rest are older recordings. See eval/results/RESULTS.md for every job and every miss.",
     };
     writeFileSync(join(HERE, "results", "summary.json"), JSON.stringify(summary, null, 2) + "\n");
   }

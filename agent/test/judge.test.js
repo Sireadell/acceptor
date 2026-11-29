@@ -56,14 +56,15 @@ const noSpend = () => {
 const TEST_FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "fixtures", "telegraph.json");
 const replay = () => telegraphChecker({ live: false, useModel: false, fetchFn: noSpend, fixturesPath: TEST_FIXTURES });
 
-test("the demo trio: right, wrong and incomplete work", async () => {
+test("the demo trio: right, wrong and incomplete work (incomplete is refunded at once)", async () => {
   const t = replay();
   const a = await judgeJob({ jobId: 1, rail: "virtuals", order, deliverable: right }, { telegraph: t });
   const b = await judgeJob({ jobId: 2, rail: "virtuals", order, deliverable: wrong }, { telegraph: t });
   const c = await judgeJob({ jobId: 3, rail: "virtuals", order, deliverable: part }, { telegraph: t });
   assert.equal(a.verdict, "COMPLETE");
   assert.equal(b.verdict, "REJECT");
-  assert.equal(c.verdict, "HOLD");
+  assert.equal(c.verdict, "REJECT");
+  assert.ok(c.claims.some((x) => x.status === "missing"));
   assert.equal(a.costUsd, 0.02);
   assert.equal(a.spentUsd, 0);
   assert.equal(a.evidence, "recorded");
@@ -294,4 +295,22 @@ test("registry claims send the intent and its params; the node still picks the m
   assert.deepEqual(sent.params, { company: "Stripe, Inc.", jurisdiction: "Delaware" });
   assert.equal(sent.miner, undefined);
   assert.equal(c.supports, true);
+});
+
+test("a third miner is asked when the second source settled nothing", async () => {
+  const asked = [];
+  const tg = {
+    name: "telegraph",
+    canCheck: () => true,
+    check: async () => ({ source: "telegraph", priceUsd: 0.01, supports: null, answer: "Unverified", receipt: { mode: "recorded", minerName: "first" } }),
+    recheck: async (_c, { attempt }) => {
+      asked.push(attempt);
+      return attempt === 1
+        ? { source: "telegraph", priceUsd: 0.01, supports: null, answer: "[1,2,3]", receipt: { mode: "recorded", secondSource: { slug: "junk" } } }
+        : { source: "telegraph", priceUsd: 0.01, supports: false, answer: "No. It was 2022.", receipt: { mode: "recorded", secondSource: { slug: "good" } } };
+    },
+  };
+  const r = await judgeJob({ order: { type: "research", requires: ["Ethereum"] }, deliverable: { claims: ["Ethereum moved to proof of stake in 2019."] } }, { telegraph: tg, splitter: undefined });
+  assert.deepEqual(asked, [1, 2]);
+  assert.equal(r.verdict, "REJECT");
 });
