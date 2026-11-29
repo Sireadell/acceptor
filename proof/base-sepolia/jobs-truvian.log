@@ -1,0 +1,28 @@
+
+== 2026-11-29T21:46:52Z TESTNET Base Sepolia, own contract 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, judge 0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A (ours), Truvian transfer check ==
+own job 6 (right claim): opened https://sepolia.basescan.org/tx/0x980e23a38a8557e8efa2b42de2fe2875d6bda363b933b7d6e9960185cccbed23, submitted https://sepolia.basescan.org/tx/0x78283d597eda033cafc48a8c7078a631616a6ba93f732cb1b548947d07cca58f
+own job 7 (wrong claim): opened https://sepolia.basescan.org/tx/0x253d98b6993c4f3119bcfa76ebe0eedd307a2c690e59aaad0325c94c78db173c, submitted https://sepolia.basescan.org/tx/0x626b27b03b012a9577fcadbc03ed172274845d7079e824cec561254265417d3b
+outside checks plugged in: base-sepolia-public-rpc, truvian-preflight, truvian-diligence, truvian-transfer
+watching own jobs at 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92 for judge 0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A; Telegraph checks: recorded (free)
+job 6: judging (budget 10.00 USDC)
+job 6: REJECT | Rejected: 1 required claim(s) failed. "The order asked for a finding about "Base transfer status", and the delivered work does..." (the seller did not deliver it)
+job 6: checks 0.00 USD (mixed, spent 0.00); settlement reject settled 0x991511aead62c7691f44af3cb24cc0c045667d083dc6dda359bce1348164da37
+job 6: receipt C:\Users\DELL\acceptor\agent\receipts\own-6.json
+job 7: judging (budget 10.00 USDC)
+job 7: REJECT | Rejected: 2 required claim(s) failed. "The Base mainnet transfer 0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228..." (the checks say it is false); "The order asked for a finding about "Base transfer status", and the delivered work does..." (the seller did not deliver it)
+job 7: checks 0.00 USD (mixed, spent 0.00); settlement reject settled 0x5e61fb6535f28f72c626be10dfe1b2a02819d2069cbb73c11937aa06ae456901
+job 7: receipt C:\Users\DELL\acceptor\agent\receipts\own-7.json
+
+== 2026-11-29T21:48:47Z TESTNET Base Sepolia, own contract 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, judge 0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A (ours), Truvian transfer check ==
+own job 8 (right claim): opened https://sepolia.basescan.org/tx/0x84c376b63cb53e050c2a0924e12e31fd7a967484fac1799994af334b0dd63e61, submitted https://sepolia.basescan.org/tx/0xf80bc545e9d582c37f6f722641d601425b3cf2253c33cd9dce985f61894a6e1b
+own job 9 (wrong claim): opened https://sepolia.basescan.org/tx/0x68b62b79222aa09915a9ba81bc614580e2f9a5bbb97c0646bcc3c399cc871479, submitted https://sepolia.basescan.org/tx/0xedd47fed653e40ba7b7dade22ae7e9babd58005d0a4adae2a99e366e4ed076e9
+outside checks plugged in: base-sepolia-public-rpc, truvian-preflight, truvian-diligence, truvian-transfer
+watching own jobs at 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92 for judge 0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A; Telegraph checks: recorded (free)
+job 8: judging (budget 10.00 USDC)
+job 8: COMPLETE | Complete: all 1 required claim(s) checked and supported.
+job 8: checks 0.00 USD (mixed, spent 0.00); settlement complete settled 0x00f6c455242a8504a5bdab2e86e1c4e55404e1bd22d214f1517b6d90edc0cfe6
+job 8: receipt C:\Users\DELL\acceptor\agent\receipts\own-8.json
+job 9: judging (budget 10.00 USDC)
+job 9: REJECT | Rejected: 1 required claim(s) failed. "The Base mainnet transfer 0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228..." (the checks say it is false)
+job 9: checks 0.00 USD (mixed, spent 0.00); settlement reject settled 0x067a83e076989f6b5764b77d38af13428217a0f40df8224a520d8caf58fc79d4
+job 9: receipt C:\Users\DELL\acceptor\agent\receipts\own-9.json

@@ -166,7 +166,7 @@ The rules say *"Verified delivery rewards completed, independently checked work"
 
 - The ERC-8183 job contract is the reference kernel by [qntx](https://github.com/qntx/market-contract) (MIT), reused unchanged. The flat fee hook is ours. See [contracts/NOTICE.md](contracts/NOTICE.md).
 - Telegraph calls follow the official routes in [telegraph-mcp](https://github.com/telegraphprotocol/telegraph-mcp) (MIT).
-- Acceptor (disclosed: a friend's Season II entry) settles ERC-8183 jobs and calls Truvian's checks. Live proof: [two preflight calls](proof/truvian/live-checks.json), [one due diligence memo](proof/truvian/diligence-example.json) and [one job settled with their transfer check](proof/truvian/transfer-example.json). A joint job is planned and hasn't happened yet.
+- Acceptor (disclosed: a friend's Season II entry) settles ERC-8183 jobs and calls Truvian's checks. Live proof: [two preflight calls](proof/truvian/live-checks.json), [one due diligence memo](proof/truvian/diligence-example.json) and [one job settled with their transfer check](proof/truvian/transfer-example.json). Two jobs on our test contract were judged with their transfer check, one [paid](proof/base-sepolia/receipts/own-8.json) and one [refunded](proof/base-sepolia/receipts/own-9.json). A job where they sell and we judge is still planned.
 - Built for Telegraph Protocol Hackathon Season II, Apps & Agents track.
 
 Contact: [@sireadell](https://x.com/sireadell) on X.

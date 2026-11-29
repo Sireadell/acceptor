@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "rail": "own",
+  "chainId": 84532,
+  "contract": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+  "jobId": "8",
+  "job": {
+    "client": "0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4",
+    "provider": "0x33554e3Bda9bB17921aF6fCC239A69f212402e33",
+    "evaluator": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "budget": "10000000",
+    "paymentToken": "0xECc22a8F6fD62388498fBa19813E214605a2BDb3",
+    "expiredAt": 1795990116,
+    "statusAtJudging": "Submitted"
+  },
+  "deliverableHash": "0xbf70c03a558f3f080ef6010736053a518fe55787b25b85965bbcc5982f052c6e",
+  "deliverableIntegrity": "match",
+  "verdict": "COMPLETE",
+  "reason": "Complete: all 1 required claim(s) checked and supported.",
+  "claims": [
+    {
+      "id": "fact:1",
+      "text": "The Base mainnet transfer 0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57 went through.",
+      "required": true,
+      "kind": "fact",
+      "subject": "The Base mainnet transfer 0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57 went through.",
+      "expected": {
+        "true": true
+      },
+      "checks": [
+        {
+          "source": "telegraph",
+          "intent": "QUESTION_ANSWERING_GENERAL",
+          "priceUsd": 0,
+          "answer": null,
+          "supports": null,
+          "receipt": {
+            "mode": "recorded",
+            "found": false,
+            "question": "Is this statement true? Answer yes or no first, then one sentence why: The Base mainnet transfer 0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57 went through.",
+            "expectedIntent": "QUESTION_ANSWERING_GENERAL",
+            "note": "No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one."
+          }
+        },
+        {
+          "source": "base-sepolia-public-rpc",
+          "intent": "tx-status",
+          "priceUsd": 0,
+          "answer": "Transaction 0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57 was not found on Base Sepolia, so the claim could not be settled.",
+          "supports": null,
+          "receipt": {
+            "rpc": "https://sepolia.base.org",
+            "method": "eth_getTransactionReceipt",
+            "txHash": "0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57",
+            "network": "Base Sepolia",
+            "fetchedAt": "2026-11-29T21:49:35.608Z",
+            "found": false,
+            "blockNumber": null,
+            "status": null
+          }
+        },
+        {
+          "source": "truvian-transfer",
+          "intent": "tx-settled",
+          "priceUsd": 0,
+          "answer": "Transaction 0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57 on Base (chain id 8453) succeeded: it is in block 63937020 with 55990 confirmations. Sender 0x812a98b52094e626af59c5bfee6e9b5f36597029, recipient 0x25b9d186a368db5867c50b56f43b2f08cd3a016d, native value 0.000840771885513759 ETH. Fee paid: 0.000000525747383683 ETH (gas used 21000 at 0.025 gwei, 0.000000105 ETH of it burned as base fee (0.005 gwei), plus an L1 data fee of 0.000000000747383683 ETH). It moved no ERC-20 tokens.",
+          "supports": true,
+          "receipt": {
+            "service": "https://miner.truvian.xyz",
+            "kind": "tx-settled",
+            "request": {
+              "tx_hash": "0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57"
+            },
+            "status": "confirmed",
+            "settled": true,
+            "chain": "base",
+            "blockNumber": 63937020,
+            "confirmations": 55990,
+            "from": "0x812a98b52094e626af59c5bfee6e9b5f36597029",
+            "to": "0x25b9d186a368db5867c50b56f43b2f08cd3a016d",
+            "fetchedAt": "2026-11-29T21:49:36.655Z"
+          }
+        }
+      ],
+      "status": "supported"
+    }
+  ],
+  "costUsd": 0,
+  "spentUsd": 0,
+  "evidence": "mixed",
+  "splitter": {
+    "method": "rules"
+  },
+  "checkers": [
+    "order-terms",
+    "telegraph",
+    "base-sepolia-public-rpc",
+    "truvian-preflight",
+    "truvian-diligence",
+    "truvian-transfer"
+  ],
+  "order": {
+    "type": "research",
+    "ask": "Confirm whether the Base mainnet transfer 0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57 settled."
+  },
+  "deliverable": {
+    "claims": [
+      "The Base mainnet transfer 0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57 went through."
+    ]
+  },
+  "judgedAt": "2026-11-29T21:49:35.269Z",
+  "receiptHash": "0x1ca1742b000187219159034603fc37e617cdcd97cb64e504054a8a43298c1c90",
+  "receiptSignature": {
+    "scheme": "EIP-191",
+    "signer": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "signature": "0x93cbba2081eb1a8926ef377d703523875dda5b1bf3e8c851ce440588959361ae2ca2296462a2257148e770724de49d930e810f937c99ae62ed6f6af910894b291c",
+    "signedAt": "2026-11-29T21:49:36.971Z"
+  },
+  "settlement": {
+    "action": "complete",
+    "state": "settled",
+    "tx": "0x00f6c455242a8504a5bdab2e86e1c4e55404e1bd22d214f1517b6d90edc0cfe6",
+    "block": "65335558",
+    "status": "success"
+  }
+}
