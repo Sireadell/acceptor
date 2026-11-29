@@ -8,7 +8,7 @@ All wallets here are ours: buyer 0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4, sel
 | Ours (ERC-8183 + flat fee hook) | 2 | REJECT | [reject](https://sepolia.basescan.org/tx/0xdd3fd1fb3cb75f155fe88dcc02b372eae48d39c33fb79afe9f01e9d9c1cb5908) | receipts/own-2.json |
 | Ours (ERC-8183 + flat fee hook) | 3 | HOLD | no call, refund after expiry | receipts/own-3.json |
 | Ours (ERC-8183 + flat fee hook) | 4 | REJECT (a required part was never delivered) | [reject](https://sepolia.basescan.org/tx/0xe6c227df482110b92c5bcb43dd8f0443b2f78fbb49596e3fe92fdcc3d0d5ddf7) | receipts/own-4.json |
-| Ours (ERC-8183 + flat fee hook) | 5 | HOLD (no saved answer for either claim) | no call, refund after expiry | receipts/own-5.json |
+| Ours (ERC-8183 + flat fee hook) | 5 | HOLD (no saved answer for either claim) | no call; [buyer refunded](https://sepolia.basescan.org/tx/0x65c2b5864b7823f432a922b5fa1f81ffbb23e798b096c8f8cc36d9d18c8324e3) after expiry, [fee returned](https://sepolia.basescan.org/tx/0xd253f3cc8a192b670d13c69a4e0889deaf45c5fd2271fb27752ed5860de7efe2) | receipts/own-5.json |
 | Virtuals ACP | 485 | COMPLETE | [complete](https://sepolia.basescan.org/tx/0x0bf795b92d6cf469e53bb9824a1fd724c040a35ef431b0a5732bb6f0e1faa1d2) | receipts/virtuals-485.json |
 | Virtuals ACP | 486 | REJECT | [reject](https://sepolia.basescan.org/tx/0x7a56882ae5933a46ed71f317575105f657937f562faf199a61eaf3cc1b216dd3) | receipts/virtuals-486.json |
 | Virtuals ACP | 487 | HOLD | no call, refund after expiry | receipts/virtuals-487.json |
