@@ -1,0 +1,15 @@
+{
+  "about": "One live call to Truvian due diligence, with the memo signature checked through their free verify route (signedByThisShield true). Truvian recommended REVIEW, so Acceptor leaves such a claim unchecked. Outside check by Truvian, a separate Season II entry. Not counted as outside adoption.",
+  "at": "2026-11-29T19:07Z",
+  "request": {
+    "entity": "Coinbase Global, Inc.",
+    "jurisdiction": "United States"
+  },
+  "id": "EyZJMQRO",
+  "url": "https://truvian.xyz/api/work/EyZJMQRO",
+  "sha256": "fa43128906dffb51d28274fa186e801a3aa2ddeff0f436b1a3fe3ad8e046bce8",
+  "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+  "signature": "0xf1dbafa9932f164c51a32d37318e5c8e190288020deadc05d9b42c82be8ade741f82dc738ed4db1d4b42cb81b54f95a882ff94b1ebb8aa0a8b64ca7c34afff061b",
+  "recommendation": "REVIEW",
+  "recommendationRule": "nothing rules the counterparty out, but at least one finding needs a person"
+}

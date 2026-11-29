@@ -23,6 +23,30 @@
       "priceUsd": 0,
       "timeoutMs": 60000,
       "disclosure": "Outside check by Truvian, a separate Season II entry. Not counted as outside adoption."
+    },
+    {
+      "name": "truvian-diligence",
+      "adapter": "truvian-diligence",
+      "url": "https://truvian.xyz/api/diligence",
+      "network": "Truvian due diligence: sanctions, registry, wallets, signed memo",
+      "handles": [
+        "counterparty-diligence"
+      ],
+      "priceUsd": 0,
+      "timeoutMs": 120000,
+      "disclosure": "Outside check by Truvian, a separate Season II entry. Not counted as outside adoption."
+    },
+    {
+      "name": "truvian-transfer",
+      "adapter": "truvian-transfer",
+      "url": "https://miner.truvian.xyz/transfer",
+      "network": "16 chains including Solana",
+      "handles": [
+        "tx-settled"
+      ],
+      "priceUsd": 0,
+      "timeoutMs": 30000,
+      "disclosure": "Outside check by Truvian, a separate Season II entry. Not counted as outside adoption."
     }
   ]
 }

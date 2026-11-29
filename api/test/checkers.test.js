@@ -9,7 +9,7 @@ const { makeChecker, loadRegistry, DEFAULT_REGISTRY } = await import('../src/che
 const { kindsOf } = await import('../src/kinds.js');
 
 test('claims naming a transaction hash are spotted as tx-status', () => {
-  assert.deepEqual(kindsOf({ text: `Paid in ${OK_TX}` }), ['tx-status']);
+  assert.deepEqual(kindsOf({ text: `Paid in ${OK_TX}` }), ['tx-status', 'tx-settled']);
   assert.deepEqual(kindsOf({ text: 'No hash here' }), []);
   assert.deepEqual(kindsOf({ text: 'x', kind: 'wallet-balance' }), ['wallet-balance']);
 });

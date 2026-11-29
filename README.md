@@ -42,7 +42,7 @@ A missing part is a REJECT, not a HOLD, because an appeal can't add work that wa
 
 Every verdict gets a receipt: the order, each claim, each Telegraph answer with its price, and the verdict. The judge signs the receipt (an EIP-191 signature, a standard wallet signature anyone can check), and the receipt's fingerprint goes into the settlement transaction. `npm run verify-receipt` matches a receipt to its transaction and prints MATCH or NO MATCH.
 
-Two more rules. Our own Telegraph answer providers (TxLens, Telegraph Sentinel, AskLens) never count as evidence. If the router picks one, another provider decides. And outside checks, like [Truvian](https://truvian.xyz)'s, are optional and fail closed: if they error or time out, the claim counts as not checked, never as passed.
+Two more rules. Our own Telegraph answer providers (TxLens, Telegraph Sentinel, AskLens) never count as evidence. If the router picks one, another provider decides. And outside checks are plug-ins that fail closed: if they error, time out or can't decide, the claim counts as not checked, never as passed. Four of [Truvian](https://truvian.xyz)'s checks are wired in: token safety and wallet holdings (preflight), counterparty due diligence, and transfer verify across 16 chains. Every signed Truvian memo is verified through their free verify route before it is used.
 
 ## The test: 56 jobs, three judges
 
@@ -166,7 +166,7 @@ The rules say *"Verified delivery rewards completed, independently checked work"
 
 - The ERC-8183 job contract is the reference kernel by [qntx](https://github.com/qntx/market-contract) (MIT), reused unchanged. The flat fee hook is ours. See [contracts/NOTICE.md](contracts/NOTICE.md).
 - Telegraph calls follow the official routes in [telegraph-mcp](https://github.com/telegraphprotocol/telegraph-mcp) (MIT).
-- Acceptor (disclosed: a friend's Season II entry) settles ERC-8183 jobs and calls Truvian's checks. Two live calls are in [proof/truvian/live-checks.json](proof/truvian/live-checks.json). A joint job is planned and hasn't happened yet.
+- Acceptor (disclosed: a friend's Season II entry) settles ERC-8183 jobs and calls Truvian's checks. Live proof: [two preflight calls](proof/truvian/live-checks.json), [one due diligence memo](proof/truvian/diligence-example.json) and [one job settled with their transfer check](proof/truvian/transfer-example.json). A joint job is planned and hasn't happened yet.
 - Built for Telegraph Protocol Hackathon Season II, Apps & Agents track.
 
 Contact: [@sireadell](https://x.com/sireadell) on X.

@@ -107,18 +107,8 @@ async function truvianPreflight(entry, claim) {
   if (!body) return notChecked('the claim does not carry the fields this check needs');
 
   const now = Date.now();
-  while (TRUVIAN_MINUTE.length && now - TRUVIAN_MINUTE[0] > 60_000) TRUVIAN_MINUTE.shift();
-  if (TRUVIAN_MINUTE.length >= TRUVIAN_BURST_PER_MIN) return notChecked('their limit of 3 runs a minute would be passed');
-
-  try {
-    const statsRes = await fetch(`${base}/api/stats`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
-    const stats = statsRes.ok ? await statsRes.json() : null;
-    const left = stats?.you?.checksLeftToday;
-    if (typeof left !== 'number') return notChecked('their free allowance could not be read');
-    if (left <= 0) return notChecked('their free allowance for today (5 runs per address) is used up');
-  } catch (err) {
-    return notChecked(`their free allowance could not be read (${err.message})`);
-  }
+  const blocked = await allowanceOk(base, now);
+  if (blocked) return notChecked(blocked);
 
   let out;
   try {
@@ -130,6 +120,8 @@ async function truvianPreflight(entry, claim) {
   const memo = out?.memo;
   const decision = String(memo?.decision ?? '').toUpperCase();
   if (out?.type !== 'memo' || !decision) return notChecked('the reply was not a decision memo');
+  const signed = await memoSigned(base, out);
+  if (!signed.ok) return notChecked('the memo signature did not check out', { memoId: out.id ?? null });
   const supports = decision === 'VERIFIED' || decision === 'HOLD' ? true : decision === 'REJECT' ? false : null;
   const meaning = supports === true ? 'no finding against the claim' : supports === false ? 'a blocking finding against the claim' : 'they could not settle it (REVIEW)';
   return {
@@ -137,13 +129,123 @@ async function truvianPreflight(entry, claim) {
     answer: `Truvian ${body.mode} desk decided ${decision}: ${meaning}.`,
     receipt: {
       service: base, kind, mode: body.mode, decision, request: body,
-      memoId: out.id ?? null, sha256: out.sha256 ?? null, signer: out.signer ?? null, signature: out.signature ?? null, memoUrl: out.url ?? null,
+      memoId: out.id ?? null, sha256: out.sha256 ?? null, signer: out.signer ?? null, signature: out.signature ?? null, signatureChecked: true, memoUrl: out.url ?? null,
       fetchedAt: new Date().toISOString(),
     },
   };
 }
 
-export const ADAPTERS = { 'evm-tx-receipt': evmTxReceipt, 'http-json': httpJson, 'truvian-preflight': truvianPreflight };
+
+// Every Shield memo is signed. We ask their free verify route to recover the
+// signer from the memo and signature; a memo that does not check out is not used.
+async function memoSigned(base, out) {
+  try {
+    const v = await postJson(`${base}/api/memo/verify`, { memo: out.memo, signature: out.signature });
+    return { ok: v?.signedByThisShield === true, recoveredSigner: v?.recoveredSigner ?? null };
+  } catch (err) {
+    return { ok: false, recoveredSigner: null, error: err.message };
+  }
+}
+
+// Their free allowance (5 runs a day per address, 3 a minute), read before every run.
+async function allowanceOk(base, now) {
+  while (TRUVIAN_MINUTE.length && now - TRUVIAN_MINUTE[0] > 60_000) TRUVIAN_MINUTE.shift();
+  if (TRUVIAN_MINUTE.length >= TRUVIAN_BURST_PER_MIN) return 'their limit of 3 runs a minute would be passed';
+  try {
+    const statsRes = await fetch(`${base}/api/stats`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const stats = statsRes.ok ? await statsRes.json() : null;
+    const left = stats?.you?.checksLeftToday;
+    if (typeof left !== 'number') return 'their free allowance could not be read';
+    if (left <= 0) return 'their free allowance for today (5 runs per address) is used up';
+  } catch (err) {
+    return `their free allowance could not be read (${err.message})`;
+  }
+  return null;
+}
+
+// Adapter: Truvian's due diligence (POST /api/diligence).
+//   counterparty-diligence  expected { entity, jurisdiction, recommendation?, wallets?, purpose? }
+// Their answer is memo.recommendation: PROCEED, REVIEW or DECLINE. REVIEW means a
+// person has to look, so it is "not checked". When the seller reported a
+// recommendation, an equal one supports the claim and a different one does not.
+async function truvianDiligence(entry, claim) {
+  const base = new URL(entry.url).origin;
+  const kind = 'counterparty-diligence';
+  const notChecked = (why, extra = {}) => ({
+    supports: null,
+    answer: `Not checked: ${why}`,
+    receipt: { service: base, kind, fetchedAt: new Date().toISOString(), notChecked: true, why, ...extra },
+  });
+  const e = claim.expected || {};
+  if (!e.entity || !e.jurisdiction) return notChecked('the claim does not carry the company name and jurisdiction this check needs');
+  const body = { entity: e.entity, jurisdiction: e.jurisdiction, ...(Array.isArray(e.wallets) && e.wallets.length ? { wallets: e.wallets.slice(0, 3) } : {}), ...(e.purpose ? { purpose: e.purpose } : {}) };
+  const now = Date.now();
+  const blocked = await allowanceOk(base, now);
+  if (blocked) return notChecked(blocked);
+  let out;
+  try {
+    TRUVIAN_MINUTE.push(now);
+    out = await postJson(entry.url, body, entry.timeoutMs || 120_000);
+  } catch (err) {
+    return notChecked(`the service did not answer (${err.message})`);
+  }
+  const rec = String(out?.memo?.recommendation ?? '').toUpperCase();
+  if (!out?.memo || !['PROCEED', 'REVIEW', 'DECLINE'].includes(rec)) return notChecked('the reply was not a recommendation memo');
+  const signed = await memoSigned(base, out);
+  if (!signed.ok) return notChecked('the memo signature did not check out', { memoId: out.id ?? null });
+  const wanted = typeof e.recommendation === 'string' ? e.recommendation.toUpperCase() : null;
+  const supports = rec === 'REVIEW' ? null : wanted ? rec === wanted : rec === 'PROCEED';
+  const meaning = rec === 'REVIEW' ? 'a person has to look, so it is not settled' : wanted ? (rec === wanted ? 'the same as the delivered work' : `different from the delivered ${wanted}`) : rec === 'PROCEED' ? 'no reason to decline' : 'a reason to decline';
+  return {
+    supports,
+    answer: `Truvian due diligence recommends ${rec}: ${meaning}.`,
+    receipt: {
+      service: base, kind, request: body, recommendation: rec,
+      memoId: out.id ?? null, sha256: out.sha256 ?? null, signer: out.signer ?? null, signature: out.signature ?? null,
+      signatureChecked: true, memoUrl: out.url ? `${base}${out.url}` : null, fetchedAt: new Date().toISOString(),
+    },
+  };
+}
+
+// Adapter: Truvian's miner, "did this transfer settle?" (GET /transfer, no limit).
+//   tx-settled  the claim text carries the transaction hash; expected.chain is optional
+// settled true means it went through, false that it failed. Not found, an unknown
+// chain or any error is "not checked".
+async function truvianTransfer(entry, claim) {
+  const kind = 'tx-settled';
+  const base = new URL(entry.url).origin;
+  const notChecked = (why, extra = {}) => ({
+    supports: null,
+    answer: `Not checked: ${why}`,
+    receipt: { service: base, kind, fetchedAt: new Date().toISOString(), notChecked: true, why, ...extra },
+  });
+  const txHash = txHashIn(claim.text);
+  if (!txHash) return notChecked('no transaction hash in the claim');
+  const url = new URL(entry.url);
+  url.searchParams.set('tx_hash', txHash);
+  if (claim.expected?.chain) url.searchParams.set('chain', String(claim.expected.chain));
+  let out;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(entry.timeoutMs || 30_000) });
+    if (!res.ok) return notChecked(`the service answered HTTP ${res.status}`);
+    out = await res.json();
+  } catch (err) {
+    return notChecked(`the service did not answer (${err.message})`);
+  }
+  if (typeof out?.settled !== 'boolean') return notChecked('the reply did not say whether the transfer settled');
+  const wantsFailure = claimsFailure(claim.text);
+  return {
+    supports: wantsFailure ? !out.settled : out.settled,
+    answer: String(out.answer ?? `Transfer ${out.status ?? 'status unknown'}.`).slice(0, 600),
+    receipt: {
+      service: base, kind, request: { tx_hash: txHash, ...(claim.expected?.chain ? { chain: claim.expected.chain } : {}) },
+      status: out.status ?? null, settled: out.settled, chain: out.chain ?? null, blockNumber: out.block_number ?? null,
+      confirmations: out.confirmations ?? null, from: out.from ?? null, to: out.to ?? null, fetchedAt: new Date().toISOString(),
+    },
+  };
+}
+
+export const ADAPTERS = { 'evm-tx-receipt': evmTxReceipt, 'http-json': httpJson, 'truvian-preflight': truvianPreflight, 'truvian-diligence': truvianDiligence, 'truvian-transfer': truvianTransfer };
 
 function validateEntry(e, i) {
   const where = `checkers.json entry ${i + 1}`;

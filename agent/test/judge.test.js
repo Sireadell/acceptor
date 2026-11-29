@@ -314,3 +314,17 @@ test("a third miner is asked when the second source settled nothing", async () =
   assert.deepEqual(asked, [1, 2]);
   assert.equal(r.verdict, "REJECT");
 });
+
+test("a counterparty check is a required claim only when the order asks for one, and a missing one is REJECT", async () => {
+  const { splitClaims } = await import("../src/claims.js");
+  const order = { type: "due_diligence", company: "Acme Inc.", jurisdiction: "United States", requires: ["counterparty_check"] };
+  const has = await splitClaims(order, { company: "Acme Inc.", counterparty: { recommendation: "proceed" } }, { splitter: "rules" });
+  const c = has.claims.find((x) => x.kind === "counterparty-diligence");
+  assert.equal(c.required, true);
+  assert.equal(c.expected.recommendation, "PROCEED");
+  assert.equal(c.expected.jurisdiction, "United States");
+  const none = await splitClaims(order, { company: "Acme Inc." }, { splitter: "rules" });
+  assert.ok(none.claims.some((x) => x.id === "counterparty" && x.missing));
+  const optional = await splitClaims({ ...order, requires: ["registration"] }, { company: "Acme Inc.", counterparty: { recommendation: "PROCEED" } }, { splitter: "rules" });
+  assert.equal(optional.claims.find((x) => x.kind === "counterparty-diligence").required, false);
+});

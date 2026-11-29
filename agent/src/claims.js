@@ -92,6 +92,28 @@ function splitDueDiligence(order, work) {
   } else if (requires.includes("sanctions")) {
     claims.push(missing("sanctions", "a sanctions screening"));
   }
+  // A counterparty check: the seller reports a recommendation (PROCEED, REVIEW or
+  // DECLINE). Only an outside check that runs that kind of check can settle it.
+  const wantsCounterparty = requires.includes("counterparty_check");
+  const delivered = work.counterparty && typeof work.counterparty.recommendation === "string" ? work.counterparty.recommendation.toUpperCase() : null;
+  if (delivered) {
+    claims.push({
+      id: "counterparty",
+      text: `A counterparty check on ${company} recommends ${delivered}.`,
+      required: wantsCounterparty,
+      kind: "counterparty-diligence",
+      subject: company,
+      expected: {
+        entity: company,
+        jurisdiction: order.jurisdiction || work.registration?.jurisdiction || null,
+        recommendation: delivered,
+        ...(Array.isArray(order.wallets) ? { wallets: order.wallets } : {}),
+        ...(order.purpose ? { purpose: order.purpose } : {}),
+      },
+    });
+  } else if (wantsCounterparty) {
+    claims.push(missing("counterparty", "a counterparty check"));
+  }
   return claims;
 }
 

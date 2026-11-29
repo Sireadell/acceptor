@@ -1,0 +1,12 @@
+{
+  "about": "One job judged through the Acceptor API with Truvian transfer verify as a source. The claim named a Base mainnet transfer; Truvian answered settled true and the claim was supported. Base Sepolia public RPC could not find that transaction (it is on mainnet), so it stayed not checked. Outside check by Truvian, a separate Season II entry. Not counted as outside adoption.",
+  "at": "2026-11-29T19:20Z",
+  "txHash": "0x82e8e8e2d8310b0e222e13e76ef6fb13ff52015848891382d692cd30228f9f57",
+  "chain": "base",
+  "verdict": "COMPLETE",
+  "truvianTransfer": {
+    "settled": true,
+    "status": "confirmed",
+    "blockNumber": 63937020
+  }
+}
