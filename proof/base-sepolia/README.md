@@ -14,3 +14,5 @@ All wallets here are ours: buyer 0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4, sel
 Contracts: ours 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92 (reused qntx ERC-8183 kernel, MIT), flat fee hook 0xB37C4439B1578aa034433f130ed3dfbff4944A46 (ours). Virtuals ACP 0x0b93793923CD5De81850aF8604a233f3f24d461e.
 
 Each settlement sends the receipt hash as its reason. Opening and submit transactions: see jobs.log.
+
+Note on the two HOLD rows (own job 3, Virtuals job 487): both delivered work with a required part left out. They were judged under the first rule, which held such jobs. Today Acceptor refuses them, because an appeal cannot add a missing part and waiting only delays the buyer's refund. A HOLD is now used when the evidence is thin or the sources disagree. These two jobs are shown as they happened; they were not re-run.
