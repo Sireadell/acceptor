@@ -1,0 +1,11 @@
+== 2026-11-30T09:57:27Z TESTNET Base Sepolia, contract 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, outside seller 0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3
+job 10 opened https://sepolia.basescan.org/tx/0x84874d19ba2b689d089b3c7319bb42f25c5ef2e729b2f3d5f73b1242fbc386a3, expires 2026-12-01T09:57:13Z
+Next: the seller calls setBudget(10, 0xECc22a8F6fD62388498fBa19813E214605a2BDb3, 10000000, 0x), then run: fund 10
+job 10 funded https://sepolia.basescan.org/tx/0xeff3dace8a9271805d4e226cec417a030297a43a964bea554d25946a93029ec5
+Next: the seller sends the report file and calls submit(10, keccak256 of the file, 0x)
+job 10: report matches the submitted hash 0x070d66872a1b546ddc3f60558b9aaf0103fc3b5656286945721c40a250efcf52
+watching own jobs at 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92 for judge 0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A; Telegraph checks: LIVE (paid)
+job 10: judging (budget 10.00 USDC)
+job 10: COMPLETE | Complete: all 2 required claim(s) checked and supported.
+job 10: checks 0.03 USD (live, spent 0.03); settlement complete settled 0x686539051f101d6b60b729a57a7561961df8324d2b453096c4a2063e57ba5455
+job 10: receipt C:\Users\DELL\acceptor\agent\receipts\own-10.json

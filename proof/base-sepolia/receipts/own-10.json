@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "rail": "own",
+  "chainId": 84532,
+  "contract": "0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92",
+  "jobId": "10",
+  "job": {
+    "client": "0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4",
+    "provider": "0xD9b454154e13dD152C08d5ea7311f4d1a804e3A3",
+    "evaluator": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "budget": "10000000",
+    "paymentToken": "0xECc22a8F6fD62388498fBa19813E214605a2BDb3",
+    "expiredAt": 1796119033,
+    "statusAtJudging": "Submitted"
+  },
+  "deliverableHash": "0x070d66872a1b546ddc3f60558b9aaf0103fc3b5656286945721c40a250efcf52",
+  "deliverableIntegrity": "match",
+  "verdict": "COMPLETE",
+  "reason": "Complete: all 2 required claim(s) checked and supported.",
+  "claims": [
+    {
+      "id": "registration",
+      "text": "Circle Internet Group, Inc. is registered in US-DE and active.",
+      "required": true,
+      "kind": "registration",
+      "subject": "Circle Internet Group, Inc.",
+      "expected": {
+        "jurisdiction": "US-DE",
+        "active": true
+      },
+      "checks": [
+        {
+          "source": "telegraph",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "priceUsd": 0.01,
+          "answer": "{\"legal_name\":\"CIRCLE INTERNET GROUP, INC.\",\"registration_id\":\"254900HFVVR6NPMQVN93\",\"active\":true,\"jurisdiction\":\"US-DE\",\"registered_address\":\"C/O THE CORPORATION TRUST COMPANY, CORPORATION TRUST CENTER, 1209 ORANGE ST, WILMINGTON, US-DE, 19801, US\",\"incorporated\":\"2024-03-19\"}",
+          "supports": true,
+          "receipt": {
+            "mode": "live",
+            "payMode": "key",
+            "at": "2026-11-30T10:34:48.680Z",
+            "question": "Look up Circle Internet Group, Inc. in the US-DE corporate registry. Is it registered there and active?",
+            "expectedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "routedIntent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "intentMatched": true,
+            "minerId": "6223",
+            "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+            "signalHash": "0x699271cf830ad22761c6d1ff5213b7c49b34643fe6e214623f22bd8ab16b1474",
+            "paymentReceipt": {
+              "receipt_hash": "0xdc1dfc278801cd3c9ee704c8c0b6c350aef2fc8d312617e119065528950a5b5e",
+              "rail": "escrow",
+              "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+              "miner": "6240",
+              "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 86,
+              "settlement": "epoch",
+              "chain": "telegraph",
+              "timestamp": 1796034901
+            },
+            "payer": null,
+            "accountAfter": {
+              "at": "2026-11-30T10:35:02.456Z",
+              "escrowBalanceUsd": 2.69,
+              "effectiveBalanceUsd": 2.68,
+              "unbilledUsd": 0.01
+            },
+            "fulfillment": {
+              "status": "answered",
+              "complete": null,
+              "provenance": null,
+              "answeredBy": {
+                "minerId": "6223",
+                "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                "parts": null
+              },
+              "payments": [
+                {
+                  "minerId": "6240",
+                  "minerName": null,
+                  "amountUsd": 0.01,
+                  "receiptHash": "0xdc1dfc278801cd3c9ee704c8c0b6c350aef2fc8d312617e119065528950a5b5e"
+                }
+              ],
+              "missing": null,
+              "stopped": null,
+              "conflicts": null,
+              "fieldStatus": {
+                "legal_name": "ok",
+                "registration_id": "ok",
+                "active": "ok",
+                "jurisdiction": "ok",
+                "registered_address": "ok",
+                "incorporated": "ok"
+              },
+              "priceUsd": 0.01
+            },
+            "gradedBy": "rules",
+            "matchNote": null
+          }
+        }
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "sanctions",
+      "text": "Circle Internet Group, Inc. has no match on sanctions lists.",
+      "required": true,
+      "kind": "sanctions",
+      "subject": "Circle Internet Group, Inc.",
+      "expected": {
+        "match": false
+      },
+      "checks": [
+        {
+          "source": "telegraph",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "priceUsd": 0.01,
+          "answer": "{\"name\":\"Circle Internet Group, Inc.\",\"matched\":false,\"matches\":null,\"lists\":null,\"match_score\":null}",
+          "supports": null,
+          "receipt": {
+            "mode": "live",
+            "payMode": "key",
+            "at": "2026-11-30T10:35:02.457Z",
+            "question": "Screen \"Circle Internet Group, Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+            "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "routedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "intentMatched": true,
+            "minerId": "9002",
+            "minerName": "TxLens",
+            "signalHash": "0x0acfc17de11bc1e7a6ff9095f8c03798968530ffe363273965d7f5065c13a8ba",
+            "paymentReceipt": {
+              "receipt_hash": "0xec1bf9187699e73cb3cc129b7a8cb997113c0b20e388f8c2095ba81d2db6cd87",
+              "rail": "escrow",
+              "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+              "miner": "6121",
+              "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 86,
+              "settlement": "epoch",
+              "chain": "telegraph",
+              "timestamp": 1796034921
+            },
+            "payer": null,
+            "accountAfter": {
+              "at": "2026-11-30T10:35:21.668Z",
+              "escrowBalanceUsd": 2.69,
+              "effectiveBalanceUsd": 2.67,
+              "unbilledUsd": 0.02
+            },
+            "fulfillment": {
+              "status": "answered",
+              "complete": null,
+              "provenance": null,
+              "answeredBy": {
+                "minerId": "9002",
+                "minerName": "TxLens",
+                "parts": null
+              },
+              "payments": [
+                {
+                  "minerId": "6121",
+                  "minerName": null,
+                  "amountUsd": 0.01,
+                  "receiptHash": "0xec1bf9187699e73cb3cc129b7a8cb997113c0b20e388f8c2095ba81d2db6cd87"
+                }
+              ],
+              "missing": null,
+              "stopped": null,
+              "conflicts": null,
+              "fieldStatus": {
+                "name": "ok",
+                "matched": "ok",
+                "matches": "missing",
+                "lists": "missing",
+                "match_score": "missing"
+              },
+              "priceUsd": 0.01
+            },
+            "gradedBy": "rules",
+            "matchNote": "Answered by one of our own miners (TxLens), which does not count as evidence."
+          },
+          "ownMiner": true
+        },
+        {
+          "source": "telegraph",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "priceUsd": 0.01,
+          "answer": "{\"name\":\"Circle Internet Group, Inc.\",\"matched\":false,\"matches\":null,\"lists\":[\"OFAC SDN (2026-11-23)\",\"US Consolidated Screening List (2026-11-29)\",\"UK Sanctions List (2026-11-26)\",\"EU Financial Sanctions (2026-11-27)\",\"UN Security Council Consolidated List (2026-11-29)\"],\"match_score\":0}",
+          "supports": true,
+          "receipt": {
+            "mode": "live",
+            "payMode": "key",
+            "at": "2026-11-30T10:35:28.795Z",
+            "question": "Screen \"Circle Internet Group, Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+            "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "secondSource": {
+              "slug": "cachet-sanctions",
+              "rank": 2,
+              "score": 0.1957,
+              "epoch": 86
+            },
+            "routedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "intentMatched": true,
+            "minerId": "804211",
+            "minerName": "Cachet Sanctions",
+            "signalHash": "0x6f20b4474caccf1cc8c479787325a3b4dbd07cdbe83e23a959af12e97007b9fa",
+            "paymentReceipt": {
+              "receipt_hash": "0x8857820140152f5c33204355b08bc0c1301d9f72dc635147b73d8153b8f8db64",
+              "rail": "escrow",
+              "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+              "miner": "6209",
+              "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 86,
+              "settlement": "epoch",
+              "chain": "telegraph",
+              "timestamp": 1796034941
+            },
+            "payer": null,
+            "accountAfter": {
+              "at": "2026-11-30T10:35:42.531Z",
+              "escrowBalanceUsd": 2.69,
+              "effectiveBalanceUsd": 2.66,
+              "unbilledUsd": 0.03
+            },
+            "fulfillment": {
+              "status": "answered",
+              "complete": null,
+              "provenance": null,
+              "answeredBy": {
+                "minerId": "804211",
+                "minerName": "Cachet Sanctions",
+                "parts": null
+              },
+              "payments": [
+                {
+                  "minerId": "6209",
+                  "minerName": null,
+                  "amountUsd": 0.01,
+                  "receiptHash": "0x8857820140152f5c33204355b08bc0c1301d9f72dc635147b73d8153b8f8db64"
+                }
+              ],
+              "missing": null,
+              "stopped": null,
+              "conflicts": null,
+              "fieldStatus": {
+                "name": "ok",
+                "matched": "ok",
+                "matches": "missing",
+                "lists": "ok",
+                "match_score": "ok"
+              },
+              "priceUsd": 0.01
+            },
+            "gradedBy": "rules",
+            "matchNote": null
+          },
+          "secondSource": true
+        }
+      ],
+      "status": "supported",
+      "secondSourceAsked": true
+    }
+  ],
+  "costUsd": 0.03,
+  "spentUsd": 0.03,
+  "evidence": "live",
+  "account": {
+    "at": "2026-11-30T10:35:42.531Z",
+    "escrowBalanceUsd": 2.69,
+    "effectiveBalanceUsd": 2.66,
+    "unbilledUsd": 0.03,
+    "receiptsTotalUsd": 0.03,
+    "note": "Unbilled is the account total from its balance call, shown next to this job's receipts. A gap is not explained here."
+  },
+  "splitter": {
+    "method": "rules"
+  },
+  "checkers": [
+    "order-terms",
+    "telegraph"
+  ],
+  "order": {
+    "type": "due_diligence",
+    "company": "Circle Internet Group, Inc.",
+    "requires": [
+      "registration",
+      "sanctions"
+    ],
+    "ask": "Confirm where Circle Internet Group, Inc. is registered and whether it is active, and screen it against sanctions lists."
+  },
+  "deliverable": {
+    "company": "Circle Internet Group, Inc.",
+    "registration": {
+      "jurisdiction": "US-DE",
+      "active": true
+    },
+    "sanctions": {
+      "match": false
+    },
+    "truvian": {
+      "memo": "rgELODtn",
+      "url": "https://truvian.xyz/api/work/rgELODtn",
+      "sha256": "187d6c31343dad0af6326c314acdff5e7962dedd8c101b9c05c753c650eb5ea5",
+      "signer": "0x956aECB0b0DEfC2f2631C26ec0FF7366Ebb53245",
+      "signature": "0x2c4949110f4ad877c1e801b8ffaaa0c0e6f76cb45ea15c1c814e0001ceeea63709ea4f74abf5621ef210118b54906b0ae05dabad19d268c6fc2afed707ec066c1c",
+      "legalName": "CIRCLE INTERNET GROUP, INC.",
+      "registrationId": "254900HFVVR6NPMQVN93",
+      "verify": "POST https://truvian.xyz/api/memo/verify with {memo, signature} from the url"
+    }
+  },
+  "judgedAt": "2026-11-30T10:34:48.677Z",
+  "receiptHash": "0x3c31acdcd6bcecc808f123aff6b6728e481c8e9b0daea9b8fb47839605945e13",
+  "receiptSignature": {
+    "scheme": "EIP-191",
+    "signer": "0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A",
+    "signature": "0xdae6748e6bd5c581784a541aa4f0439b3cc890cf96a6bc3e9d14433ee0403c4503575dd5d046a681ee3a937470beea0dafebb78b9849822c34f1c8343ff23aa51c",
+    "signedAt": "2026-11-30T10:35:43.308Z"
+  },
+  "settlement": {
+    "action": "complete",
+    "state": "settled",
+    "tx": "0x686539051f101d6b60b729a57a7561961df8324d2b453096c4a2063e57ba5455",
+    "block": "65565391",
+    "status": "success"
+  }
+}

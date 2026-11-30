@@ -13,6 +13,7 @@ All wallets here are ours: buyer 0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4, sel
 | Ours (ERC-8183 + flat fee hook) | 7 | REJECT (same setup mistake, plus the claim said the transfer failed) | [buyer refunded](https://sepolia.basescan.org/tx/0x5e61fb6535f28f72c626be10dfe1b2a02819d2069cbb73c11937aa06ae456901) | receipts/own-7.json |
 | Ours (ERC-8183 + flat fee hook) | 8 | COMPLETE, Truvian transfer check says the Base transfer settled | [seller paid](https://sepolia.basescan.org/tx/0x00f6c455242a8504a5bdab2e86e1c4e55404e1bd22d214f1517b6d90edc0cfe6) | receipts/own-8.json |
 | Ours (ERC-8183 + flat fee hook) | 9 | REJECT, the claim said the transfer failed, Truvian says it settled | [buyer refunded](https://sepolia.basescan.org/tx/0x067a83e076989f6b5764b77d38af13428217a0f40df8224a520d8caf58fc79d4) | receipts/own-9.json |
+| Ours (ERC-8183 + flat fee hook) | 10 | COMPLETE (outside seller, Truvian's wallet; Telegraph checks only, $0.03) | [seller paid 9.90 of 10](https://sepolia.basescan.org/tx/0x686539051f101d6b60b729a57a7561961df8324d2b453096c4a2063e57ba5455) | receipts/own-10.json |
 | Virtuals ACP | 485 | COMPLETE | [complete](https://sepolia.basescan.org/tx/0x0bf795b92d6cf469e53bb9824a1fd724c040a35ef431b0a5732bb6f0e1faa1d2) | receipts/virtuals-485.json |
 | Virtuals ACP | 486 | REJECT | [reject](https://sepolia.basescan.org/tx/0x7a56882ae5933a46ed71f317575105f657937f562faf199a61eaf3cc1b216dd3) | receipts/virtuals-486.json |
 | Virtuals ACP | 487 | HOLD | no call, refund after expiry | receipts/virtuals-487.json |

@@ -10,7 +10,7 @@ Open https://acceptor.sireadell.tech in a browser.
 
 At the top is a box where you can judge a sample delivery yourself. Pick what the seller sends (a wrong price, the right prices, or a part left out) and press "Judge this delivery". It replays Telegraph answers saved on 28 November and moves no money.
 
-Further down, the ledger shows 12 jobs judged on the public test network: 9 on our ERC-8183 contract and 3 on Virtuals' ACP contract. 3 were paid (COMPLETE), 6 refunded (REJECT) and 3 held (HOLD). The buttons above the list filter by paid, refunded or held. Open "Claims, checks and receipt" on any job to see its claims, the Telegraph answer behind each one, the price, and the receipt. The link on the right opens the transaction.
+Further down, the ledger shows 13 jobs judged on the public test network: 10 on our ERC-8183 contract and 3 on Virtuals' ACP contract. 4 were paid (COMPLETE), 6 refunded (REJECT) and 3 held (HOLD). The buttons above the list filter by paid, refunded or held. Open "Claims, checks and receipt" on any job to see its claims, the Telegraph answer behind each one, the price, and the receipt. The link on the right opens the transaction.
 
 The free hosting sleeps when idle. If the page is slow, wait 15 seconds or so and reload.
 
