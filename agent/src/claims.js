@@ -19,7 +19,7 @@
 //                  work  { registration: { jurisdiction, active }, sanctions: { match } }
 //   price_report   order { assets: [{ symbol, kind: "stock"|"crypto" }], tolerancePct? }
 //                  work  { prices: [{ symbol, priceUsd }] }
-//   research       work  { claims: [ "text" | { text, required?, web? } ] }
+//   research       work  { claims: [ "text" | { text, required?, web? } | { kind, subject, expected, text?, required? } ] }
 //   market_brief   order { assets: [...], filings?: [{ company, form? }], tolerancePct? }   (mission 10)
 //                  work  { prices: [{ symbol, priceUsd }], filings: [{ company, form, date }] }
 //   checkout       order { item, maxPriceUsd?, store?, tolerancePct? }                     (mission 15)
@@ -228,6 +228,19 @@ function splitResearch(order, work) {
   const items = Array.isArray(work.claims) ? work.claims : [];
   const claims = items.map((c, i) => {
     const o = typeof c === "string" ? { text: c } : c;
+    // A finding may name a structured kind (registration, sanctions, stock_price,
+    // crypto_price, filing) with a subject and expected values, so it settles
+    // against a live data intent instead of a free-text opinion.
+    if (o.kind && o.kind !== "fact" && o.kind !== "web_fact" && o.subject) {
+      return {
+        id: `${o.kind}:${i + 1}`,
+        text: o.text || `${o.subject} (${o.kind})`,
+        required: o.required !== false,
+        kind: o.kind,
+        subject: o.subject,
+        expected: o.expected || {},
+      };
+    }
     return {
       id: `fact:${i + 1}`,
       text: o.text,
@@ -238,7 +251,7 @@ function splitResearch(order, work) {
     };
   });
   for (const need of order.requires || []) {
-    if (!items.some((c) => (typeof c === "string" ? c : c.text).toLowerCase().includes(String(need).toLowerCase()))) {
+    if (!items.some((c) => (typeof c === "string" ? c : `${c.text || ""} ${c.subject || ""}`).toLowerCase().includes(String(need).toLowerCase()))) {
       claims.push(missing(`topic:${need}`, `a finding about "${need}"`));
     }
   }

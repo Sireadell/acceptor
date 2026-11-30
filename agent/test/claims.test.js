@@ -58,3 +58,14 @@ test("model failure falls back to rules and says so", async () => {
   assert.match(splitter.note, /HTTP 500/);
   assert.equal(claims.length, 2);
 });
+
+test("research: a finding with a structured kind keeps it, free text still works", () => {
+  const claims = splitByRules(
+    { type: "research", requires: ["Apple"] },
+    { claims: [{ text: "Apple Inc. has no match on sanctions lists.", kind: "sanctions", subject: "Apple Inc.", expected: { match: false } }, "Paris is in France"] }
+  );
+  assert.deepEqual(claims.map((c) => c.kind), ["sanctions", "fact"]);
+  assert.equal(claims[0].subject, "Apple Inc.");
+  assert.deepEqual(claims[0].expected, { match: false });
+  assert.equal(claims.length, 2);
+});

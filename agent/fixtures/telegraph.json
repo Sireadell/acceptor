@@ -2554,7 +2554,7 @@
     },
     "STOCK_PRICE_US_EQUITY|what is the current price of aapl stock in us dollars?": {
       "origin": "live",
-      "recordedAt": "2026-11-28T19:48:05.329Z",
+      "recordedAt": "2026-11-30T21:39:00.370Z",
       "payMode": "key",
       "question": "What is the current price of AAPL stock in US dollars?",
       "params": null,
@@ -2564,7 +2564,7 @@
         "miner_name": "CNBC Quote AAPL",
         "endpoint": "/query",
         "result": {
-          "price_usd": 358.54
+          "price_usd": 354
         },
         "result_shape": "intent",
         "format_version": 1,
@@ -2576,14 +2576,13 @@
         },
         "input_schema_version": 3,
         "cost_usd": 0.01,
-        "duration_ms": 615,
-        "timestamp": "2026-11-28T19:48:14.473326429Z",
-        "reasoning": "The user is asking for the stock price of AAPL, which falls under the STOCK_PRICE_US_EQUITY intent. The CNBC Quote AAPL miner has an endpoint '/query' that serves the STOCK_PRICE intent. The required parameters 'symbols', 'requestMethod', 'noform', and 'output' are populated with the provided ticker 'AAPL', the method 'quote', 'true' for noform, and 'json' for the output format respectively, as per the miner's configuration.",
+        "duration_ms": 854,
+        "timestamp": "2026-11-30T21:39:08.594040145Z",
+        "reasoning": "Intent: The user is asking for the current price of a specific US stock (AAPL) in US dollars, which directly maps to the STOCK_PRICE_US_EQUITY intent. As a fallback, WEB_SEARCH_GENERAL can be used to find this information if a more specialized tool is unavailable.\nMiner: The user is asking for the stock price of AAPL, which falls under the STOCK_PRICE_US_EQUITY intent. The CNBC Quote AAPL miner has an endpoint that serves this intent. The 'symbols' parameter is set to 'AAPL' as provided in the <PARAMS>. The 'requestMethod' is set to 'quote' as this is a common method for retrieving stock quotes. 'noform' is set to 'true' and 'output' is set to 'json' as specified in the endpoint configuration for optimal data retrieval.",
         "intent": "STOCK_PRICE_US_EQUITY",
         "intent_version": 1,
-        "signal_hash": "0x3a3354807959447145770cc075c713431a25e8fcb8e82a83a8bbe5d99a85d70f",
+        "signal_hash": "0xb5e12241ea5ca4da8246a440c322895be0a51ff35f474a79e09e6302af967a8c",
         "warnings": [
-          "The response does not include: What is the current price of AAPL stock in US dollars?",
           "Some additional information was omitted from this response."
         ],
         "payments": [
@@ -2591,7 +2590,7 @@
             "miner": "stock-cnbc-aapl",
             "intent": "STOCK_PRICE_US_EQUITY",
             "amount_uusdc": 10000,
-            "receipt_hash": "0x091cf7b1617bf9a481af99e97d13c733193ae10e313b59c672e016564786312a"
+            "receipt_hash": "0xe0e1fe902cc7910c0824b1d08e2fd4aae01038cacf0ff2773928e526f7dc28b7"
           }
         ],
         "cost_usd_total": 0.01,
@@ -2698,11 +2697,11 @@
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "0.003",
+              "evidence": "0.0031",
               "name": "dividendyield",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.dividendyield",
               "type": "version",
-              "value": "0.003"
+              "value": "0.0031"
             },
             {
               "basis": "provider_reported",
@@ -2734,20 +2733,20 @@
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "38.5527",
+              "evidence": "38.0645",
               "name": "fpe",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.fpe",
               "type": "version",
-              "value": "38.5527"
+              "value": "38.0645"
             },
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "9.9335",
+              "evidence": "9.8077",
               "name": "fpsales",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.fpsales",
               "type": "version",
-              "value": "9.9335"
+              "value": "9.8077"
             },
             {
               "basis": "provider_reported",
@@ -2761,20 +2760,20 @@
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "5210367817200",
+              "evidence": "5144391720000",
               "name": "mktcap",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.mktcap",
               "type": "string",
-              "value": "5210367817200"
+              "value": "5144391720000"
             },
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "5210367.8172M",
+              "evidence": "5144391.72M",
               "name": "mktcapView",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.mktcapView",
               "type": "string",
-              "value": "5210367.8172M"
+              "value": "5144391.72M"
             },
             {
               "basis": "provider_reported",
@@ -2788,29 +2787,29 @@
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "0.4831",
+              "evidence": "1.328",
               "name": "pcttendayvol",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.pcttendayvol",
               "type": "version",
-              "value": "0.4831"
+              "value": "1.328"
             },
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "39.951",
+              "evidence": "39.4451",
               "name": "pe",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.pe",
               "type": "version",
-              "value": "39.951"
+              "value": "39.4451"
             },
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "10.8814",
+              "evidence": "10.7436",
               "name": "psales",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.psales",
               "type": "version",
-              "value": "10.8814"
+              "value": "10.7436"
             },
             {
               "basis": "provider_reported",
@@ -2851,11 +2850,11 @@
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "46955588.00",
+              "evidence": "46036481.00",
               "name": "tendayavgvol",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.tendayavgvol",
               "type": "version",
-              "value": "46955588.00"
+              "value": "46036481.00"
             },
             {
               "basis": "provider_reported",
@@ -2869,20 +2868,20 @@
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "81.57",
+              "evidence": "77.03",
               "name": "yragopricechange",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.yragopricechange",
               "type": "version",
-              "value": "81.57"
+              "value": "77.03"
             },
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "29.4508",
+              "evidence": "27.8117",
               "name": "yragopricechangepct",
               "path": "$.QuickQuoteResult.QuickQuote[0].FundamentalData.yragopricechangepct",
               "type": "version",
-              "value": "29.4508"
+              "value": "27.8117"
             },
             {
               "basis": "provider_reported",
@@ -2968,29 +2967,29 @@
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "Sat Nov 28 14:48:14 EST 2026",
+              "evidence": "Mon Nov 30 16:39:08 EST 2026",
               "name": "cachedTime",
               "path": "$.QuickQuoteResult.QuickQuote[0].cachedTime",
               "type": "string",
-              "value": "Sat Nov 28 14:48:14 EST 2026"
+              "value": "Mon Nov 30 16:39:08 EST 2026"
             },
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "2.96",
+              "evidence": "-4.54",
               "name": "change",
               "path": "$.QuickQuoteResult.QuickQuote[0].change",
-              "type": "version",
-              "value": "2.96"
+              "type": "string",
+              "value": "-4.54"
             },
             {
               "basis": "provider_reported",
               "delivery": "specialist",
-              "evidence": "0.8324",
+              "evidence": "-1.2662",
               "name": "change_pct",
               "path": "$.QuickQuoteResult.QuickQuote[0].change_pct",
-              "type": "version",
-              "value": "0.8324"
+              "type": "string",
+              "value": "-1.2662"
             },
             {
               "basis": "provider_reported",
@@ -3038,26 +3037,26 @@
               "value": "AAPL"
             }
           ],
-          "raw_sha256": "d20137ef10788c51eaaac9e309ba5325f355298a75c55415d9870615f27a9032"
+          "raw_sha256": "6d41755cb43fd0c534f216fbdd4ed51747cddc9713976a7ca0a726d2eba5dfa9"
         }
       },
       "paymentReceipt": {
-        "receipt_hash": "0x091cf7b1617bf9a481af99e97d13c733193ae10e313b59c672e016564786312a",
+        "receipt_hash": "0xe0e1fe902cc7910c0824b1d08e2fd4aae01038cacf0ff2773928e526f7dc28b7",
         "rail": "escrow",
         "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
         "miner": "3968",
         "intent": "STOCK_PRICE_US_EQUITY",
         "amount_uusdc": "10000",
-        "epoch_id": 74,
+        "epoch_id": 89,
         "settlement": "epoch",
         "chain": "telegraph",
-        "timestamp": 1795895297
+        "timestamp": 1796074750
       },
       "accountAfter": {
-        "at": "2026-11-28T19:48:17.276Z",
-        "escrowBalanceUsd": 4.07,
-        "effectiveBalanceUsd": 2.99,
-        "unbilledUsd": 1.08
+        "at": "2026-11-30T21:39:16.181Z",
+        "escrowBalanceUsd": 2.54,
+        "effectiveBalanceUsd": 1.91,
+        "unbilledUsd": 0.63
       }
     },
     "CRYPTO_PRICE_USD|what is the current price of ethereum in us dollars?": {
@@ -16318,6 +16317,171 @@
         "effectiveBalanceUsd": 2.83,
         "unbilledUsd": 0.12
       }
+    },
+    "SANCTIONS_SCREENING_MATCH_GENERAL|screen \"apple inc.\" against sanctions lists (ofac sdn, un, eu, uk). is there a match?": {
+      "origin": "live",
+      "recordedAt": "2026-11-30T21:38:42.457Z",
+      "payMode": "key",
+      "question": "Screen \"Apple Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+      "params": null,
+      "expectedIntent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "body": {
+        "miner_id": "804211",
+        "miner_name": "Cachet Sanctions",
+        "endpoint": "/screen",
+        "result": {
+          "name": "Apple Inc.",
+          "matched": false,
+          "matches": null,
+          "lists": [
+            "OFAC SDN (2026-11-23)",
+            "US Consolidated Screening List (2026-11-29)",
+            "UK Sanctions List (2026-11-26)",
+            "EU Financial Sanctions (2026-11-27)",
+            "UN Security Council Consolidated List (2026-11-29)"
+          ],
+          "match_score": 0
+        },
+        "result_shape": "intent",
+        "format_version": 3,
+        "field_status": {
+          "name": "ok",
+          "matched": "ok",
+          "matches": "missing",
+          "lists": "ok",
+          "match_score": "ok"
+        },
+        "input": {
+          "name": "Apple Inc."
+        },
+        "input_schema_version": 3,
+        "cost_usd": 0.01,
+        "duration_ms": 495,
+        "timestamp": "2026-11-30T21:38:50.680796628Z",
+        "reasoning": "The user is asking to screen \"Apple Inc.\" against sanctions lists, which directly maps to the SANCTIONS_SCREENING_MATCH_GENERAL intent. The Cachet Sanctions miner has an endpoint at /screen that serves this intent and accepts a 'name' parameter for the entity to be screened. The provided parameter 'name' with the value 'Apple Inc.' fits this requirement.",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "intent_version": 1,
+        "signal_hash": "0xfc5b49737ac3a99dbd166d5e1c1c92e9db0a163f36d6bf53613a546d7dd53cc0",
+        "warnings": [
+          "The response does not include: Screen \"Apple Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?"
+        ],
+        "payments": [
+          {
+            "miner": "cachet-sanctions",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "amount_uusdc": 10000,
+            "receipt_hash": "0xfa71595974a0bb2768e5a04661b276e89d4fe4d2ba9a3d402c449fac591a5c19"
+          }
+        ],
+        "cost_usd_total": 0.01,
+        "delivery": "specialist",
+        "served_rank": 1,
+        "sources": [
+          {
+            "miner": "cachet-sanctions",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL"
+          }
+        ],
+        "findings": {
+          "items": [
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "[\"OFAC SDN (2026-11-23)\",\"US Consolidated Screening List (2026-11-29)\",\"UK Sanctions List (2026-11-26)\",\"EU Financial Sanctions (2026-11-27)\",\"UN Security Council Consolidated List (2026-11-29)\"]",
+              "name": "lists",
+              "path": "$.lists",
+              "type": "list",
+              "value": [
+                "OFAC SDN (2026-11-23)",
+                "US Consolidated Screening List (2026-11-29)",
+                "UK Sanctions List (2026-11-26)",
+                "EU Financial Sanctions (2026-11-27)",
+                "UN Security Council Consolidated List (2026-11-29)"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "[\"OFAC SDN (2026-11-23)\",\"US Consolidated Screening List (2026-11-29)\",\"UK Sanctions List (2026-11-26)\",\"EU Financial Sanctions (2026-11-27)\",\"UN Security Council Consolidated List (2026-11-29)\"]",
+              "name": "lists_checked",
+              "path": "$.lists_checked",
+              "type": "list",
+              "value": [
+                "OFAC SDN (2026-11-23)",
+                "US Consolidated Screening List (2026-11-29)",
+                "UK Sanctions List (2026-11-26)",
+                "EU Financial Sanctions (2026-11-27)",
+                "UN Security Council Consolidated List (2026-11-29)"
+              ]
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "0",
+              "name": "match_score",
+              "path": "$.match_score",
+              "type": "integer",
+              "value": 0
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "false",
+              "name": "matched",
+              "path": "$.matched",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "Apple Inc.",
+              "name": "name",
+              "path": "$.name",
+              "type": "string",
+              "value": "Apple Inc."
+            },
+            {
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "No match: this name was not found on any of: OFAC SDN (2026-11-23); US Consolidated Screening List (2026-11-29); UK Sanctions List (2026-11-26); EU Financial Sanctions (2026-11-27); UN Security Council Consolidated List (2026-11-29). This i...",
+              "name": "reason",
+              "path": "$.reason",
+              "type": "string",
+              "value": "No match: this name was not found on any of: OFAC SDN (2026-11-23); US Consolidated Screening List (2026-11-29); UK Sanctions List (2026-11-26); EU Financial Sanctions (2026-11-27); UN Security Council Consolidated List (2026-11-29). This is a screening result, not legal clearance."
+            },
+            {
+              "absence": "provider_assertion",
+              "basis": "provider_reported",
+              "delivery": "specialist",
+              "evidence": "\",\"reason\":\"No match: this name was not found on any of: OFAC SDN (2026-11-23); US Consolidated Screening List (2026-11-29); UK Sanctions List (2026-11-26); EU Financial Sanctions (2026-11-27); UN Security Council Consolidated List (2026-11-29). [the provider reports no record; Telegraph did not verify the lookup or its source]",
+              "name": "record_exists",
+              "path": "$",
+              "type": "absence",
+              "value": null
+            }
+          ],
+          "raw_sha256": "c7b86edf86a03a2fc429842c91b67235ef290d604ccf9784e4a36287d3e52cf0"
+        }
+      },
+      "paymentReceipt": {
+        "receipt_hash": "0xfa71595974a0bb2768e5a04661b276e89d4fe4d2ba9a3d402c449fac591a5c19",
+        "rail": "escrow",
+        "payer": "0xb773389ece014101d50fa7c5ce0d31108783a6cc",
+        "miner": "6209",
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 89,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1796074739
+      },
+      "accountAfter": {
+        "at": "2026-11-30T21:39:00.347Z",
+        "escrowBalanceUsd": 2.54,
+        "effectiveBalanceUsd": 1.92,
+        "unbilledUsd": 0.62
+      }
     }
   },
   "ledger": [
@@ -16587,6 +16751,34 @@
       "receiptUsd": 0.01,
       "unbilledUsd": 0.12,
       "effectiveBalanceUsd": 2.83
+    },
+    {
+      "at": "2026-11-30T21:38:05.993Z",
+      "question": "Screen \"Apple Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.6,
+      "effectiveBalanceUsd": 1.94
+    },
+    {
+      "at": "2026-11-30T21:38:28.975Z",
+      "question": "What is the current price of AAPL stock in US dollars?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.61,
+      "effectiveBalanceUsd": 1.93
+    },
+    {
+      "at": "2026-11-30T21:38:42.457Z",
+      "question": "Screen \"Apple Inc.\" against sanctions lists (OFAC SDN, UN, EU, UK). Is there a match?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.62,
+      "effectiveBalanceUsd": 1.92
+    },
+    {
+      "at": "2026-11-30T21:39:00.370Z",
+      "question": "What is the current price of AAPL stock in US dollars?",
+      "receiptUsd": 0.01,
+      "unbilledUsd": 0.63,
+      "effectiveBalanceUsd": 1.91
     }
   ]
 }

@@ -1,17 +1,19 @@
 {
   "mission": "09 Personal Agent",
-  "about": "One personal assistant buys a research answer from another. Acceptor checks each finding before the money moves between them. Free-text facts settle only when a Telegraph provider reads them cleanly, so a correct answer can end in HOLD; a false one is refused.",
-  "order": { "type": "research", "question": "Under what name was the Bitcoin white paper published?", "requires": ["white paper"] },
+  "about": "One personal assistant buys a research brief on a company from another. Each finding is a structured fact (sanctions screening, live stock price) that Telegraph can settle, so Acceptor checks every one before the money moves. A correct brief completes, a brief with one false fact is refused. Prices move, so edit the number to today's before you run it live.",
+  "order": { "type": "research", "question": "Brief me on Apple Inc.: is it sanctioned, and where does its stock trade?", "requires": ["Apple"] },
   "deliverable": {
     "claims": [
-      { "text": "The Bitcoin white paper was published under the name Satoshi Nakamoto.", "web": true }
+      { "text": "Apple Inc. has no match on sanctions lists.", "kind": "sanctions", "subject": "Apple Inc.", "expected": { "match": false } },
+      { "text": "AAPL stock trades at about $358.5.", "kind": "stock_price", "subject": "AAPL", "expected": { "priceUsd": 358.5, "tolerancePct": 3 } }
     ]
   },
   "break": {
-    "why": "The seller names the wrong author. Expected verdict: REJECT.",
+    "why": "The seller states the Apple share price about 25% too high. Expected verdict: REJECT.",
     "deliverable": {
       "claims": [
-        { "text": "The Bitcoin white paper was published under the name Vitalik Buterin.", "web": true }
+        { "text": "Apple Inc. has no match on sanctions lists.", "kind": "sanctions", "subject": "Apple Inc.", "expected": { "match": false } },
+        { "text": "AAPL stock trades at about $448.", "kind": "stock_price", "subject": "AAPL", "expected": { "priceUsd": 448, "tolerancePct": 3 } }
       ]
     }
   }
