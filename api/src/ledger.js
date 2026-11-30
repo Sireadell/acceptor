@@ -27,7 +27,7 @@ function refundsFrom(logFile) {
 
 export function loadLedger(root = ROOT) {
   const dir = path.join(root, 'proof/base-sepolia/receipts');
-  const refunds = refundsFrom(path.join(root, 'proof/base-sepolia/jobs.log'));
+  const refunds = ['jobs.log', 'jobs-hold.log'].reduce((all, f) => Object.assign(all, refundsFrom(path.join(root, 'proof/base-sepolia', f))), {});
   const jobs = [];
   if (existsSync(dir)) {
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {

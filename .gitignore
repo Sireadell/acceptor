@@ -13,6 +13,7 @@ out/
 cache/
 broadcast/
 *.log
+!proof/base-sepolia/*.log
 contracts/lib/
 contracts/out/
 contracts/cache/

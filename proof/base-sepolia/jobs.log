@@ -1,0 +1,9 @@
+own job 1 (right work): opened https://sepolia.basescan.org/tx/0x823eb2694baa621b49090655dc03655b8a8336b3351d4af66b2412881c1b3a26, submitted https://sepolia.basescan.org/tx/0x751cb3c65daae1fe9ddf688a2253f06e9a5eac8c6fc43e1e4849a1c805394ffc
+own job 2 (wrong work): opened https://sepolia.basescan.org/tx/0xc82c7a912fcf6cfb245ffe73b36a30debe64c33a4328f5d3ffc66f7d8b23bef5, submitted https://sepolia.basescan.org/tx/0x67fab5ac99b8b3c1f306a01487f8c0fca959b53df4f974ac5eac159e2c847898
+own job 3 (incomplete): opened https://sepolia.basescan.org/tx/0x7f73111553950e80e5d36eb0456c928999c78ecad9fd3381ec35192b048b3d8c, submitted https://sepolia.basescan.org/tx/0x914925659c3c39af4e3ed64d54566ac49737bc6bd598dd59d670703cf962314e
+virtuals job 485 (right work): opened https://sepolia.basescan.org/tx/0x21dac02822dee212fa7942e8e8afde45d8357cf97a20515060ada103b50b742b, submitted https://sepolia.basescan.org/tx/0x8378d473772c3b355aea947cd49660025d9a3b4fd254f4e129b6853932cfccca
+virtuals job 486 (wrong work): opened https://sepolia.basescan.org/tx/0x6217117142df61fb147466dacc97f9ad567867f3ce033609d3f33705425954d1, submitted https://sepolia.basescan.org/tx/0xbdb2613c81af2e9814e8bf499123a3222302f3798396913f3f9670ee665ef6e9
+virtuals job 487 (incomplete): opened https://sepolia.basescan.org/tx/0x015974214cec627cca135e1a1e0ec8007572bb2ff0199ce597ac5be59ce7d69a, submitted https://sepolia.basescan.org/tx/0x6c60a43c2daa86f2aa1d0df184529c4926cec35cd52a5b6da0efba5d14584e4f
+own job 3 (held): buyer refunded https://sepolia.basescan.org/tx/0x118751ffe8615d7b3a895db8a107f7dbb9cec4b8296e1e3da322edf43f9697b2
+own job 3 (held): verdict fee returned https://sepolia.basescan.org/tx/0x996f8fd750f45f4c382d0b639b2a9c985792f13e7133950637215d8845cd7756
+virtuals job 487 (held): buyer refunded https://sepolia.basescan.org/tx/0xf74f927b1f0ad29503c5cb66ed4fb4ce52bc9acd963bdbf6abe4b27f68dfe140

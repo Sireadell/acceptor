@@ -12,7 +12,7 @@ I built it because a job contract can hold the money, but somebody still has to 
 
 | What | Where | What you should see |
 |---|---|---|
-| The live job ledger | https://acceptor.sireadell.tech | 8 jobs settled on the public test network, each with its claims, checks, verdict and transaction |
+| The live job ledger | https://acceptor.sireadell.tech | 12 jobs judged on the public test network, on two contracts: 3 paid, 6 refunded, 3 held. Each has its claims, checks, verdict and transaction. The page also has a box to judge a sample delivery. It replays Telegraph answers saved on 28 November and moves no money |
 | Ask it to judge a job | the command below | `"verdict": "REJECT"`, because the seller inflated Apple's price by about 25% |
 | The money on the explorer | [job 1 paid](https://sepolia.basescan.org/tx/0x07ac7cee783bdd4c6fa5835717c6c707eab90a75b180f2e651f2d0aa9f7d9168), [job 2 refunded](https://sepolia.basescan.org/tx/0xdd3fd1fb3cb75f155fe88dcc02b372eae48d39c33fb79afe9f01e9d9c1cb5908) | Each settlement carries the receipt's fingerprint in its reason field |
 
@@ -90,11 +90,17 @@ All three wallets are **ours**: buyer `0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB
 | Ours | 3 | HOLD (first rule) | [refunded after expiry](https://sepolia.basescan.org/tx/0x118751ffe8615d7b3a895db8a107f7dbb9cec4b8296e1e3da322edf43f9697b2) |
 | Ours | 4 | REJECT (a required part was missing) | [buyer refunded](https://sepolia.basescan.org/tx/0xe6c227df482110b92c5bcb43dd8f0443b2f78fbb49596e3fe92fdcc3d0d5ddf7) |
 | Ours | 5 | HOLD (no saved answer for that company) | [refunded after expiry](https://sepolia.basescan.org/tx/0x65c2b5864b7823f432a922b5fa1f81ffbb23e798b096c8f8cc36d9d18c8324e3) |
+| Ours | 6 | REJECT (Truvian transfer check; my order asked for a part the work did not name) | [buyer refunded](https://sepolia.basescan.org/tx/0x991511aead62c7691f44af3cb24cc0c045667d083dc6dda359bce1348164da37) |
+| Ours | 7 | REJECT (same order mistake, and the claim said the transfer failed) | [buyer refunded](https://sepolia.basescan.org/tx/0x5e61fb6535f28f72c626be10dfe1b2a02819d2069cbb73c11937aa06ae456901) |
+| Ours | 8 | COMPLETE (Truvian says the Base transfer settled) | [seller paid](https://sepolia.basescan.org/tx/0x00f6c455242a8504a5bdab2e86e1c4e55404e1bd22d214f1517b6d90edc0cfe6) |
+| Ours | 9 | REJECT (the claim said the transfer failed, Truvian says it settled) | [buyer refunded](https://sepolia.basescan.org/tx/0x067a83e076989f6b5764b77d38af13428217a0f40df8224a520d8caf58fc79d4) |
 | Virtuals ACP | 485 | COMPLETE | [seller paid](https://sepolia.basescan.org/tx/0x0bf795b92d6cf469e53bb9824a1fd724c040a35ef431b0a5732bb6f0e1faa1d2) |
 | Virtuals ACP | 486 | REJECT | [buyer refunded](https://sepolia.basescan.org/tx/0x7a56882ae5933a46ed71f317575105f657937f562faf199a61eaf3cc1b216dd3) |
 | Virtuals ACP | 487 | HOLD (first rule) | [refunded after expiry](https://sepolia.basescan.org/tx/0xf74f927b1f0ad29503c5cb66ed4fb4ce52bc9acd963bdbf6abe4b27f68dfe140) |
 
-Jobs 3 and 487 left out a required part. They ran under my first rule, which held such jobs. Today the same delivery is refused at once, and job 4 shows that. I kept them as they happened. Contracts, opening transactions and receipts: [proof/base-sepolia/README.md](proof/base-sepolia/README.md).
+That is 12 jobs: 9 on our contract and 3 on Virtuals ACP. 3 paid the seller, 6 refunded the buyer and 3 were held. A held job moves no money at the verdict, and all three held buyers were refunded after the job expired.
+
+Jobs 3 and 487 left out a required part. They ran under my first rule, which held such jobs. Today the same delivery is refused at once, and job 4 shows that. I kept them as they happened. Jobs 6 to 9 use Truvian's transfer check as outside evidence. Jobs 6 and 7 were refused partly because my first order wording asked for a part the work did not name. That was my mistake. Jobs 8 and 9 are the same test with the order fixed. Contracts, opening transactions and receipts: [proof/base-sepolia/README.md](proof/base-sepolia/README.md).
 
 Contracts: ours `0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92`, flat fee hook `0xB37C4439B1578aa034433f130ed3dfbff4944A46` (ours), Virtuals ACP `0x0b93793923CD5De81850aF8604a233f3f24d461e` (Virtuals').
 
@@ -121,7 +127,7 @@ npm run verify-receipt -- proof/base-sepolia/receipts/own-2.json 0xdd3fd1fb3cb75
 node agent/src/try-mission.js examples/missions/10-market-brief.json --break
 ```
 
-Tests: `npm --prefix agent test` (103 pass) and `npm --prefix api install && npm --prefix api test` (27 pass, 1 skipped because it needs the network). Contracts: `cd contracts && forge test` (282 passed when I last ran them on 28 November, 9 of them for our fee hook).
+Tests: `npm --prefix agent test` (104 pass) and `npm --prefix api install && npm --prefix api test` (38 pass, 1 skipped because it needs the network). Contracts: `cd contracts && forge test` (282 passed when I last ran them on 28 November, 9 of them for our fee hook).
 
 ## Prize track: Apps & Agents
 
@@ -145,7 +151,7 @@ The rules say *"Verified delivery rewards completed, independently checked work"
 
 | Criterion (points) | What I'd point a judge at |
 |---|---|
-| Technical quality and mainnet readiness (35). *"How close the app is to real-world use, given the features the network currently supports"* | One judge settles jobs on two contracts (Virtuals ACP and our ERC-8183). Signed receipts tied to the transaction. Second and third providers. Our own providers excluded. A budget cap on every Telegraph ask and a call limit per address. Fails closed. 103 plus 27 tests |
+| Technical quality and mainnet readiness (35). *"How close the app is to real-world use, given the features the network currently supports"* | One judge settles jobs on two contracts (Virtuals ACP and our ERC-8183). Signed receipts tied to the transaction. Second and third providers. Our own providers excluded. A budget cap on every Telegraph ask and a call limit per address. Fails closed. 104 plus 38 tests |
 | Commercial viability (25). *"A clear user or buyer, a genuine problem, a useful result, sensible costs, and a believable path to adoption"* | Buyer: anyone paying an agent for work on Virtuals ACP or ERC-8183. Problem: a model alone paid 12 of 37 bad deliveries. Cost: $0.09 a verdict at worst, break-even at $1.80 on Virtuals' fee. Way in: one evaluator address |
 | Genuine independent adoption and retention (10). *"Verified third-party use, retention, integrations, or independently funded customer activity"* | None yet. Every job on the ledger is ours, and the ledger says so |
 | Telegraph network integration and usage quality (5) | 5 Telegraph intents (crypto price, US stock price, company registry, sanctions, question answering), answers from 10 different providers in the recordings, the price on every receipt |
@@ -166,7 +172,7 @@ The rules say *"Verified delivery rewards completed, independently checked work"
 
 - The ERC-8183 job contract is the reference kernel by [qntx](https://github.com/qntx/market-contract) (MIT), reused unchanged. The flat fee hook is ours. See [contracts/NOTICE.md](contracts/NOTICE.md).
 - Telegraph calls follow the official routes in [telegraph-mcp](https://github.com/telegraphprotocol/telegraph-mcp) (MIT).
-- Acceptor (disclosed: a friend's Season II entry) settles ERC-8183 jobs and calls Truvian's checks. Live proof: [two preflight calls](proof/truvian/live-checks.json), [one due diligence memo](proof/truvian/diligence-example.json) and [one job settled with their transfer check](proof/truvian/transfer-example.json). Two jobs on our test contract were judged with their transfer check, one [paid](proof/base-sepolia/receipts/own-8.json) and one [refunded](proof/base-sepolia/receipts/own-9.json). A job where they sell and we judge is still planned.
+- Truvian is a friend's Season II entry, disclosed here. Acceptor calls Truvian's checks. Live proof: [two preflight calls](proof/truvian/live-checks.json), [one due diligence memo](proof/truvian/diligence-example.json) and [one job settled with their transfer check](proof/truvian/transfer-example.json). Four jobs on our test contract (6 to 9) were judged with their transfer check. After I fixed my order wording, one was [paid](proof/base-sepolia/receipts/own-8.json) and one was [refunded](proof/base-sepolia/receipts/own-9.json). A job where they sell and we judge is still planned.
 - Built for Telegraph Protocol Hackathon Season II, Apps & Agents track.
 
 Contact: [@sireadell](https://x.com/sireadell) on X.

@@ -8,7 +8,9 @@ You need `curl` for steps 1 to 4. Steps 5 to 7 need `git` and Node 20 or newer. 
 
 Open https://acceptor.sireadell.tech in a browser.
 
-You'll see 8 jobs settled on the public test network: COMPLETE, REJECT and HOLD, on our ERC-8183 contract and on Virtuals' ACP contract. Click a job to see its claims, the Telegraph answer behind each one, the price, and the transaction.
+At the top is a box where you can judge a sample delivery yourself. Pick what the seller sends (a wrong price, the right prices, or a part left out) and press "Judge this delivery". It replays Telegraph answers saved on 28 November and moves no money.
+
+Further down, the ledger shows 12 jobs judged on the public test network: 9 on our ERC-8183 contract and 3 on Virtuals' ACP contract. 3 were paid (COMPLETE), 6 refunded (REJECT) and 3 held (HOLD). The buttons above the list filter by paid, refunded or held. Open "Claims, checks and receipt" on any job to see its claims, the Telegraph answer behind each one, the price, and the receipt. The link on the right opens the transaction.
 
 The free hosting sleeps when idle. If the page is slow, wait 15 seconds or so and reload.
 

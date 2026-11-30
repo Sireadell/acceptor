@@ -1,0 +1,20 @@
+
+== 2026-11-29T12:29:51Z TESTNET Base Sepolia, own contract 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, judge 0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A (ours), thin-evidence job ==
+own job 4 (thin evidence): opened https://sepolia.basescan.org/tx/0xfa11fe31fabd6b7ec4a695263652ec38de0ce1a82aa47deca957accb52869cb4, submitted https://sepolia.basescan.org/tx/0xd5e2ad0da9598dd71364bef8f3e7e035b750c110597375deedb8335f84281d96
+watching own jobs at 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92 for judge 0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A; Telegraph checks: recorded (free)
+job 4: judging (budget 10.00 USDC)
+job 4: REJECT | Rejected: 1 required claim(s) failed. "The order asked for a sanctions screening, and the delivered work does not include it." (the seller did not deliver it)
+job 4: checks 0.00 USD (recorded, spent 0.00); settlement reject settled 0xe6c227df482110b92c5bcb43dd8f0443b2f78fbb49596e3fe92fdcc3d0d5ddf7
+job 4: receipt agent/receipts/own-4.json
+Held job 4 expires at 2026-11-29T12:49:41Z; refund opens 1 hour later: RAIL=own scripts/public-refund.sh 4
+
+== 2026-11-29T12:30:52Z TESTNET Base Sepolia, own contract 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92, judge 0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A (ours), thin-evidence job ==
+own job 5 (thin evidence): opened https://sepolia.basescan.org/tx/0xa0be734b6e09f4a2031a820c762abb562597552e5a992d521e4f46d52541b96f, submitted https://sepolia.basescan.org/tx/0x4d25cbfa208f4a3ebbeac397754c42a6453739ab8a558354851198d6a47eaa37
+watching own jobs at 0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92 for judge 0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A; Telegraph checks: recorded (free)
+job 5: judging (budget 10.00 USDC)
+job 5: HOLD | Held: 2 required claim(s) not settled. "Northwind Traders Holdings Inc. is registered in Delaware and active." (no check could confirm or deny it: No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one); "Northwind Traders Holdings Inc. has no match on sanctions lists." (no check could confirm or deny it: No recorded answer for this question. Run with TELEGRAPH_LIVE=1 to buy one)
+job 5: checks 0.00 USD (recorded, spent 0.00); settlement hold no_call
+job 5: receipt agent/receipts/own-5.json
+Held job 5 expires at 2026-11-29T12:50:42Z; refund opens 1 hour later: RAIL=own scripts/public-refund.sh 5
+own job 5 (held): buyer refunded https://sepolia.basescan.org/tx/0x65c2b5864b7823f432a922b5fa1f81ffbb23e798b096c8f8cc36d9d18c8324e3
+own job 5 (held): verdict fee returned https://sepolia.basescan.org/tx/0xd253f3cc8a192b670d13c69a4e0889deaf45c5fd2271fb27752ed5860de7efe2

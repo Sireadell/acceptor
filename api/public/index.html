@@ -5,122 +5,423 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acceptor job ledger</title>
 <meta name="description" content="Acceptor judges paid agent jobs. Every job, every check bought, and the transaction that moved the money, on a public test network.">
+<meta name="theme-color" content="#123f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%232b5f5b'/%3E%3Cpath fill='%23fafaf7' d='M100 404 226 108H286L412 404H352L256 178.5 160 404ZM212.6 280.5 244 312 283.9 272.1 300.8 311.8 244 368.6 195.7 320.3Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafaf7;--panel:#fff;--ink:#1b1d1c;--mute:#62676a;--line:#e3e2dc;--ok:#146c43;--okbg:#e6f3ec;--no:#a1262b;--nobg:#fbe9ea;--hold:#8a5a00;--holdbg:#fdf3dc;--accent:#2b5f5b}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121413;--panel:#1a1d1c;--ink:#ecece8;--mute:#9aa0a2;--line:#2c3130;--ok:#6fd1a0;--okbg:#17302a;--no:#f08a8f;--nobg:#35191b;--hold:#e6b955;--holdbg:#322911;--accent:#7cc3bb}}
-:root[data-theme=dark]{--bg:#121413;--panel:#1a1d1c;--ink:#ecece8;--mute:#9aa0a2;--line:#2c3130;--ok:#6fd1a0;--okbg:#17302a;--no:#f08a8f;--nobg:#35191b;--hold:#e6b955;--holdbg:#322911;--accent:#7cc3bb}
+:root{
+  --field:#123f3a;--field-deep:#0c2d2a;--on-field:#eef3ee;--on-field-mute:#b4cbc5;
+  --ground:#edf0ec;--surface:#fff;--ink:#10211f;--mute:#4b5e5a;--line:#d3dad4;--accent:#1d5c54;
+  --night:#0b1615;
+  --ok:#0f6a41;--okbg:#dcf0e4;--no:#9c1f25;--nobg:#f8e0e1;--hold:#7a4f00;--holdbg:#faecc8;--holdline:#b47a09;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
+  --gutter:16px;
+}
+@media(min-width:720px){:root{--gutter:40px}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-wrap:anywhere}
-.scroll{overflow-x:auto;border-radius:12px}
-main{max-width:980px;margin:0 auto;padding:28px 16px 64px}
-h1{font-size:1.6rem;margin:0 0 4px}
-h2{font-size:1.1rem;margin:32px 0 10px}
-p{margin:6px 0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.0625rem/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gutter)}
+section{scroll-margin-top:60px}
+h1,h2,h3{margin:0}
+p{margin:0}
+.giant{font-weight:700;font-size:clamp(3rem,7vw,5.25rem);line-height:.94;letter-spacing:-.04em}
+h2.big{font-weight:700;font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.02;letter-spacing:-.03em;max-width:18ch}
+.small{font-size:.875rem;line-height:1.5}
+.mono{font-family:var(--mono);font-size:.875rem;overflow-wrap:anywhere}
+
+header{position:sticky;top:0;z-index:5;background:var(--field-deep);color:var(--on-field)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:1.0625rem}
+.brand svg{width:28px;height:28px;display:block}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{font-size:.875rem;font-weight:500;text-decoration:none;padding:12px 10px;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){nav a.wide{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:4px;font:700 1rem/1 var(--sans);cursor:pointer;text-decoration:none}
+
+/* hero */
+.hero{background:var(--field);color:var(--on-field);padding:48px 0 64px}
+.hero-grid{display:grid;gap:40px}
+@media(min-width:960px){.hero-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:start}.hero{padding:72px 0 88px}}
+.hero h1{max-width:10ch}
+.hero .lede{margin-top:28px;font-size:1.25rem;line-height:1.45;max-width:38ch}
+.hero .net{margin-top:16px;color:var(--on-field-mute);max-width:46ch}
+.hero .counts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:36px;border-top:1px solid #ffffff33;padding-top:20px}
+.counts div{display:flex;align-items:baseline;gap:8px}
+.counts div{white-space:nowrap}
+@media(max-width:520px){.hero .counts{display:grid;grid-template-columns:1fr 1fr}}
+.counts b{font-size:2.25rem;line-height:1;font-variant-numeric:tabular-nums}
+.counts span{color:var(--on-field-mute);font-size:.9375rem}
+
+/* the job slip */
+.slip{background:#fbfcfa;color:#10211f;border-radius:6px;box-shadow:0 30px 60px -30px #02100e;min-width:0}
+.slip .head{padding:20px 20px 16px}
+.slip h2{font-size:1.375rem;line-height:1.25;letter-spacing:-.01em}
+.slip .ask{margin-top:8px;color:#4b5e5a;font-size:.9375rem}
+.slip .replay{margin-top:12px;padding:8px 12px;border-left:3px solid #1d5c54;background:#eef1ed;color:#10211f;font-size:.875rem;line-height:1.45}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-block:1px solid #d3dad4}
+.tabs button{flex:1 1 0;min-height:48px;padding:8px;background:#eef1ed;border:0;border-right:1px solid #d3dad4;font:600 .9375rem/1.2 var(--sans);color:#4b5e5a;cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-pressed=true]{background:#fbfcfa;color:#10211f;box-shadow:inset 0 -3px 0 #1d5c54}
+.slip .body{padding:16px 20px 20px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:10px 0;border-bottom:1px dashed #c6cfc8}
+.row .who{font-weight:600}
+.row .val{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.row .sub{grid-column:1/-1;font-size:.875rem;color:#4b5e5a}
+.row .sub.bad{color:#9c1f25;font-weight:600}
+.row .sub.good{color:#0f6a41;font-weight:600}
+.slip .go{width:100%;margin-top:16px;background:#1d5c54;color:#fff}
+.slip .go:hover{background:#123f3a}
+.slip .go[disabled]{opacity:.7;cursor:progress}
+.result{margin-top:16px}
+.result:empty{margin:0}
+.stamp{display:block;padding:14px 16px;border-radius:4px}
+.stamp b{display:block;font-size:2rem;line-height:1;letter-spacing:-.02em}
+.stamp span{display:block;margin-top:6px;font-weight:600}
+.result .small{margin-top:10px;color:#4b5e5a}
+.result a{color:#1d5c54;font-weight:600}
+.COMPLETE{color:#0f6a41;background:#dcf0e4}.REJECT{color:#9c1f25;background:#f8e0e1}.HOLD{color:#7a4f00;background:#faecc8}.DECLINED{color:#42524f;background:#e2e7e3}
+
+/* outcomes */
+.outcomes{padding:80px 0}
+.outcomes ol{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:32px}
+@media(min-width:840px){.outcomes ol{grid-template-columns:repeat(3,1fr);gap:40px}}
+.outcomes li{border-top:3px solid var(--c);padding-top:18px}
+.outcomes .word{font-size:clamp(2rem,3.4vw,2.75rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+.outcomes h3{font-size:1.125rem;margin:14px 0 6px}
+.outcomes li p{color:var(--mute)}
+.outcomes .after{margin-top:32px;color:var(--mute);max-width:70ch}
+
+/* test */
+.test{background:var(--night);color:#e8eeea;padding:88px 0}
+.test .intro{margin-top:16px;color:#a9bdb8;max-width:62ch}
+.arms{list-style:none;margin:44px 0 0;padding:0}
+.arms li{display:grid;gap:8px 32px;padding:22px 0;border-top:1px solid #2a403c;align-items:center}
+@media(min-width:960px){.arms li{grid-template-columns:220px minmax(0,380px) 1fr}}
+.arms .name{font-weight:600;font-size:1.125rem}
+.arms .num{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.arms .num b{font-size:clamp(3rem,6vw,5rem);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.arms .num span{color:#a9bdb8;font-size:.9375rem;white-space:normal;line-height:1.3}
+.arms .bad b{color:#ff9a9f}
+.arms .rest{color:#a9bdb8}
+.test .note{margin-top:20px;color:#a9bdb8;max-width:90ch}
+
+/* ledger */
+.ledger{padding:80px 0}
+.ledger .intro{margin-top:14px;color:var(--mute);max-width:70ch}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
+.filters button{min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 .9375rem/1 var(--sans);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.jobs{background:var(--surface);border-radius:6px;list-style:none;margin:0;padding:0}
+.jobs>li{border-bottom:1px solid var(--line)}
+.jobs>li:last-child{border-bottom:0}
+.line{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 16px 4px;align-items:center}
+.line .id{font-weight:600}
+.line .id span{font-weight:400;color:var(--mute)}
+.line .bud{font-family:var(--mono);font-size:.875rem;color:var(--mute)}
+.line .money a{color:var(--accent);font-weight:600}
+@media(max-width:759px){.line .bud{justify-self:end;grid-row:1;grid-column:2}.line .id{grid-row:1}.line .v{justify-self:start}.line .money{justify-self:end}}
+.v{display:inline-block;white-space:nowrap;font-weight:700;font-size:.8125rem;padding:5px 10px;border-radius:3px;justify-self:end}
+@media(min-width:760px){.line{grid-template-columns:2fr 1.2fr 130px 1.2fr;padding:16px 20px 6px}.v{justify-self:start}.line .money{text-align:right}}
+details summary{cursor:pointer;padding:8px 16px 12px;color:var(--mute);font-size:.875rem}
+@media(min-width:760px){details summary{padding-inline:20px}}
+.detail{padding:0 20px 18px;font-size:.9375rem}
+.detail>p{margin:6px 0}
+.claim{margin:12px 0;padding:2px 0 2px 14px;border-left:3px solid var(--line)}
+.claim div+div{color:var(--mute);font-size:.875rem;margin-top:4px;overflow-wrap:anywhere}
 .mute{color:var(--mute)}
-.tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
-.lead{font-size:1.15rem;margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.lead b{font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:.93rem}
-th{white-space:nowrap;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}
-tr:last-child td{border-bottom:0}
-.v{white-space:nowrap;display:inline-block;font-weight:700;font-size:.8rem;padding:2px 9px;border-radius:6px}
-.COMPLETE{color:var(--ok);background:var(--okbg)}.REJECT{color:var(--no);background:var(--nobg)}.HOLD{color:var(--hold);background:var(--holdbg)}.DECLINED{color:var(--mute);background:var(--line)}
-details{border-top:1px solid var(--line)}
-summary{cursor:pointer;padding:8px 12px;color:var(--accent);font-size:.9rem}
-.detail{padding:0 12px 12px;font-size:.9rem}
-.claim{margin:8px 0;padding:8px 10px;border-left:3px solid var(--line)}
-.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;word-break:break-all}
-a{color:var(--accent);overflow-wrap:normal}td a,td.mono{white-space:nowrap}
-pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:.82rem;white-space:pre-wrap;word-break:break-word}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
-.card .n{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
-@media (max-width:640px){th:nth-child(3),td:nth-child(3){display:none}th,td{padding:8px 8px;font-size:.85rem}}
+
+/* use */
+.use{background:var(--field);color:var(--on-field);padding:80px 0}
+.use p.intro{margin-top:16px;max-width:60ch}
+.addr{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.addr code{font:600 clamp(.875rem,2.4vw,1.375rem)/1.4 var(--mono);background:var(--field-deep);border-radius:4px;padding:12px 16px;overflow-wrap:anywhere;min-width:0}
+.addr button{background:var(--on-field);color:var(--field)}
+.use .contracts{margin-top:16px;color:var(--on-field-mute);display:grid;gap:6px}
+.use .cols{display:grid;gap:32px;margin-top:48px;border-top:1px solid #ffffff33;padding-top:32px}
+@media(min-width:900px){.use .cols{grid-template-columns:3fr 2fr}}
+.use .cols>div{min-width:0}
+.use h3{font-size:1.125rem;margin-bottom:8px}
+.use pre{margin:14px 0 0;background:var(--field-deep);border-radius:4px;padding:16px;font:400 .8125rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+
+.isnot{background:var(--surface);padding:72px 0}
+.isnot ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.isnot li{border-top:1px solid var(--line);padding:16px 0;font-size:1.25rem;line-height:1.4}
+
+footer{background:var(--night);color:#a9bdb8;padding:40px 0 48px}
+footer .wrap{display:grid;gap:28px}
+@media(min-width:820px){footer .wrap{grid-template-columns:2fr 1fr 1fr}}
+footer h2{font-size:.9375rem;color:#e8eeea;margin-bottom:8px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-block;padding:6px 0}
+footer p{max-width:44ch}
+footer p+p{margin-top:8px}
 </style>
 </head>
 <body>
-<main>
-<h1>Acceptor job ledger</h1>
-<p><span class="tag">TESTNET</span><span class="tag">Base Sepolia</span><span class="tag">all wallets are ours</span></p>
-<p class="mute" id="what">When one AI agent pays another for a job, Acceptor is the referee. It checks the delivered work against facts bought from Telegraph, then pays the seller, refunds the buyer, or holds the money when the evidence is thin.</p>
-<div class="lead" id="lead">Loading the ledger...</div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#eef3ee"/><path fill="#123f3a" d="M100 404 226 108H286L412 404H352L256 178.5 160 404ZM212.6 280.5 244 312 283.9 272.1 300.8 311.8 244 368.6 195.7 320.3Z"/></svg>
+      Acceptor
+    </a>
+    <nav aria-label="Main">
+      <a href="#try">Try it</a>
+      <a class="wide" href="#test">The test</a>
+      <a href="#ledger">Ledger</a>
+      <a class="wide" href="#judge-it">Name it as judge</a>
+      <a href="https://github.com/Sireadell/acceptor" target="_blank" rel="noopener">Code &#8599;</a>
+    </nav>
+  </div>
+</header>
 
-<h2>Jobs judged on a public test network</h2>
-<div class="scroll"><table aria-label="Jobs"><thead><tr><th>Contract</th><th>Job</th><th>Budget</th><th>Verdict</th><th>Money</th></tr></thead><tbody id="jobs"></tbody></table></div>
-<p class="mute">Open a job to see each claim, each check bought and what it cost. A receipt can be matched to its transaction with <span class="mono">npm run verify-receipt -- &lt;receipt&gt; &lt;transaction&gt;</span>.</p>
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="giant">Was this work right enough to pay for?</h1>
+      <p class="lede">When one AI agent pays another for a job, Acceptor decides if the work was right. It checks each claim against facts bought from Telegraph. Then the job contract pays the seller, refunds the buyer, or holds the money while the evidence is thin.</p>
+      <p class="net small">Everything runs on Base Sepolia, a test network, with test money. Every wallet on the ledger is ours.</p>
+      <div class="counts" id="lead" aria-live="polite"><span>Loading the ledger...</span></div>
+    </div>
 
-<div id="evalbox" hidden>
-<h2>56-job comparison: model alone, model plus Telegraph, Acceptor</h2>
-<div class="cols" id="evalcards"></div>
-<p class="mute" id="evalnote"></p>
-</div>
+    <div class="slip" id="try">
+      <div class="head">
+        <h2>Try it on a delivery</h2>
+        <p class="ask">The buyer asked for the prices of Apple stock and Bitcoin, each within 2%. Pick what the seller sends back, then judge it.</p>
+        <p class="replay">This box replays Telegraph answers I saved on 28 November 2026, so the prices are from that day. It moves no money.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="What the seller delivers">
+        <button type="button" data-case="wrong" aria-pressed="true">A wrong price</button>
+        <button type="button" data-case="right" aria-pressed="false">The right prices</button>
+        <button type="button" data-case="missing" aria-pressed="false">A part left out</button>
+      </div>
+      <div class="body">
+        <div id="rows"></div>
+        <button type="button" class="btn go" id="go">Judge this delivery</button>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h2>Try it</h2>
-<p>Send a job and its delivered work. Without a Telegraph key it replays saved Telegraph answers (free, and only for questions we have saved). With your own key in <span class="mono">x-telegraph-key</span> it buys live checks from your account.</p>
-<pre id="curl"></pre>
-<p class="mute">Agents can use the same thing as a tool at <span class="mono" id="mcpurl"></span> (MCP, Streamable HTTP).</p>
+<section class="outcomes" id="verdicts">
+  <div class="wrap">
+    <h2 class="big">Three verdicts, and each one says where the money goes.</h2>
+    <ol>
+      <li style="--c:var(--ok)"><div class="word">COMPLETE</div><h3>The seller is paid.</h3><p>Every required claim checked out.</p></li>
+      <li style="--c:var(--no)"><div class="word">REJECT</div><h3>The buyer is refunded.</h3><p>A required claim was proven wrong, or a required part was never delivered.</p></li>
+      <li style="--c:var(--holdline)"><div class="word">HOLD</div><h3>No money moves.</h3><p>The evidence was thin or the sources disagreed. The seller can appeal with public sources. If nothing changes, the buyer is refunded one hour after the job expires.</p></li>
+    </ol>
+    <p class="after">Acceptor splits the work into claims it can check and buys a check for each one. If the first answer settles nothing, it asks a second provider, then a third. Every verdict gets a receipt signed by the judge, and its fingerprint goes into the transaction that moves the money.</p>
+  </div>
+</section>
 
-<h2>Name Acceptor as the judge of your job</h2>
-<p>Set the evaluator of your ERC-8183 or Virtuals ACP job to <span class="mono" id="judge"></span>. That works on any ERC-8183 contract: it has judged on our own contract and on Virtuals' Base Sepolia contract.</p>
-<p class="mute" id="contracts"></p>
-<p class="mute">What this is not: not a model deciding by feel (every claim is checked against bought evidence), not a policy engine that stops at a decision (it moves the money), and not live on real money.</p>
+<section class="test" id="test" hidden>
+  <div class="wrap">
+    <h2 class="big" id="evaltitle"></h2>
+    <p class="intro" id="evalintro"></p>
+    <ul class="arms" id="evalcards"></ul>
+    <p class="note small" id="evalnote"></p>
+  </div>
+</section>
+
+<section class="ledger" id="ledger">
+  <div class="wrap">
+    <h2 class="big">The ledger: every job and the money it moved.</h2>
+    <p class="intro">These are the jobs Acceptor has judged on the public test network, on our own contract and on Virtuals' contract. Every wallet is ours. Open a job to see each claim, each check bought and what it cost. To match a receipt to its transaction, run <span class="mono">npm run verify-receipt -- &lt;receipt&gt; &lt;transaction&gt;</span>.</p>
+    <div class="filters" id="filters" role="group" aria-label="Show jobs"></div>
+    <ul class="jobs" id="jobs" aria-label="Jobs"></ul>
+  </div>
+</section>
+
+<section class="use" id="judge-it">
+  <div class="wrap">
+    <h2 class="big">Name Acceptor as the judge of your job.</h2>
+    <p class="intro">Set this address as the evaluator of your ERC-8183 or Virtuals ACP job. It has judged on our own contract and on Virtuals' Base Sepolia contract.</p>
+    <div class="addr"><code id="judge">Loading...</code><button type="button" class="btn" id="copy">Copy address</button></div>
+    <p class="contracts mono" id="contracts"></p>
+    <div class="cols">
+      <div>
+        <h3>Send a job from your terminal</h3>
+        <p class="small">With no Telegraph key it replays answers I saved. That is free, and it only works for questions I have saved. Anything else comes back HOLD. Put your own key in <span class="mono">x-telegraph-key</span> and it buys live checks from your account.</p>
+        <pre id="curl"></pre>
+      </div>
+      <div>
+        <h3>Give it to your agent</h3>
+        <p class="small">MCP is the standard way AI agents call tools. Point your agent at this address and it gets two tools, <span class="mono">judge_job</span> and <span class="mono">get_receipt</span>.</p>
+        <pre id="mcpurl"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="isnot">
+  <div class="wrap">
+    <h2 class="big">What this is not</h2>
+    <ul>
+      <li>Not a model deciding by feel. Each claim is settled by a bought fact and a written rule.</li>
+      <li>Not a policy engine that stops at a decision. Its verdict moves the money.</li>
+      <li>Not live on real money. Every job uses test USDC.</li>
+      <li>Not adopted yet. No outside wallet has named Acceptor as its judge.</li>
+    </ul>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div><h2>Acceptor</h2><p class="small">A judge for paid jobs between AI agents. It checks the work, then the job contract pays or refunds.</p><p class="small">Built for Telegraph Protocol Hackathon Season II. Base Sepolia test network, test money.</p></div>
+    <div><h2>On this page</h2><ul class="small"><li><a href="#try">Try it</a></li><li><a href="#test">The test</a></li><li><a href="#ledger">The ledger</a></li><li><a href="#judge-it">Name it as judge</a></li></ul></div>
+    <div><h2>Project</h2><ul class="small"><li><a href="https://github.com/Sireadell/acceptor" target="_blank" rel="noopener">Code on GitHub &#8599;</a></li><li><a href="https://github.com/Sireadell/acceptor/blob/main/JUDGE_GUIDE.md" target="_blank" rel="noopener">Judge guide &#8599;</a></li><li><a href="/ledger.json">Ledger data</a></li></ul></div>
+  </div>
+</footer>
+
 <script>
 (function(){
+  var $=function(id){return document.getElementById(id)};
   var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
   var usd=function(n){return '$'+Number(n).toFixed(n<1?3:2)};
+  var link=function(href,text){var a=el('a','',text);a.href=href;a.target='_blank';a.rel='noopener';return a};
+  var MONEY={COMPLETE:'On a real job, the seller would be paid.',REJECT:'On a real job, the buyer would be refunded.',HOLD:'On a real job, no money would move.'};
+
+  /* try it */
+  var order={type:'market_brief',assets:[{symbol:'AAPL',kind:'stock'},{symbol:'BTC',name:'Bitcoin',kind:'crypto'}],tolerancePct:2};
+  var cases={
+    wrong:[{symbol:'AAPL',priceUsd:448},{symbol:'BTC',priceUsd:59400}],
+    right:[{symbol:'AAPL',priceUsd:358.5},{symbol:'BTC',priceUsd:59400}],
+    missing:[{symbol:'AAPL',priceUsd:358.5}]
+  };
+  var NAMES={AAPL:'Apple stock',BTC:'Bitcoin'};
+  var current='wrong',run=0,rows={};
+  function money(n){return '$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
+  function draw(){
+    var box=$('rows');box.textContent='';rows={};
+    order.assets.forEach(function(a){
+      var p=cases[current].filter(function(x){return x.symbol===a.symbol})[0];
+      var r=el('div','row');r.appendChild(el('span','who',NAMES[a.symbol]));
+      r.appendChild(el('span','val',p?money(p.priceUsd):'not sent'));
+      var s=el('span','sub',p?'Not checked yet':'The seller left this out');r.appendChild(s);
+      box.appendChild(r);rows['price:'+a.symbol]=s;
+    });
+    $('result').textContent='';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-case]'),function(b){
+    b.addEventListener('click',function(){
+      current=b.getAttribute('data-case');run++;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-case]'),function(o){o.setAttribute('aria-pressed',String(o===b))});
+      $('go').disabled=false;$('go').textContent='Judge this delivery';draw();
+    });
+  });
+  $('go').addEventListener('click',function(){
+    var mine=++run,go=$('go');draw();run=mine;go.disabled=true;go.textContent='Checking. The first run can take 15 seconds';
+    fetch('/judge',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({order:order,deliverable:{prices:cases[current]}})})
+    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j})})
+    .then(function(j){
+      if(mine!==run)return;
+      var saved='';
+      (j.claims||[]).forEach(function(c){
+        var s=rows[c.id];if(!s)return;
+        var k=(c.checks||[])[0];
+        if(c.status==='missing'){s.textContent='Rejected: the order asked for it and it was not delivered';s.className='sub bad';return}
+        var text=c.status==='supported'?'Matches':c.status==='contradicted'?'Does not match':'Not settled';
+        if(k){
+          var found;try{found=JSON.parse(k.answer).price_usd}catch(e){}
+          var by=k.receipt&&(k.receipt.minerName||'');
+          if(found!==undefined)text+=': Telegraph answer '+money(found);
+          if(by)text+=' from '+by;
+          text+=' ('+usd(k.priceUsd||0)+')';
+          if(k.receipt&&k.receipt.mode==='recorded'&&k.receipt.recordedAt)saved=k.receipt.recordedAt;
+        }
+        s.textContent=text;s.className='sub '+(c.status==='supported'?'good':c.status==='contradicted'?'bad':'');
+      });
+      var out=$('result');out.textContent='';
+      var st=el('div','stamp '+j.verdict);st.appendChild(el('b','',j.verdict));st.appendChild(el('span','',MONEY[j.verdict]||''));out.appendChild(st);
+      var note=el('p','small',saved?'Replayed answers saved on '+new Date(saved).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'. No money moved. ':'No money moved. ');
+      if(j.receiptUrl)note.appendChild(link(j.receiptUrl,'Open the receipt'));
+      out.appendChild(note);go.disabled=false;go.textContent='Judge it again';
+    })
+    .catch(function(e){if(mine!==run)return;$('result').textContent='';$('result').appendChild(el('p','small','The judge did not answer: '+e.message));go.disabled=false;go.textContent='Try again'});
+  });
+  draw();
+
+  /* use */
   var origin=location.origin;
-  document.getElementById('curl').textContent='curl -s -X POST '+origin+'/judge \\\n  -H "content-type: application/json" \\\n  -d \'{"order":{"type":"research","requires":["Bitcoin white paper"]},"deliverable":{"claims":["The Bitcoin white paper was published in 2008."]}}\'';
-  document.getElementById('mcpurl').textContent=origin+'/mcp';
+  $('curl').textContent='curl -s -X POST '+origin+'/judge \\\n  -H "content-type: application/json" \\\n  -d \'{"order":{"type":"research","requires":["Bitcoin white paper"]},"deliverable":{"claims":["The Bitcoin white paper was published in 2008."]}}\'';
+  $('mcpurl').textContent=origin+'/mcp';
+  $('copy').addEventListener('click',function(){
+    var b=$('copy');
+    var done=function(t){b.textContent=t;setTimeout(function(){b.textContent='Copy address'},1800)};
+    if(!navigator.clipboard)return done('Select and copy');
+    navigator.clipboard.writeText($('judge').textContent).then(function(){done('Copied')},function(){done('Select and copy')});
+  });
+
+  /* ledger and test */
+  var WORD={COMPLETE:'paid',REJECT:'refunded',HOLD:'held'};
+  var EVIDENCE={recorded:'replayed from saved answers',live:'bought live',mixed:'part saved answers, part live checks',none:'none used'};
+  function jobItem(j){
+    var li=el('li');li.setAttribute('data-v',j.verdict);
+    var line=el('div','line');
+    var id=el('div','id',j.rail+' ');id.appendChild(el('span','','#'+j.jobId));line.appendChild(id);
+    line.appendChild(el('div','bud',usd(j.budgetUsd)+' test USDC'));
+    line.appendChild(el('span','v '+j.verdict,j.verdict));
+    var m=el('div','money small');
+    if(j.settlementTx)m.appendChild(link(j.settlementTx,(j.verdict==='COMPLETE'?'Seller paid':j.verdict==='REJECT'?'Buyer refunded':'See the transaction')+' ↗'));
+    else if(j.refundTx)m.appendChild(link(j.refundTx,'Buyer refunded after expiry ↗'));
+    else m.textContent=j.verdict==='HOLD'?'Held. The verdict moved no money':'No payment moved';
+    line.appendChild(m);li.appendChild(line);
+    var d=el('details');d.appendChild(el('summary','','Claims, checks and receipt'));
+    var body=el('div','detail');body.appendChild(el('p','',j.reason));
+    j.claims.forEach(function(cl){
+      var box=el('div','claim');box.appendChild(el('div','',cl.text+'  ['+cl.status+']'));
+      cl.checks.forEach(function(k){box.appendChild(el('div','',(k.secondSource?'second source: ':'')+k.source+' '+usd(k.priceUsd||0)+(k.answer?': '+String(k.answer).slice(0,200):'')))});
+      if(!cl.checks.length)box.appendChild(el('div','','no check was bought for this claim'));
+      body.appendChild(box)});
+    body.appendChild(el('p','mono','receipt hash '+j.receiptHash));
+    if(j.signedBy)body.appendChild(el('p','mono','signed by judge '+j.signedBy));
+    body.appendChild(el('p','mute small','Telegraph checks '+usd(j.costUsd||0)+'. Evidence: '+(EVIDENCE[j.evidence]||j.evidence)+'. Receipt file: '+j.receiptFile));
+    d.appendChild(body);li.appendChild(d);return li;
+  }
   fetch('/ledger.json').then(function(r){return r.json()}).then(function(L){
-    document.getElementById('judge').textContent=L.judge;
-    var c=L.contracts;document.getElementById('contracts').textContent='Acceptor contract '+c.acceptor+' - flat fee hook '+c.flatFeeHook+' - Virtuals ACP '+c.virtualsAcp;
+    $('judge').textContent=L.judge;
+    var c=L.contracts,box=$('contracts');box.textContent='';[['Acceptor contract',c.acceptor],['Flat fee hook',c.flatFeeHook],['Virtuals ACP',c.virtualsAcp]].forEach(function(x){box.appendChild(el('span','',x[0]+' '+x[1]))});
     var n={COMPLETE:0,REJECT:0,HOLD:0};L.jobs.forEach(function(j){if(n[j.verdict]!==undefined)n[j.verdict]++});
-    var lead=document.getElementById('lead');lead.textContent='';
-    var s='';
-    s+=L.jobs.length+' jobs judged on Base Sepolia: ';
-    lead.appendChild(document.createTextNode(s));
-    var b=el('b','',n.COMPLETE+' paid');lead.appendChild(b);lead.appendChild(document.createTextNode(', '));
-    lead.appendChild(el('b','',n.REJECT+' refunded'));lead.appendChild(document.createTextNode(', '));
-    lead.appendChild(el('b','',n.HOLD+' held'));
-    lead.appendChild(document.createTextNode(' for want of evidence. '));
-    if(L.eval&&L.eval.arms){var A=L.eval.arms;lead.appendChild(document.createTextNode('In a '+L.eval.jobs+'-job test with '+L.eval.bad+' bad deliveries, a strong AI model alone paid '+A.A.badPaid+' of them; Acceptor paid '+A.C.badPaid+'.'))}
-    var tb=document.getElementById('jobs');
-    L.jobs.forEach(function(j){
-      var tr=el('tr');
-      tr.appendChild(el('td','',j.rail));
-      tr.appendChild(el('td','mono','#'+j.jobId));
-      tr.appendChild(el('td','',usd(j.budgetUsd)+' test USDC'));
-      var td=el('td');td.appendChild(el('span','v '+j.verdict,j.verdict));tr.appendChild(td);
-      var m=el('td');
-      if(j.settlementTx){var a=el('a','','transaction');a.href=j.settlementTx;a.target='_blank';a.rel='noopener';m.appendChild(a)}
-      else if(j.refundTx){var a2=el('a','','buyer refunded');a2.href=j.refundTx;a2.target='_blank';a2.rel='noopener';m.appendChild(a2)}
-      else m.textContent='no payment moved';
-      tr.appendChild(m);tb.appendChild(tr);
-      var tr2=el('tr');var cell=el('td');cell.colSpan=5;cell.style.padding=0;
-      var d=el('details');d.appendChild(el('summary','','Claims, checks and receipt'));
-      var body=el('div','detail');
-      body.appendChild(el('p','',j.reason));
-      j.claims.forEach(function(cl){
-        var box=el('div','claim');box.appendChild(el('div','',cl.text+'  ['+cl.status+']'));
-        cl.checks.forEach(function(k){box.appendChild(el('div','mute',(k.secondSource?'second source: ':'')+k.source+' '+usd(k.priceUsd||0)+(k.answer?': '+String(k.answer).slice(0,200):'')))});
-        if(!cl.checks.length)box.appendChild(el('div','mute','no check was bought for this claim'));
-        body.appendChild(box)});
-      body.appendChild(el('p','mono','receipt hash '+j.receiptHash));
-      if(j.signedBy)body.appendChild(el('p','mono','signed by judge '+j.signedBy));
-      body.appendChild(el('p','mute','Telegraph checks '+usd(j.costUsd||0)+' ('+(j.evidence==='recorded'?'replayed from answers bought on 27 Nov 2026':j.evidence)+'). Receipt file: '+j.receiptFile));
-      d.appendChild(body);cell.appendChild(d);tr2.appendChild(cell);tb.appendChild(tr2)});
+    var lead=$('lead');lead.textContent='';
+    [[L.jobs.length,'jobs judged'],[n.COMPLETE,'paid'],[n.REJECT,'refunded'],[n.HOLD,'held']].forEach(function(x){var d=el('div');d.appendChild(el('b','',String(x[0])));d.appendChild(el('span','',x[1]));lead.appendChild(d)});
+
+    var list=$('jobs');L.jobs.forEach(function(j){list.appendChild(jobItem(j))});
+    var filters=$('filters');
+    [['','All '+L.jobs.length]].concat(Object.keys(WORD).map(function(k){return [k,WORD[k].charAt(0).toUpperCase()+WORD[k].slice(1)+' '+n[k]]})).forEach(function(f,i){
+      var b=el('button','',f[1]);b.type='button';b.setAttribute('aria-pressed',String(i===0));
+      b.addEventListener('click',function(){
+        Array.prototype.forEach.call(filters.children,function(o){o.setAttribute('aria-pressed',String(o===b))});
+        Array.prototype.forEach.call(list.children,function(li){li.hidden=!!f[0]&&li.getAttribute('data-v')!==f[0]});
+      });
+      filters.appendChild(b);
+    });
+
     if(L.eval&&L.eval.arms){
-      document.getElementById('evalbox').hidden=false;
-      var names={A:'A. Model alone',B:'B. Model + Telegraph answers',C:'C. Acceptor'};
-      var cards=document.getElementById('evalcards');
-      ['A','B','C'].forEach(function(k){var s=L.eval.arms[k];var card=el('div','card');card.appendChild(el('div','mute',names[k]));
-        card.appendChild(el('div','n',s.badPaid+' of '+L.eval.bad));card.appendChild(el('div','mute','bad deliveries paid'));
-        card.appendChild(el('div','',s.goodPaid+' of '+L.eval.good+' good deliveries paid, '+s.goodHeld+' held, '+s.goodRefused+' refunded'));cards.appendChild(card)});
-      document.getElementById('evalnote').textContent=L.eval.note||'';
+      var E=L.eval,A=E.arms;$('test').hidden=false;
+      $('evaltitle').textContent='The test: a model on its own paid '+A.A.badPaid+' of '+E.bad+' bad deliveries.';
+      $('evalintro').textContent='I wrote '+E.jobs+' test jobs with a known true answer from public records. '+E.good+' deliveries are right and '+E.bad+' are wrong or incomplete. Three judges decided every job.';
+      var names={A:'Model alone',B:'Model plus Telegraph answers',C:'Acceptor'};
+      ['A','B','C'].forEach(function(k){var s=A[k];var li=el('li',s.badPaid?'bad':'');
+        li.appendChild(el('div','name',names[k]));
+        var num=el('div','num');num.appendChild(el('b','',s.badPaid+' of '+E.bad));num.appendChild(el('span','','bad deliveries paid'));li.appendChild(num);
+        li.appendChild(el('div','rest',s.goodPaid+' of '+E.good+' good deliveries paid, '+s.goodHeld+' held, '+s.goodRefused+' wrongly refunded'));
+        $('evalcards').appendChild(li)});
+      $('evalnote').textContent=E.note||'';
     }
-  }).catch(function(e){document.getElementById('lead').textContent='The ledger could not be loaded: '+e.message});
+    if(location.hash){var t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
+  }).catch(function(e){$('lead').textContent='The ledger could not be loaded: '+e.message;$('judge').textContent='Not loaded'});
 })();
 </script>
 </body>
