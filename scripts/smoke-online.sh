@@ -3,7 +3,7 @@
 # how long it took, so a cold start shows up as a slow first call.
 #   scripts/smoke-online.sh https://your-service.onrender.com
 set -euo pipefail
-BASE=${1:?base url, for example https://acceptor-judge.onrender.com}
+BASE=${1:?base url, for example https://acceptor.sireadell.tech}
 BASE=${BASE%/}
 t() { local s; s=$(date +%s.%N); "$@"; local e; e=$(date +%s.%N); printf "   (%.1fs)\n" "$(echo "$e - $s" | bc 2>/dev/null || awk "BEGIN{print $e-$s}")"; }
 echo "1. health (the first call after idle includes the cold start)"

@@ -10,7 +10,7 @@ Two ways to use Acceptor from your own app, plus a way to plug your own check in
 
 Needs Node 20 or newer.
 
-> The judge is the real one in `agent/` (`"judgeCore": "real"`). It splits the work into claims and checks each against Telegraph answers. Without a Telegraph key it replays saved answers and labels them "recorded"; with your own key in `x-telegraph-key` it buys live checks from your account. A public copy runs at https://acceptor-judge.onrender.com.
+> The judge is the real one in `agent/` (`"judgeCore": "real"`). It splits the work into claims and checks each against Telegraph answers. Without a Telegraph key it replays saved answers and labels them "recorded"; with your own key in `x-telegraph-key` it buys live checks from your account. A public copy runs at https://acceptor.sireadell.tech.
 
 ## Run it
 

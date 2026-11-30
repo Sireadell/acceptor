@@ -6,14 +6,14 @@ You need `curl` for steps 1 to 4. Steps 5 to 7 need `git` and Node 20 or newer. 
 
 ## 1. Open the ledger (30 seconds)
 
-Open https://acceptor-judge.onrender.com in a browser.
+Open https://acceptor.sireadell.tech in a browser.
 
 You'll see 8 jobs settled on the public test network: COMPLETE, REJECT and HOLD, on our ERC-8183 contract and on Virtuals' ACP contract. Click a job to see its claims, the Telegraph answer behind each one, the price, and the transaction.
 
 The free hosting sleeps when idle. If the page is slow, wait 15 seconds or so and reload.
 
 ```bash
-curl -s https://acceptor-judge.onrender.com/health
+curl -s https://acceptor.sireadell.tech/health
 ```
 
 Expected: `"ok": true` and `"judgeCore": "real"`.
@@ -23,7 +23,7 @@ Expected: `"ok": true` and `"judgeCore": "real"`.
 The buyer asked for Apple's price within 2%. The seller says $448, about 25% too high.
 
 ```bash
-curl -s -X POST https://acceptor-judge.onrender.com/judge \
+curl -s -X POST https://acceptor.sireadell.tech/judge \
   -H "content-type: application/json" \
   -d '{"order":{"type":"market_brief","assets":[{"symbol":"AAPL","kind":"stock"},{"symbol":"BTC","name":"Bitcoin","kind":"crypto"}],"tolerancePct":2},"deliverable":{"prices":[{"symbol":"AAPL","priceUsd":448},{"symbol":"BTC","priceUsd":59400}]}}'
 ```
@@ -35,7 +35,7 @@ Now send the right price. Change `448` to `358.5` and run it again. Expected: `"
 Break it a different way: leave out a part the buyer asked for.
 
 ```bash
-curl -s -X POST https://acceptor-judge.onrender.com/judge \
+curl -s -X POST https://acceptor.sireadell.tech/judge \
   -H "content-type: application/json" \
   -d '{"order":{"type":"due_diligence","company":"Stripe Global Holdings Inc.","requires":["registration","sanctions"]},"deliverable":{"registration":{"jurisdiction":"US-DE","active":true}}}'
 ```
@@ -49,7 +49,7 @@ Expected: `"verdict": "REJECT"`, because the sanctions screening was never deliv
 Each answer in step 2 starts with a `receiptId` like `rcpt_heKwCb_WvbQZ`. Put yours in:
 
 ```bash
-curl -s https://acceptor-judge.onrender.com/receipts/rcpt_heKwCb_WvbQZ
+curl -s https://acceptor.sireadell.tech/receipts/rcpt_heKwCb_WvbQZ
 ```
 
 Expected: the same order, claims, checks and verdict, saved.
@@ -59,7 +59,7 @@ Expected: the same order, claims, checks and verdict, saved.
 MCP is the standard way AI agents call tools. List the tools:
 
 ```bash
-curl -s -X POST https://acceptor-judge.onrender.com/mcp \
+curl -s -X POST https://acceptor.sireadell.tech/mcp \
   -H "content-type: application/json" \
   -H "accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
@@ -70,7 +70,7 @@ Expected: two tools, `judge_job` and `get_receipt`.
 Judge a job through the tool:
 
 ```bash
-curl -s -X POST https://acceptor-judge.onrender.com/mcp \
+curl -s -X POST https://acceptor.sireadell.tech/mcp \
   -H "content-type: application/json" \
   -H "accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"judge_job","arguments":{"order":{"type":"market_brief","assets":[{"symbol":"AAPL","kind":"stock"}],"tolerancePct":2},"deliverable":{"prices":[{"symbol":"AAPL","priceUsd":448}]}}}}'

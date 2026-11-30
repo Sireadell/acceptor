@@ -12,12 +12,12 @@ I built it because a job contract can hold the money, but somebody still has to 
 
 | What | Where | What you should see |
 |---|---|---|
-| The live job ledger | https://acceptor-judge.onrender.com | 8 jobs settled on the public test network, each with its claims, checks, verdict and transaction |
+| The live job ledger | https://acceptor.sireadell.tech | 8 jobs settled on the public test network, each with its claims, checks, verdict and transaction |
 | Ask it to judge a job | the command below | `"verdict": "REJECT"`, because the seller inflated Apple's price by about 25% |
 | The money on the explorer | [job 1 paid](https://sepolia.basescan.org/tx/0x07ac7cee783bdd4c6fa5835717c6c707eab90a75b180f2e651f2d0aa9f7d9168), [job 2 refunded](https://sepolia.basescan.org/tx/0xdd3fd1fb3cb75f155fe88dcc02b372eae48d39c33fb79afe9f01e9d9c1cb5908) | Each settlement carries the receipt's fingerprint in its reason field |
 
 ```bash
-curl -s -X POST https://acceptor-judge.onrender.com/judge \
+curl -s -X POST https://acceptor.sireadell.tech/judge \
   -H "content-type: application/json" \
   -d '{"order":{"type":"market_brief","assets":[{"symbol":"AAPL","kind":"stock"}],"tolerancePct":2},"deliverable":{"prices":[{"symbol":"AAPL","priceUsd":448}]}}'
 ```
@@ -104,7 +104,7 @@ Contracts: ours `0x9D4277CEB09DcFE557dDd1c06a593aA740D22b92`, flat fee hook `0xB
 
 **Call it from your app.** `POST /judge` with an `order` and a `deliverable`, like the command above. Other routes: `GET /receipts/<id>`, `GET /ledger.json`, `GET /checkers`, `GET /health`. Limits: 30 calls an hour per address, 1,500 a day in total.
 
-**Call it from an AI agent (MCP).** The live service has an MCP endpoint at `https://acceptor-judge.onrender.com/mcp` with two tools, `judge_job` and `get_receipt`. Or run it on your machine: `claude mcp add acceptor -- node /full/path/to/acceptor/api/src/mcp.js`. Details in [api/README.md](api/README.md).
+**Call it from an AI agent (MCP).** The live service has an MCP endpoint at `https://acceptor.sireadell.tech/mcp` with two tools, `judge_job` and `get_receipt`. Or run it on your machine: `claude mcp add acceptor -- node /full/path/to/acceptor/api/src/mcp.js`. Details in [api/README.md](api/README.md).
 
 **Live checks.** The public service replays saved Telegraph answers, and every receipt says `"evidence": "recorded"`. To buy fresh answers, send your own Telegraph key in the `x-telegraph-key` header. It pays for your checks only and is never stored.
 
