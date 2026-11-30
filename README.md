@@ -81,7 +81,7 @@ Numbers from `npm run prices` ([agent/src/fees.js](agent/src/fees.js)). A check 
 
 ## The jobs on the public test network
 
-All three wallets are **ours**: buyer `0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4`, seller `0x33554e3Bda9bB17921aF6fCC239A69f212402e33`, judge (evaluator) `0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A`. Test USDC only. There are no outside jobs yet.
+In every job except job 10, all three wallets are **ours**: buyer `0xf662DFb86ce0ef24e7E3bC18D44A0ffcaD496bB4`, seller `0x33554e3Bda9bB17921aF6fCC239A69f212402e33`, judge (evaluator) `0x13DAdC0631DbFa7d96da672BC4d9d813dE97917A`. Test USDC only. Job 10 is the one job with an outside seller (Truvian's wallet).
 
 | Contract | Job | Verdict | Money |
 |---|---|---|---|
