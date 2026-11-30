@@ -1,9 +1,17 @@
 {
-  "about": "One live call to Truvian due diligence, with the memo signature checked through their free verify route (signedByThisShield true). Truvian recommended REVIEW, so Acceptor leaves such a claim unchecked. Outside check by Truvian, a separate Season II entry. Not counted as outside adoption.",
+  "about": "One live call to Truvian due diligence, with the memo signature checked through their free verify route (signedByThisShield true). Truvian recommended REVIEW, so Acceptor leaves such a claim unchecked. Outside check by Truvian, a separate Season II entry. Not counted as outside adoption. The company registry lookup inside this memo was answered by TxLens, our own miner (6121), so that part is not outside evidence.",
   "at": "2026-11-29T19:07Z",
   "request": {
     "entity": "Coinbase Global, Inc.",
-    "jurisdiction": "United States"
+    "jurisdiction": "United States",
+    "wallets": [
+      {
+        "chain": "ethereum",
+        "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+        "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      }
+    ],
+    "purpose": "onboarding a new counterparty"
   },
   "id": "EyZJMQRO",
   "url": "https://truvian.xyz/api/work/EyZJMQRO",
