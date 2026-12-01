@@ -42,7 +42,7 @@ A missing part is a REJECT, not a HOLD, because an appeal can't add work that wa
 
 Every verdict gets a receipt: the order, each claim, each Telegraph answer with its price, and the verdict. The judge signs the receipt (an EIP-191 signature, a standard wallet signature anyone can check), and the receipt's fingerprint goes into the settlement transaction. `npm run verify-receipt` matches a receipt to its transaction and prints MATCH or NO MATCH.
 
-Two more rules. Our own Telegraph answer providers (TxLens, Telegraph Sentinel, AskLens) never count as evidence. If the router picks one, another provider decides. And outside checks are plug-ins that fail closed: if they error, time out or can't decide, the claim counts as not checked, never as passed. Four of [Truvian](https://truvian.xyz)'s checks are wired in: token safety and wallet holdings (preflight), counterparty due diligence, and transfer verify across 16 chains. Every signed Truvian memo is verified through their free verify route before it is used.
+Two more rules. Our own Telegraph answer providers (TxLens and Telegraph Sentinel) never count as evidence. AskLens is a separate entry that buys answers; it provides none, and Acceptor does not use it. If the router picks one, another provider decides. And outside checks are plug-ins that fail closed: if they error, time out or can't decide, the claim counts as not checked, never as passed. Four of [Truvian](https://truvian.xyz)'s checks are wired in: token safety and wallet holdings (preflight), counterparty due diligence, and transfer verify across 16 chains. Every signed Truvian memo is verified through their free verify route before it is used.
 
 ## The test: 56 jobs, three judges
 
